@@ -31,7 +31,12 @@ export const createApp = (): Application => {
         'http://127.0.0.1:5173',
         'http://127.0.0.1:3000',
       ];
-      if (allowedOrigins.includes(origin) || process.env.NODE_ENV !== 'production' || origin.includes('localhost') || origin.includes('127.0.0.1') || origin.includes('177.7.41.135')) {
+      const isExactAllowed = allowedOrigins.includes(origin);
+      const isLocalDevLoopback =
+        process.env.NODE_ENV !== 'production' &&
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
+
+      if (isExactAllowed || isLocalDevLoopback) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -40,14 +45,24 @@ export const createApp = (): Application => {
   }));
   // Stripe webhook: must receive the raw body, so it is registered before express.json().
   app.post('/api/payments/webhook', express.raw({ type: 'application/json' }), paymentController.handleWebhook);
-  app.use(express.json({ limit: '25mb' }));
-  app.use(express.urlencoded({ extended: true, limit: '25mb' }));
+  app.use(express.json({ limit: '5mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '5mb' }));
   app.use(cookieParser());
 
-  // Static directory for uploaded images (hero banners, showcase cards, etc.)
-  app.use('/uploads', express.static(UPLOADS_DIR));
+  // Static directory for uploaded images with strict sandbox CSP & nosniff headers
+  app.use(
+    '/uploads',
+    (_req, res, next) => {
+      res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox");
+      res.setHeader('X-Content-Type-Options', 'nosniff');
+      next();
+    },
+    express.static(UPLOADS_DIR)
+  );
 
-  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+  if (process.env.NODE_ENV !== 'production') {
+    app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+  }
 
   app.get('/', (_req: Request, res: Response) => {
     res.json({

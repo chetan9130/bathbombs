@@ -57,7 +57,7 @@ const FAQ_ITEMS = [
   {
     question: 'What is your guarantee and damaged package policy?',
     answer:
-      'We stand behind our 100% Win & Satisfaction Guarantee. If your candle arrives damaged during transit, simply message us with a photo of the shipping box at support@ilovesurprises.com and we will immediately dispatch a complimentary replacement.',
+      'We stand behind our 100% Customer Satisfaction Guarantee. If your candle arrives damaged during transit, simply message us with a photo of the shipping box at support@ilovesurprises.com and we will immediately dispatch a complimentary replacement.',
   },
 ];
 
@@ -447,7 +447,7 @@ export const Contact: React.FC = () => {
               <div className="space-y-2 sm:space-y-2.5 pt-2 border-t border-[#fecdd3] text-xs font-bold text-[#141219]">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>Free shipping on all US orders $50+</span>
+                  <span>Fast tracked shipping on all US orders</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />

@@ -1,0 +1,324 @@
+[
+  {
+    "handle": "cash-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "christmas-candles-1",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "zodiac-cash-money-candles",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-money-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cereal-candles-cereal-cash-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-cereal-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-candles",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "astrology-birthdate-cash-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "military-cash-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-coffee-candles-coffee-mug-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "funny-candle",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "soda-pop-candles-soda-candles-soda-cash-candles-soda-money-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "wine-bottle-cash-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-anime-candles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "foodie-jewelry-candles-jewelry-candles-for-foodies",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-wax-melts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-wax-melt-surprise-bundles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-surprise-bear-and-cash-wax-melt-bundles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "giant-jewelry-wax-melts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cereal-bowl-cash-wax-melts-cereal-bowl-melts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cereal-bowl-jewelry-wax-melts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-wax-melt",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "happy-birthday-cash-wax-melts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-wax-melts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-bath-bombs",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "rose-cash-surprise-bear-jumbo-cash-bath-bomb-collection",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "astrology-cash-bath-bombs",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-bath-bombs-bundles",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-bath-bombs",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "sugar-scrubs",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-sugar-scrubs-1",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "money-bath-salts",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "smiley-cash-soaps",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "money-soaps",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-surprise-mystery-boxes",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-candy",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-candy",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-chocolates",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-chocolates",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-slimes-a-cash-surprise-in-every-jar-of-slime",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "cash-cereal-slimes",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-cereal-slimes",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "astrology-cash-slimes",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-slimes-a-jewelry-surprise-in-every-jar-of-slime",
+    "early": 8,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "funny-cash-greeting-cards",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  },
+  {
+    "handle": "jewelry-greeting-cards-1",
+    "early": 0,
+    "cards": 8,
+    "stable": true,
+    "errors": []
+  }
+]

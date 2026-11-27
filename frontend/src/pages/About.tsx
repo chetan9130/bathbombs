@@ -136,7 +136,7 @@ export const About: React.FC<AboutProps> = ({
                   <span>Cash Inside</span>
                 </div>
                 <strong className="text-base sm:text-xl font-black text-[#141219] block">{aboutConfig.realCashStat}</strong>
-                <span className="text-[9px] sm:text-[10px] text-[#716d77]">100% Win Guarantee</span>
+                <span className="text-[9px] sm:text-[10px] text-[#716d77]">Guaranteed Cash Inside</span>
               </div>
 
               <div className="p-2.5 sm:p-3.5 rounded-[14px] sm:rounded-[20px] bg-white border border-[#eedbe6] shadow-xs group hover:border-[#D30915] transition-all">

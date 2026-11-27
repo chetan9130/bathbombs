@@ -73,7 +73,7 @@ export function mapBackendCartItemToFrontend(
     surpriseType: (item.productName || '').toLowerCase().includes('cash') ? 'cash' : 'jewelry',
     rating: 5.0,
     reviewCount: 0,
-    image: item.imageUrl || '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg',
+    image: item.imageUrl || '/assets/ilovesurprises/products/2_Mockup_Jewelry_JewelryCandles_ff0372e7-4dfa-481d-b13c-f0ff63f7313e.jpg',
     inStock: item.isAvailable !== false,
   };
 

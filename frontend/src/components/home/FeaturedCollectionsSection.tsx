@@ -77,25 +77,25 @@ const DEFAULT_CURATED_CARDS: Record<string, CuratedCollectionConfig> = {
     badge: 'Win Up To $2,500',
     badgeIcon: DollarSign,
     tagline: 'Real cash prizes ($2 – $2,500) hidden inside every single candle',
-    itemCount: 76,
-    image: '/assets/ilovesurprises/categories/cash_money_candles.jpg',
+    itemCount: 78,
+    image: '/assets/ilovesurprises/cash-money-candles-new/01-birthday-cake-cash-money-candle.webp',
     ctaText: 'Shop Money Cash Candles',
     highlights: ['💵 Real Cash Guaranteed', '💰 Up to $2,500 Cash Bill', '⭐ Signature Bestseller'],
     eyebrow: 'Signature Money Reveal Experience',
     theme: 'emerald',
   },
-  'jewelry-candy': {
-    id: 'jewelry-candy',
+  'jewelry-candles': {
+    id: 'jewelry-candles',
     title: 'Jewelry Candles',
     categoryKey: 'Jewelry Candles',
     badge: '💎 Real Jewelry Inside',
     badgeIcon: Gem,
-    tagline: 'Delicious sweet treats with a real surprise jewelry piece hidden inside every single tube',
-    itemCount: 28,
-    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_f8e103f9-76ed-434e-a46b-87c79da2da4d.jpg?v=1588143552',
+    tagline: 'Hand-poured 100% natural soy wax candles with a genuine hidden ring, necklace, bracelet, or earrings inside ($15 – $7,500)',
+    itemCount: 100,
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724',
     ctaText: 'Shop Jewelry Candles',
-    highlights: ['🍬 Delicious Sweet Treats', '💍 Real Jewelry Inside ($15–$7,500)', '✨ Perfect Novelty Gift'],
-    eyebrow: 'Sweet Surprises & Real Jewelry',
+    highlights: ['💍 Genuine Ring, Necklace or Bracelet', '💎 Appraised Value $15–$7,500', '🕯️ 100% Natural Soy Wax'],
+    eyebrow: 'Signature Jewelry Candle Reveals',
     theme: 'purple',
   },
 };
@@ -114,9 +114,10 @@ export const FeaturedCollectionsSection: React.FC<FeaturedCollectionsSectionProp
   const [collectionStates, setCollectionStates] = useState<Record<string, CollectionItemState>>(() => {
     // Initial check for synchronous cache hit
     const initial: Record<string, CollectionItemState> = {};
-    const ids = ['halloween', 'christmas-candles-1', 'cash-money-candles', 'jewelry-candy'];
+    const ids = ['halloween', 'christmas-candles-1', 'cash-money-candles', 'jewelry-candles'];
     ids.forEach((id) => {
-      const cached = productService.getCachedCollectionProducts(id, 10);
+      const handle = id === 'halloween' ? 'wax-melts' : id;
+      const cached = productService.getCachedCollectionProducts(handle, 10);
       if (cached && cached.length > 0) {
         initial[id] = { status: 'success', products: deduplicateProducts(cached).slice(0, 10) };
       } else {
@@ -165,33 +166,48 @@ export const FeaturedCollectionsSection: React.FC<FeaturedCollectionsSectionProp
     const cards = homepageConfig.featuredCards || [];
 
     const resolveCard = (id: string, defaultCard: CuratedCollectionConfig): CuratedCollectionConfig => {
-      const found = cards.find((c) => c.id === id);
+      const found = cards.find(
+        (c) =>
+          c.id === id ||
+          c.id === `showcase-${id}` ||
+          (id === 'jewelry-candles' && (c.id === 'jewelry-candy' || c.id === 'showcase-jewelry-candy'))
+      );
       if (!found) return defaultCard;
+      const isStaleCandyTagline =
+        id === 'jewelry-candles' &&
+        found.tagline &&
+        (found.tagline.toLowerCase().includes('sweet treats') ||
+          found.tagline.toLowerCase().includes('single tube'));
       return {
         ...defaultCard,
         title: found.title || defaultCard.title,
         badge: found.badge || defaultCard.badge,
-        tagline: found.tagline || defaultCard.tagline,
+        tagline: isStaleCandyTagline ? defaultCard.tagline : (found.tagline || defaultCard.tagline),
         ctaText: found.ctaText || defaultCard.ctaText,
         image: found.image || defaultCard.image,
-        itemCount: found.itemCount || defaultCard.itemCount,
+        itemCount: id === 'jewelry-candles' ? defaultCard.itemCount : (found.itemCount || defaultCard.itemCount),
       };
     };
 
     const halloween = resolveCard('halloween', DEFAULT_CURATED_CARDS.halloween);
     const christmas = resolveCard('christmas-candles-1', DEFAULT_CURATED_CARDS['christmas-candles-1']);
     const moneyCandles = resolveCard('cash-money-candles', DEFAULT_CURATED_CARDS['cash-money-candles']);
-    const jewelryCandy = resolveCard('jewelry-candy', DEFAULT_CURATED_CARDS['jewelry-candy']);
+    const jewelryCandles = resolveCard('jewelry-candles', DEFAULT_CURATED_CARDS['jewelry-candles']);
 
     return {
       row1Cards: [halloween, christmas],
-      row2Cards: [moneyCandles, jewelryCandy],
-      allFeaturedCards: [halloween, christmas, moneyCandles, jewelryCandy],
+      row2Cards: [moneyCandles, jewelryCandles],
+      allFeaturedCards: [halloween, christmas, moneyCandles, jewelryCandles],
     };
   }, [homepageConfig]);
 
   const loadSingleCollection = useCallback((colId: string) => {
-    const productCollectionHandle = colId === 'halloween' ? 'wax-melts' : colId;
+    const productCollectionHandle =
+      colId === 'halloween'
+        ? 'wax-melts'
+        : colId === 'jewelry-candy' || colId === 'showcase-jewelry-candy' || colId === 'showcase-jewelry-candles'
+          ? 'jewelry-candles'
+          : colId;
 
     // Check synchronous cache first
     const cached = productService.getCachedCollectionProducts(productCollectionHandle, 10);
@@ -255,7 +271,12 @@ export const FeaturedCollectionsSection: React.FC<FeaturedCollectionsSectionProp
   }, [allFeaturedCards, loadSingleCollection]);
 
   const handleViewCollection = (handle: string, categoryKey?: string) => {
-    const targetHandle = handle === 'halloween' ? 'wax-melts' : handle;
+    const targetHandle =
+      handle === 'halloween'
+        ? 'wax-melts'
+        : handle === 'jewelry-candy' || handle === 'showcase-jewelry-candy' || handle === 'showcase-jewelry-candles'
+          ? 'jewelry-candles'
+          : handle;
 
     if (onSelectCollection) {
       onSelectCollection(targetHandle);

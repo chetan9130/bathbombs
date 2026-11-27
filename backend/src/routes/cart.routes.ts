@@ -10,7 +10,7 @@ export const cartRouter = Router();
  * /api/cart:
  *   get:
  *     summary: Get current cart contents and pricing summary
- *     description: Returns line items, quantities, selected ring sizes, selected scents, subtotal, shipping fees (free shipping over $50), and total. Works for both authenticated users and guest sessions via x-cart-id header.
+ *     description: Returns line items, quantities, selected ring sizes, selected scents, subtotal, shipping fees (flat rate shipping), and total. Works for both authenticated users and guest sessions via x-cart-id header.
  *     tags:
  *       - Cart
  *     responses:

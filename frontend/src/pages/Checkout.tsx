@@ -82,7 +82,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
       const p = window.location.pathname;
       if (p === '/payment' || p === '/checkout/payment') return 'payment';
       if (p === '/checkout/delivery') return 'delivery';
-      if (p === '/shipping' || p === '/checkout/shipping' || p === '/checkout') return 'shipping';
+      if (p === '/checkout/shipping' || p === '/checkout') return 'shipping';
     }
     return 'shipping';
   });
@@ -95,7 +95,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
           setCurrentStep('payment');
         } else if (p === '/checkout/delivery') {
           setCurrentStep('delivery');
-        } else if (p === '/shipping' || p === '/checkout/shipping' || p === '/checkout') {
+        } else if (p === '/checkout/shipping' || p === '/checkout') {
           setCurrentStep('shipping');
         }
       }
@@ -253,13 +253,8 @@ export const Checkout: React.FC<CheckoutProps> = ({
   // Rule 1: Check if current customer is a registered Representative placing their own personal order
   const isRepPurchaser = useMemo(() => {
     if (user?.role === 'representative' || isAffiliateRole(user?.role) || !!user?.repUsername) return true;
-    const email = (shippingForm.email || user?.email || '').toLowerCase().trim();
-    if (!email) return false;
-    const usernameFromEmail = email.split('@')[0];
-    if (representativeService.lookupRepresentative(usernameFromEmail)) return true;
-    if (email.includes('sparkles') || email.includes('candles') || email.includes('consultant')) return true;
     return false;
-  }, [user, shippingForm.email]);
+  }, [user]);
 
   // Promo code state
   const [promoInput, setPromoInput] = useState('');
@@ -283,16 +278,13 @@ export const Checkout: React.FC<CheckoutProps> = ({
   const discountAmount = isRepPurchaser ? repPersonalDiscount : promoDiscountAmount;
   const discountedSubtotal = Math.max(0, rawSubtotal - discountAmount);
 
-  const freeShippingThreshold = 50;
-  const isFreeStandard = discountedSubtotal >= freeShippingThreshold;
-
   const deliveryOptions: DeliveryMethod[] = useMemo(
     () => [
       {
         id: 'standard',
         name: 'Standard Tracked Delivery',
         subtitle: '2–3 Business Days • Full Live Insurance',
-        price: isFreeStandard ? 0 : 4.99,
+        price: 4.99,
         estimatedDeliveryDate: calculateEstimatedDelivery(3),
         carrierInfo: 'USPS Priority Mail with Live Prize Insurance',
       },
@@ -305,7 +297,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
         carrierInfo: 'FedEx Priority Overnight with Signature Confirmation',
       },
     ],
-    [isFreeStandard]
+    []
   );
 
   const [selectedDeliveryId, setSelectedDeliveryId] = useState<'standard' | 'express'>('standard');
@@ -829,7 +821,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
             <div className="flex items-center gap-2 shrink-0">
               <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-[#fff1f2] text-[#D30915] border border-[#fecdd3]">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                <span>100% Win Guarantee</span>
+                <span>Guaranteed Surprise Inside</span>
               </span>
 
               <button
@@ -1803,11 +1795,6 @@ export const Checkout: React.FC<CheckoutProps> = ({
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-1.5 flex-wrap">
                               <h4 className="text-xs sm:text-sm font-black text-[#141219] m-0">{opt.name}</h4>
-                              {opt.id === 'standard' && isFreeStandard && (
-                                <span className="text-[9px] font-black uppercase text-emerald-800 bg-emerald-100 px-2 py-0.2 rounded-full">
-                                  FREE
-                                </span>
-                              )}
                               {opt.id === 'express' && (
                                 <span className="text-[9px] font-black uppercase text-[#D30915] bg-[#fff1f2] px-2 py-0.2 rounded-full border border-[#fecdd3]">
                                   ⚡ RUSH
@@ -2112,7 +2099,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
                     </div>
                     <div className="inline-flex items-center gap-1 px-2.5 py-0.5 bg-emerald-50 text-emerald-800 text-[10px] font-bold rounded-full border border-emerald-200">
                       <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                      <span>100% Win Guarantee Verified Before Payment</span>
+                      <span>Guaranteed Authentic Surprise Verified</span>
                     </div>
                   </div>
                 )}
@@ -2207,7 +2194,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
                     Order Summary ({totalItemCount} {totalItemCount === 1 ? 'item' : 'items'})
                   </h3>
                 </div>
-                <span className="text-xs font-black text-[#D30915] shrink-0 whitespace-nowrap">100% Win Guarantee</span>
+                <span className="text-xs font-black text-[#D30915] shrink-0 whitespace-nowrap">Guaranteed Surprise Inside</span>
               </div>
 
               {/* Dynamic User / Consultant Attribution Badge */}
@@ -2392,8 +2379,8 @@ export const Checkout: React.FC<CheckoutProps> = ({
 
                 <div className="flex justify-between">
                   <span>Delivery ({selectedDelivery.name.split(' ')[0]})</span>
-                  <span className={`font-bold ${shippingFee === 0 ? 'text-emerald-700 font-black' : 'text-[#141219]'}`}>
-                    {shippingFee === 0 ? 'FREE' : `$${shippingFee.toFixed(2)}`}
+                  <span className="font-bold text-[#141219]">
+                    ${shippingFee.toFixed(2)}
                   </span>
                 </div>
 
@@ -2404,16 +2391,6 @@ export const Checkout: React.FC<CheckoutProps> = ({
                   </span>
                 </div>
               </div>
-
-              {/* Free shipping reminder badge */}
-              {!isFreeStandard && (
-                <div className="mt-3.5 p-2.5 rounded-[12px] bg-[#fff1f2] border border-[#fecdd3] text-[11px] text-[#D30915] font-bold flex items-center gap-1.5">
-                  <Truck className="w-3.5 h-3.5 shrink-0" />
-                  <span className="truncate">
-                    Add ${(freeShippingThreshold - discountedSubtotal).toFixed(2)} more for <strong>FREE Delivery</strong>
-                  </span>
-                </div>
-              )}
             </div>
 
             {/* Satisfaction Guarantee card */}

@@ -5,6 +5,7 @@ import { prisma } from '../lib/prisma';
 import { config } from '../config/env';
 import { processOrderCommission, processOrderRefundCommission } from './commission.service';
 import { clearCart } from './cart.service';
+import { sendOrderReceivedAndConfirmationEmails } from './email.service';
 import { CreateCheckoutDTO } from '../types/payment.types';
 
 /**
@@ -38,7 +39,6 @@ export const refundStripePayment = async (paymentIntentId: string, amountCents: 
   return getStripe().refunds.create({ payment_intent: paymentIntentId, amount: amountCents }, { idempotencyKey });
 };
 
-const FREE_SHIPPING_THRESHOLD_CENTS = 5000;
 const SHIPPING_CENTS = { standard: 499, express: 1499 } as const;
 const REP_PERSONAL_DISCOUNT_PERCENT = 20;
 
@@ -134,9 +134,7 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
   const shippingCents =
     input.deliveryMethodId === 'express'
       ? SHIPPING_CENTS.express
-      : discountedCents >= FREE_SHIPPING_THRESHOLD_CENTS
-        ? 0
-        : SHIPPING_CENTS.standard;
+      : SHIPPING_CENTS.standard;
   const totalCents = discountedCents + shippingCents;
 
   // Attribution: never to the buyer themselves.
@@ -199,9 +197,36 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
   });
 
   if (isCod) {
-    await clearCart(userId).catch(() => undefined);
+    await prisma.$transaction(async (tx) => {
+      for (const { item, product } of lines) {
+        await tx.products.update({
+          where: { id: product.id },
+          data: {
+            stock: { decrement: item.quantity },
+            updatedAt: new Date(),
+          },
+        });
+      }
+      if (coupon?.id) {
+        await tx.discount_coupons.update({
+          where: { id: coupon.id },
+          data: { currentUses: { increment: 1 }, updatedAt: new Date() },
+        });
+      }
+      await tx.orders.update({
+        where: { id: order.id },
+        data: { inventoryDeducted: true, updatedAt: new Date() },
+      });
+    });
+
+    if (authenticatedBuyer) {
+      await clearCart(userId).catch(() => undefined);
+    }
     await processOrderCommission(order.id).catch((err) =>
       console.error(`[payments] Commission processing failed for COD order ${order.orderNumber}:`, err?.message)
+    );
+    sendOrderReceivedAndConfirmationEmails(order.id).catch((err) =>
+      console.error(`[email] Email notification dispatch failed for COD order ${order.orderNumber}:`, err?.message)
     );
     return { order: await getOrderForUser(order.id, userId), checkoutUrl: null };
   }
@@ -360,6 +385,9 @@ export const markOrderPaid = async (session: Stripe.Checkout.Session): Promise<v
 
   if (transitioned) {
     await clearCart(order.userId).catch((err) => console.warn('[payments] Cart clear failed:', err?.message));
+    sendOrderReceivedAndConfirmationEmails(order.id).catch((err) =>
+      console.error(`[email] Email notification dispatch failed for paid order ${order.orderNumber}:`, err?.message)
+    );
   }
   // Let Stripe retry a failed commission calculation after the payment has committed.
   // The commission service locks the order and ignores an already-created distribution.

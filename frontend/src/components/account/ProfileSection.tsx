@@ -437,10 +437,10 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
                 </div>
                 <div>
                   <strong className="text-xs font-black text-[#141219] block">
-                    100% Win Guarantee Verified Member
+                    Verified VIP Member
                   </strong>
                   <span className="text-[11px] text-[#716d77]">
-                    Earn 5% cashback on all surprise unboxings & free shipping on $50+
+                    Earn 5% cashback on all surprise unboxings & priority delivery perks
                   </span>
                 </div>
               </div>

@@ -4,10 +4,10 @@ import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persist
 import type { Product } from '../types';
 
 /**
- * Cache persistence key. Bumped from V2 because the persisted scope changed:
- * only public catalogue data is written to storage now.
+ * Cache persistence key. V10 discards synthesized product cards and category-photo
+ * substitutions stored by older releases. Only public catalogue data is persisted.
  */
-const STORAGE_KEY = 'ILOVESURPRISES_QUERY_CACHE_V5';
+const STORAGE_KEY = 'ILOVESURPRISES_QUERY_CACHE_V10';
 const ONE_MINUTE_MS = 60 * 1000;
 const ONE_HOUR_MS = 60 * ONE_MINUTE_MS;
 const ONE_DAY_MS = 24 * ONE_HOUR_MS;
@@ -105,18 +105,49 @@ if (typeof window !== 'undefined') {
       queryClient,
       persister,
       maxAge: ONE_DAY_MS,
-      buster: 'v4.0',
+      buster: 'v10.0',
       dehydrateOptions: {
         shouldDehydrateQuery: (query) =>
           query.state.status === 'success' && isPersistableQueryKey(query.queryKey),
       },
     });
 
-    // Remove legacy caches that might take up storage
+    // Remove legacy caches that might take up storage or serve stale images
     try {
+      window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V9');
+      window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V8');
+      window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V7');
+      window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V6');
+      window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V5');
+      window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V4');
       window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V2');
       window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE_V3');
       window.localStorage.removeItem('ILOVESURPRISES_QUERY_CACHE');
+      for (const adminKey of ['ils_admin_homepage_content_v1', 'ils_admin_collections_override_v1']) {
+        const raw = window.localStorage.getItem(adminKey);
+        if (
+          raw &&
+          (raw.includes('cash_money_candles.jpg') ||
+            raw.includes('BahamaMama') ||
+            raw.includes('BDayCake.png') ||
+            raw.includes('"itemCount":42') ||
+            raw.includes('"productCount":42'))
+        ) {
+          window.localStorage.removeItem(adminKey);
+        }
+      }
+      for (let i = window.localStorage.length - 1; i >= 0; i--) {
+        const k = window.localStorage.key(i);
+        if (k && k.startsWith('ils_prod_') && !k.startsWith('ils_prod_store_v31_') && !k.startsWith('ils_prod_qcache_v31_')) {
+          window.localStorage.removeItem(k);
+        }
+      }
+      for (let i = window.sessionStorage.length - 1; i >= 0; i--) {
+        const k = window.sessionStorage.key(i);
+        if (k && k.startsWith('ils_prod_') && !k.startsWith('ils_prod_qcache_v31_')) {
+          window.sessionStorage.removeItem(k);
+        }
+      }
     } catch {
       // Storage unavailable
     }

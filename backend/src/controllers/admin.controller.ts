@@ -222,6 +222,47 @@ export const listCollections = async (req: Request, res: Response, next: NextFun
   }
 };
 
+export const createCollection = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const collection = await collectionService.createCollection(req.body);
+    res.status(201).json({
+      status: 'success',
+      message: 'Collection created successfully',
+      data: { collection },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateCollection = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const id = String(req.params.id);
+    const collection = await collectionService.updateCollection(id, req.body);
+    res.status(200).json({
+      status: 'success',
+      message: 'Collection updated successfully',
+      data: { collection },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteCollection = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const id = String(req.params.id);
+    const result = await collectionService.deleteCollection(id);
+    res.status(200).json({
+      status: 'success',
+      message: 'Collection deleted successfully',
+      data: result,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const getCollectionProducts = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const id = String(req.params.id);
@@ -374,6 +415,9 @@ import { appraisalController } from './appraisal.controller';
 // Backward compatibility object export
 export const adminController = {
   listCollections,
+  createCollection,
+  updateCollection,
+  deleteCollection,
   getCollectionProducts,
   assignProductToCollection,
   unassignProductFromCollection,

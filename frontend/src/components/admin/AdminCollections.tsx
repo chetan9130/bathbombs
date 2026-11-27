@@ -34,7 +34,7 @@ interface AdminCollectionsProps {
   onToggleCollectionFeatured?: (id: string) => Promise<any> | void;
   onReorderCollections?: (id: string, direction: 'up' | 'down') => void;
   onAssignProductToCollection?: (productId: string, collectionId: string) => Promise<any> | void;
-  onRemoveProductFromCollection?: (productId: string) => Promise<any> | void;
+  onRemoveProductFromCollection?: (productId: string, collectionId?: string) => Promise<any> | void;
   onShowToast: (message: string, options?: { title?: string; type?: 'success' | 'info' }) => void;
 }
 
@@ -240,7 +240,10 @@ export const AdminCollections: React.FC<AdminCollectionsProps> = ({
 
   const handleRemoveProduct = async (productId: string) => {
     if (onRemoveProductFromCollection) {
-      await onRemoveProductFromCollection(productId);
+      await onRemoveProductFromCollection(
+        productId,
+        managingCollection?.id || managingCollection?.slug
+      );
       onShowToast('Product unlinked from collection', { type: 'info' });
       if (managingCollection) {
         loadCollectionProducts(managingCollection);

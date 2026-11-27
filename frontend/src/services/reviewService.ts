@@ -15,6 +15,8 @@ interface ApiReview {
 
 interface ReviewListResponse {
   reviews: ApiReview[];
+  pagination?: { total: number; page: number; limit: number; totalPages: number };
+  stats?: { averageRating: number; totalReviews: number; breakdown: Record<number, number> };
 }
 
 function toReview(review: ApiReview): Review {
@@ -40,28 +42,41 @@ function reviewStats(reviews: Review[]) {
   };
 }
 
-async function fetchReviews(endpoint: string): Promise<Review[]> {
-  const response = await apiClient.get<ApiResponse<ReviewListResponse>>(endpoint);
-  const reviews = response.data?.reviews;
-  if (!Array.isArray(reviews)) {
-    throw new Error('The reviews service returned an invalid response.');
-  }
-  return reviews.map(toReview);
-}
-
 export const reviewService = {
-  async getProductReviews(productId: string): Promise<{
+  async getProductReviews(
+    productId: string,
+    page = 1,
+    limit = 10
+  ): Promise<{
     reviews: Review[];
     stats: { averageRating: number; totalReviews: number; breakdown: Record<number, number> };
+    pagination?: { total: number; page: number; limit: number; totalPages: number };
   }> {
-    const reviews = await fetchReviews(
-      `/api/products/${encodeURIComponent(productId)}/reviews`
+    const response = await apiClient.get<ApiResponse<ReviewListResponse>>(
+      `/api/products/${encodeURIComponent(productId)}/reviews?page=${page}&limit=${limit}`
     );
-    return { reviews, stats: reviewStats(reviews) };
+    const rawReviews = response.data?.reviews;
+    if (!Array.isArray(rawReviews)) {
+      throw new Error('The reviews service returned an invalid response.');
+    }
+    const reviews = rawReviews.map(toReview);
+    const stats = response.data?.stats || reviewStats(reviews);
+    return {
+      reviews,
+      stats,
+      pagination: response.data?.pagination,
+    };
   },
 
   async getRecentReviews(limit = 12): Promise<Review[]> {
-    return fetchReviews(`/api/products/reviews?limit=${encodeURIComponent(String(limit))}`);
+    const response = await apiClient.get<ApiResponse<ReviewListResponse>>(
+      `/api/products/reviews?limit=${encodeURIComponent(String(limit))}`
+    );
+    const rawReviews = response.data?.reviews;
+    if (!Array.isArray(rawReviews)) {
+      throw new Error('The reviews service returned an invalid response.');
+    }
+    return rawReviews.map(toReview);
   },
 
   async createReview(data: {

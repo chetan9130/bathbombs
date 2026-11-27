@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, ArrowLeft, ShieldAlert } from 'lucide-react';
+import { Award, ArrowLeft } from 'lucide-react';
 
 interface OfficialRulesProps {
   onNavigateToHome?: () => void;
@@ -103,17 +103,6 @@ export const OfficialRules: React.FC<OfficialRulesProps> = ({
             </p>
           </div>
 
-        </div>
-
-        {/* Developer / Important Before Publishing Callout */}
-        <div className="mt-8 bg-amber-50/80 rounded-2xl border border-amber-200 p-5 sm:p-6 text-left">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
-              <strong className="font-bold block mb-1">IMPORTANT BEFORE PUBLISHING:</strong>
-              Developer: insert the confirmed legal entity/sponsor name, current mailing address, support email, exact prize range, promotion dates (if applicable), and any state-specific restrictions before this page goes live.
-            </div>
-          </div>
         </div>
 
         {/* Support Callout */}

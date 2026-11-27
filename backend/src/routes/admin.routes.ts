@@ -1,3 +1,4 @@
+import { adminReviewController } from '../controllers/admin-review.controller';
 import { Router } from 'express';
 import { adminController } from '../controllers/admin.controller';
 import { authenticate } from '../middlewares/auth.middleware';
@@ -75,6 +76,8 @@ import {
   updateCustomerSubmissionSchema,
 } from '../validation/appraisal.validation';
 import { UserRole } from '@prisma/client';
+import crypto from 'crypto';
+import { prisma } from '../lib/prisma';
 
 export const adminRouter = Router();
 
@@ -83,9 +86,18 @@ export const adminRouter = Router();
 adminRouter.use(authenticate, requireRole(UserRole.ADMIN, UserRole.STAFF), adminLimiter);
 // Enforce sensitive controls on every alias, including direct API requests.
 adminRouter.use((req, res, next) => {
-  const sensitive = /^\/(settings|store-settings|system-settings|staff)(\/|$)/.test(req.path) ||
-    (req.method !== 'GET' && /^\/(users|commission)(\/|$)/.test(req.path));
-  if (sensitive) return requireRole(UserRole.ADMIN)(req, res, next);
+  const isAdminOnlyPath = /^\/(settings|store-settings|system-settings|staff)(\/|$)/.test(req.path);
+  const isSensitiveMutation =
+    req.method !== 'GET' &&
+    (/^\/(users|commission|memberships\/pricing|storefront\/reset|appraisals\/clear|appraisals\/reset)(\/|$)/.test(req.path) ||
+      /^\/orders\/[^/]+\/refund(\/|$)/.test(req.path));
+  const isDestructiveDelete =
+    req.method === 'DELETE' &&
+    (/^\/(representatives|affiliates|appraisals)(\/|$)/.test(req.path));
+
+  if (isAdminOnlyPath || isSensitiveMutation || isDestructiveDelete) {
+    return requireRole(UserRole.ADMIN)(req, res, next);
+  }
   next();
 });
 
@@ -532,6 +544,18 @@ adminRouter.delete('/products/:id', (req, res, next) => {
 // --- Collections Management Endpoints ---
 adminRouter.get('/collections', (req, res, next) => {
   adminController.listCollections(req, res, next);
+});
+adminRouter.post('/collections', (req, res, next) => {
+  adminController.createCollection(req, res, next);
+});
+adminRouter.patch('/collections/:id', (req, res, next) => {
+  adminController.updateCollection(req, res, next);
+});
+adminRouter.put('/collections/:id', (req, res, next) => {
+  adminController.updateCollection(req, res, next);
+});
+adminRouter.delete('/collections/:id', (req, res, next) => {
+  adminController.deleteCollection(req, res, next);
 });
 adminRouter.get('/collections/:id/products', (req, res, next) => {
   adminController.getCollectionProducts(req, res, next);
@@ -1261,6 +1285,188 @@ adminRouter.delete('/appraisals/:id', (req, res, next) => {
   appraisalController.deleteAppraisal(req, res, next);
 });
 
+// ─── REVIEWS MODERATION (ADMIN) ──────────────────────────────────────────────
+adminRouter.get('/reviews', (req, res, next) => {
+  adminReviewController.listAdminReviews(req, res, next);
+});
 
+adminRouter.get('/reviews/stats', (req, res, next) => {
+  adminReviewController.getAdminReviewStats(req, res, next);
+});
 
+adminRouter.get('/reviews/:id', (req, res, next) => {
+  adminReviewController.getAdminReviewById(req, res, next);
+});
 
+adminRouter.patch('/reviews/:id/approve', (req, res, next) => {
+  adminReviewController.updateAdminReviewApproval(req, res, next);
+});
+
+adminRouter.patch('/reviews/:id', (req, res, next) => {
+  adminReviewController.updateAdminReview(req, res, next);
+});
+
+adminRouter.delete('/reviews/:id', (req, res, next) => {
+  adminReviewController.deleteAdminReview(req, res, next);
+});
+
+// ─── DISCOUNT / PROMO CODES (ADMIN) ──────────────────────────────────────────
+const DEFAULT_DISCOUNT_COUPONS = [
+  {
+    code: 'SURPRISE15',
+    description: '15% off surprise order ($40+)',
+    discountType: 'PERCENTAGE',
+    discountValue: 15,
+    minOrderAmount: 40,
+    maxUses: 1000,
+    endDate: new Date('2027-12-31T23:59:59.000Z'),
+  },
+  {
+    code: 'VIPGOLD',
+    description: '20% off VIP order ($75+)',
+    discountType: 'PERCENTAGE',
+    discountValue: 20,
+    minOrderAmount: 75,
+    maxUses: 500,
+    endDate: new Date('2027-12-31T23:59:59.000Z'),
+  },
+  {
+    code: 'WELCOME10',
+    description: '10% welcome discount ($25+)',
+    discountType: 'PERCENTAGE',
+    discountValue: 10,
+    minOrderAmount: 25,
+    maxUses: 2000,
+    endDate: new Date('2027-12-31T23:59:59.000Z'),
+  },
+];
+
+async function ensureDefaultCouponsSeeded() {
+  const count = await prisma.discount_coupons.count();
+  if (count === 0) {
+    const now = new Date();
+    for (const def of DEFAULT_DISCOUNT_COUPONS) {
+      await prisma.discount_coupons.upsert({
+        where: { code: def.code },
+        update: {},
+        create: {
+          id: crypto.randomUUID(),
+          code: def.code,
+          description: def.description,
+          discountType: def.discountType,
+          discountValue: def.discountValue,
+          minOrderAmount: def.minOrderAmount,
+          maxUses: def.maxUses,
+          endDate: def.endDate,
+          isActive: true,
+          updatedAt: now,
+        },
+      });
+    }
+  }
+}
+
+function mapCouponToAdminDTO(c: any) {
+  return {
+    id: c.id,
+    code: c.code,
+    discountPercent: Number(c.discountValue) || 0,
+    minSpend: Number(c.minOrderAmount) || 0,
+    usageCount: Number(c.currentUses) || 0,
+    maxUsage: c.maxUses ?? undefined,
+    expiresAt: c.endDate ? new Date(c.endDate).toISOString().slice(0, 10) : '2027-12-31',
+    active: Boolean(c.isActive),
+  };
+}
+
+adminRouter.get('/discounts', async (_req, res, next) => {
+  try {
+    await ensureDefaultCouponsSeeded();
+    const coupons = await prisma.discount_coupons.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
+    res.status(200).json({
+      status: 'success',
+      data: { discounts: coupons.map(mapCouponToAdminDTO) },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.post('/discounts', async (req, res, next) => {
+  try {
+    const rawCode = String(req.body.code || '').trim().toUpperCase();
+    if (!rawCode) {
+      res.status(400).json({ status: 'error', message: 'Discount code is required' });
+      return;
+    }
+    const discountPercent = Math.min(100, Math.max(1, Number(req.body.discountPercent) || 10));
+    const minSpend = Math.max(0, Number(req.body.minSpend) || 0);
+    const maxUsage = req.body.maxUsage !== undefined && req.body.maxUsage !== null ? Number(req.body.maxUsage) : null;
+    const expiresAt = req.body.expiresAt ? new Date(req.body.expiresAt) : new Date('2027-12-31T23:59:59.000Z');
+    const active = req.body.active !== false;
+    const now = new Date();
+
+    const coupon = await prisma.discount_coupons.upsert({
+      where: { code: rawCode },
+      update: {
+        discountType: 'PERCENTAGE',
+        discountValue: discountPercent,
+        minOrderAmount: minSpend,
+        maxUses: maxUsage,
+        endDate: isNaN(expiresAt.getTime()) ? new Date('2027-12-31T23:59:59.000Z') : expiresAt,
+        isActive: active,
+        updatedAt: now,
+      },
+      create: {
+        id: crypto.randomUUID(),
+        code: rawCode,
+        description: `${discountPercent}% off promo code`,
+        discountType: 'PERCENTAGE',
+        discountValue: discountPercent,
+        minOrderAmount: minSpend,
+        maxUses: maxUsage,
+        endDate: isNaN(expiresAt.getTime()) ? new Date('2027-12-31T23:59:59.000Z') : expiresAt,
+        isActive: active,
+        updatedAt: now,
+      },
+    });
+
+    res.status(201).json({
+      status: 'success',
+      data: { discount: mapCouponToAdminDTO(coupon) },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.patch('/discounts/:id/toggle', async (req, res, next) => {
+  try {
+    const existing = await prisma.discount_coupons.findUnique({ where: { id: req.params.id } });
+    if (!existing) {
+      res.status(404).json({ status: 'error', message: 'Discount code not found' });
+      return;
+    }
+    const updated = await prisma.discount_coupons.update({
+      where: { id: existing.id },
+      data: { isActive: !existing.isActive, updatedAt: new Date() },
+    });
+    res.status(200).json({
+      status: 'success',
+      data: { discount: mapCouponToAdminDTO(updated) },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+adminRouter.delete('/discounts/:id', async (req, res, next) => {
+  try {
+    await prisma.discount_coupons.delete({ where: { id: req.params.id } });
+    res.status(200).json({ status: 'success', message: 'Discount code deleted' });
+  } catch (error) {
+    next(error);
+  }
+});

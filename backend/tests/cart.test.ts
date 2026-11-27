@@ -17,7 +17,6 @@ describe('Shopping Cart API', () => {
     expect(res.body.data.cart.itemCount).toBe(0);
     expect(res.body.data.cart.subtotal).toBe(0);
     expect(res.body.data.cart.shipping).toBe(0);
-    expect(res.body.data.cart.freeShippingThreshold).toBe(50);
   });
 
   it('POST /api/cart/items should add Halloween product with ring size and scent', async () => {
@@ -36,9 +35,7 @@ describe('Shopping Cart API', () => {
     const cart = res.body.data.cart;
     expect(cart.itemCount).toBe(1);
     expect(cart.subtotal).toBe(19.99);
-    expect(cart.freeShippingEligible).toBe(false);
-    expect(cart.shipping).toBe(5.99);
-    expect(cart.amountNeededForFreeShipping).toBe(30.01);
+    expect(cart.shipping).toBe(4.99);
 
     expect(cart.items.length).toBe(1);
     const item = cart.items[0];
@@ -50,7 +47,7 @@ describe('Shopping Cart API', () => {
     addedItemId = item.id;
   });
 
-  it('PATCH /api/cart/items/:itemId should update quantity to 3 and trigger free shipping (> $50)', async () => {
+  it('PATCH /api/cart/items/:itemId should update quantity to 3 with flat tracked shipping', async () => {
     expect(addedItemId).toBeDefined();
 
     const res = await request(app)
@@ -62,10 +59,8 @@ describe('Shopping Cart API', () => {
     const cart = res.body.data.cart;
     expect(cart.itemCount).toBe(3);
     expect(cart.subtotal).toBe(59.97); // 19.99 * 3
-    expect(cart.freeShippingEligible).toBe(true);
-    expect(cart.shipping).toBe(0);
-    expect(cart.total).toBe(59.97);
-    expect(cart.amountNeededForFreeShipping).toBe(0);
+    expect(cart.shipping).toBe(4.99);
+    expect(cart.total).toBe(64.96);
   });
 
   it('DELETE /api/cart/items/:itemId should remove the item from cart', async () => {

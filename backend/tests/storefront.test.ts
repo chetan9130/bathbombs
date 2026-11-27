@@ -148,7 +148,7 @@ describe('Storefront & Admin Customization API', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
           topStickyAnnouncementBar: {
-            announcementCopy: '⚡ FLASH SALE: FREE SHIPPING ON ALL CASH CANDLES TODAY ONLY!',
+            announcementCopy: '⚡ FLASH SALE: SPECIAL CASH PRIZES IN EVERY CANDLE TODAY ONLY!',
           },
           promotionalDiscountAlertBar: {
             promoCode: 'SPOOKY20',

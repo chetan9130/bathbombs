@@ -43,6 +43,7 @@ import { AdminCommissions } from '../components/admin/AdminCommissions';
 import { AdminReports } from '../components/admin/AdminReports';
 import { AdminSettings } from '../components/admin/AdminSettings';
 import { AdminPermissions } from '../components/admin/AdminPermissions';
+import { AdminReviews } from '../components/admin/AdminReviews';
 import { appraisalService } from '../services/appraisalService';
 import { AdminPermissionDenied } from '../components/admin/AdminPermissionDenied';
 import {
@@ -190,6 +191,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     settings: ['settings'],
     permissions: [],
     appraisals: [],
+    reviews: [],
   }), []);
 
   const loadedSectionsRef = React.useRef<Set<AdminSectionKey>>(new Set());
@@ -673,8 +675,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     setCollections(adminService.getCollections());
   };
 
-  const handleRemoveProductFromCollection = async (productId: string) => {
-    await adminService.removeProductFromCollection(productId);
+  const handleRemoveProductFromCollection = async (productId: string, collectionId?: string) => {
+    await adminService.removeProductFromCollection(productId, collectionId);
     await refreshProducts();
     setCollections(adminService.getCollections());
   };
@@ -1036,6 +1038,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     onShowToast={onShowToast}
                   />
                 )}
+
+              {activeTab === 'reviews' && (
+                <AdminReviews onShowToast={onShowToast} />
+              )}
 
               {activeTab === 'permissions' && (
                 <AdminPermissions

@@ -97,7 +97,7 @@ function getCategorySEO(category?: string): { title: string; description: string
     case 'Bath & Body':
       return {
         title: `Surprise Cash Bath Bombs & Fizzy Body Treats ${BRAND_SUFFIX}`,
-        description: `Unwind with fizzy moisturizing bath bombs and body treats containing genuine cash and sparkling jewelry surprises. 100% win in every fragrant bath product!`,
+        description: `Unwind with fizzy moisturizing bath bombs and body treats containing genuine cash and sparkling jewelry surprises. Authentic surprise in every fragrant bath product!`,
       };
     case 'Wax Melts':
       return {

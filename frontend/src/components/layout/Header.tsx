@@ -10,7 +10,6 @@ import {
   X,
   Star,
   Truck,
-  Gift,
   Flame,
   LogOut,
   PackageCheck,
@@ -42,9 +41,6 @@ import {
   type SubCategoryItem,
   getCleanCollectionUrl,
 } from '../../data/navigationCategories';
-import {
-  FREE_SHIPPING_THRESHOLD,
-} from '../../config/policyConstants';
 
 export interface HeaderProps {
   cartCount?: number;
@@ -233,7 +229,7 @@ export const Header: React.FC<HeaderProps> = ({
   const topTimerSeconds = String(topCountdownSecs % 60).padStart(2, '0');
 
   const [announcementText, setAnnouncementText] = useState(() => {
-    return adminService.getHomepageContent().announcementText || `Free Shipping $${FREE_SHIPPING_THRESHOLD}+ • Guaranteed Real Cash ($2-$2,500) or Jewelry in Every Item`;
+    return adminService.getHomepageContent().announcementText || `Fast Tracked Shipping Nationwide`;
   });
 
   useEffect(() => {
@@ -1114,8 +1110,8 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       {/* 1. Top Announcement Ribbon with Live Urgency Countdown Timer */}
-      <div className="block bg-[#FCF2F4] border-b border-[#F4E3EC] text-[11px] font-semibold text-[#141219] py-1.5 px-3 sm:px-4 relative z-30">
-        <div className="max-w-[1460px] mx-auto flex items-center justify-between gap-2">
+      <div className="block bg-[#FCF2F4] border-b border-[#F4E3EC] text-[11px] font-semibold text-[#141219] py-1.5 relative z-30">
+        <div className="max-w-[1460px] mx-auto px-2 sm:px-6 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-[#141219] truncate min-w-0">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#D30915] text-white font-black text-[9.5px] uppercase tracking-wider shadow-2xs shrink-0">
               <Zap className="w-2.5 h-2.5 fill-white animate-pulse" />
@@ -1150,8 +1146,8 @@ export const Header: React.FC<HeaderProps> = ({
             </button>
             <span className="text-[#e2d5de] hidden xl:inline">|</span>
             <div className="hidden xl:flex items-center gap-1.5">
-              <Gift className="w-3.5 h-3.5 text-[#D30915] shrink-0" />
-              <span>Free Shipping ${FREE_SHIPPING_THRESHOLD}+</span>
+              <Truck className="w-3.5 h-3.5 text-[#D30915] shrink-0" />
+              <span>Fast Tracked Shipping</span>
             </div>
             <span className="text-[#e2d5de]">|</span>
             <a
@@ -1206,7 +1202,7 @@ export const Header: React.FC<HeaderProps> = ({
       </div>
 
       {/* 2. Flying / Floating Main Brand & Navigation Header Bar */}
-      <header className={`sticky top-0 z-40 w-full max-w-full pointer-events-none pt-2 sm:pt-2.5 pb-2.5 sm:pb-3 px-2 sm:px-3 lg:px-4 2xl:px-6 transition-all duration-300 ${isScrolled ? '' : 'bg-[#FCF2F4]'
+      <header className={`sticky top-0 z-40 w-full max-w-full pointer-events-none pt-2 sm:pt-2.5 pb-2.5 sm:pb-3 transition-all duration-300 ${isScrolled ? '' : 'bg-white'
         }`}>
         {/* Top Edge Blur Strip: blurs content in the top gap above the navbar while scrolling */}
         <div
@@ -1219,8 +1215,9 @@ export const Header: React.FC<HeaderProps> = ({
           }}
         />
 
-        {/* Floating Navbar Card (Solid White, No Blur Back) */}
-        <div className="relative pointer-events-auto w-full max-w-[1540px] 2xl:max-w-[1600px] mx-auto rounded-[20px] sm:rounded-[24px] bg-white border border-[#eedfe8] shadow-[0_4px_25px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.02)] px-3 sm:px-4 lg:px-5 2xl:px-6 py-2 transition-all">
+        <div className="max-w-[1460px] mx-auto px-2 sm:px-6">
+          {/* Floating Navbar Card (Solid White, No Blur Back) */}
+          <div className="relative pointer-events-auto w-full rounded-[20px] sm:rounded-[24px] bg-white border border-[#eedfe8] shadow-[0_4px_25px_rgba(0,0,0,0.06),0_1px_3px_rgba(0,0,0,0.02)] px-3 sm:px-4 lg:px-5 2xl:px-6 py-2 transition-all">
           <div className="relative flex items-center justify-between gap-2.5 sm:gap-3 xl:gap-5">
 
             {/* Left Block: Brand Logo */}
@@ -1843,18 +1840,6 @@ export const Header: React.FC<HeaderProps> = ({
                       ) : (
                         <span>{cat.name}</span>
                       )}
-                      {cat.badge && (
-                        <>
-                          {/* Full badge on wide monitors (>= 1540px) */}
-                          <span className="hidden min-[1540px]:inline-block text-[8px] xl:text-[8.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#FF3366] text-white ml-0.5 shrink-0 shadow-2xs">
-                            {cat.badge}
-                          </span>
-                          {/* Compact micro badge on standard/medium laptops (1220px - 1539px) */}
-                          <span className="hidden min-[1220px]:inline-block min-[1540px]:hidden text-[7.5px] font-black uppercase tracking-tight px-1 py-0.2 rounded-full bg-[#FF3366] text-white ml-0.5 shrink-0">
-                            {cat.slug === 'candles' ? 'HOT' : 'GEMS'}
-                          </span>
-                        </>
-                      )}
                       {hasSub && cat.id !== 'jewelry' && (
                         <ChevronDown
                           className={`w-3 h-3 min-[1360px]:w-3.5 min-[1360px]:h-3.5 text-[#716d77] transition-transform duration-200 group-hover:text-[#D30915] shrink-0 ${isMegaActive ? 'rotate-180 text-[#D30915]' : ''
@@ -1959,21 +1944,19 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   {/* Parent Mega Menu Container */}
                   <div
-                    className="w-full bg-white rounded-b-[20px] border border-stone-200 border-t-0 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] relative"
+                    className="bg-white rounded-b-[16px] border border-stone-200 border-t-0 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] relative"
                     style={{
-                      width: '100%',
-                      maxWidth: 'min(1280px, 100%)',
-                      left: 0,
-                      right: 0,
-                      margin: '0 auto',
-                      padding: '16px 20px',
+                      width: 'fit-content',
+                      maxWidth: '100%',
+                      margin: '0',
+                      padding: '12px 16px',
                       boxSizing: 'border-box',
                       overflow: 'hidden',
-                      borderRadius: '0 0 16px 16px',
+                      borderRadius: '0 0 14px 14px',
                     }}
                   >
                     {/* Top Bar: Clean, Straight Category Title & View All */}
-                    <div className="flex items-center justify-between gap-4 pb-2.5 mb-3 border-b border-stone-100">
+                    <div className="flex items-center justify-between gap-6 pb-2 mb-2 border-b border-stone-100">
                       <div className="flex items-center gap-2">
                         <span className="w-2 h-2 rounded-full bg-[#D30915]" />
                         <span className="font-extrabold text-xs uppercase tracking-wider text-stone-900 whitespace-nowrap">
@@ -1997,28 +1980,29 @@ export const Header: React.FC<HeaderProps> = ({
                       </a>
                     </div>
 
-                    {/* Content Grid: 100% straight columns */}
+                    {/* Content Grid: Compact fit-content columns with no excess white space */}
                     <div
                       style={{
                         display: 'grid',
                         gridTemplateColumns:
                           cat.columns && cat.columns.length === 3
-                            ? 'minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(160px, 240px)'
-                            : 'minmax(0, 1.2fr) minmax(0, 1fr) minmax(160px, 240px)',
-                        gap: '14px',
+                            ? 'repeat(3, max-content) 185px'
+                            : 'repeat(2, max-content) 185px',
+                        columnGap: '22px',
+                        rowGap: '10px',
                         alignItems: 'start',
                       }}
                     >
                       {/* Primary Subcategory Columns */}
                       {cat.columns.map((col, idx) => (
-                        <div key={idx} className="flex flex-col min-w-0">
-                          <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-stone-100 min-w-0">
+                        <div key={idx} className="flex flex-col min-w-0 pr-1">
+                          <div className="flex items-center gap-1.5 pb-1.5 mb-1.5 border-b border-stone-100 min-w-0">
                             <div className="w-1.5 h-3 rounded-full bg-[#D30915] shrink-0" />
-                            <h4 className="text-stone-900 uppercase m-0 text-xs font-bold tracking-wider whitespace-nowrap">
+                            <h4 className="text-stone-900 uppercase m-0 text-[11.5px] font-bold tracking-wider whitespace-nowrap">
                               {col.heading}
                             </h4>
                           </div>
-                          <ul className="space-y-0.5 p-0 m-0 list-none">
+                          <ul className="space-y-0 p-0 m-0 list-none">
                             {col.items.map((item) => (
                               <li key={item.id}>
                                 <a
@@ -2029,19 +2013,12 @@ export const Header: React.FC<HeaderProps> = ({
                                       handleSubCategoryClick(cat, item);
                                     }
                                   }}
-                                  className="w-full text-left group/sub flex items-center justify-between gap-2 py-1 text-[13px] xl:text-[13.5px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer min-w-0"
+                                  className="w-fit text-left group/sub flex items-center gap-1.5 py-0.5 text-[12.5px] xl:text-[13px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer whitespace-nowrap"
                                 >
-                                  <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-stone-300 group-hover/sub:bg-[#D30915] group-hover/sub:scale-125 transition-all shrink-0" />
-                                    <span className="group-hover/sub:translate-x-0.5 transition-transform truncate">
-                                      {item.name}
-                                    </span>
-                                  </div>
-                                  {item.badge && (
-                                    <span className="text-[9.5px] xl:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200 shrink-0 whitespace-nowrap">
-                                      {item.badge}
-                                    </span>
-                                  )}
+                                  <span className="w-1.5 h-1.5 rounded-full bg-stone-300 group-hover/sub:bg-[#D30915] group-hover/sub:scale-125 transition-all shrink-0" />
+                                  <span className="group-hover/sub:translate-x-0.5 transition-transform">
+                                    {item.name}
+                                  </span>
                                 </a>
                               </li>
                             ))}
@@ -2051,14 +2028,14 @@ export const Header: React.FC<HeaderProps> = ({
 
                       {/* For 1-column categories: Clean straight "Shop by Surprise" column */}
                       {cat.columns.length === 1 && (
-                        <div className="flex flex-col min-w-0">
-                          <div className="flex items-center gap-2 pb-2 mb-2.5 border-b border-stone-100 min-w-0">
+                        <div className="flex flex-col min-w-0 pr-1">
+                          <div className="flex items-center gap-1.5 pb-1.5 mb-1.5 border-b border-stone-100 min-w-0">
                             <div className="w-1.5 h-3 rounded-full bg-amber-500 shrink-0" />
-                            <h4 className="text-stone-900 uppercase m-0 text-xs font-bold tracking-wider whitespace-nowrap">
+                            <h4 className="text-stone-900 uppercase m-0 text-[11.5px] font-bold tracking-wider whitespace-nowrap">
                               Shop by Surprise
                             </h4>
                           </div>
-                          <ul className="space-y-0.5 p-0 m-0 list-none">
+                          <ul className="space-y-0 p-0 m-0 list-none">
                             <li>
                               <button
                                 type="button"
@@ -2067,16 +2044,11 @@ export const Header: React.FC<HeaderProps> = ({
                                   setDisplayedMegaCategory(null);
                                   onSearch?.('Cash ' + cat.name);
                                 }}
-                                className="w-full text-left group/sub flex items-center justify-between gap-2 py-1 text-[13px] xl:text-[13.5px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer min-w-0"
+                                className="w-fit text-left group/sub flex items-center gap-1.5 py-0.5 text-[12.5px] xl:text-[13px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer whitespace-nowrap"
                               >
-                                <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover/sub:scale-125 transition-all shrink-0" />
-                                  <span className="group-hover/sub:translate-x-0.5 transition-transform truncate">
-                                    Cash Inside Reveals
-                                  </span>
-                                </div>
-                                <span className="text-[9.5px] xl:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 whitespace-nowrap">
-                                  💵 Cash
+                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 group-hover/sub:scale-125 transition-all shrink-0" />
+                                <span className="group-hover/sub:translate-x-0.5 transition-transform">
+                                  Cash Inside Reveals
                                 </span>
                               </button>
                             </li>
@@ -2088,16 +2060,11 @@ export const Header: React.FC<HeaderProps> = ({
                                   setDisplayedMegaCategory(null);
                                   onSearch?.('Jewelry ' + cat.name);
                                 }}
-                                className="w-full text-left group/sub flex items-center justify-between gap-2 py-1 text-[13px] xl:text-[13.5px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer min-w-0"
+                                className="w-fit text-left group/sub flex items-center gap-1.5 py-0.5 text-[12.5px] xl:text-[13px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer whitespace-nowrap"
                               >
-                                <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-purple-400 group-hover/sub:scale-125 transition-all shrink-0" />
-                                  <span className="group-hover/sub:translate-x-0.5 transition-transform truncate">
-                                    Jewelry Inside Reveals
-                                  </span>
-                                </div>
-                                <span className="text-[9.5px] xl:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-purple-50 text-purple-700 border border-purple-200 shrink-0 whitespace-nowrap">
-                                  💎 Jewelry
+                                <span className="w-1.5 h-1.5 rounded-full bg-purple-400 group-hover/sub:scale-125 transition-all shrink-0" />
+                                <span className="group-hover/sub:translate-x-0.5 transition-transform">
+                                  Jewelry Inside Reveals
                                 </span>
                               </button>
                             </li>
@@ -2110,16 +2077,11 @@ export const Header: React.FC<HeaderProps> = ({
                                     handleCategoryClick(cat);
                                   }
                                 }}
-                                className="w-full text-left group/sub flex items-center justify-between gap-2 py-1 text-[13px] xl:text-[13.5px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer min-w-0"
+                                className="w-fit text-left group/sub flex items-center gap-1.5 py-0.5 text-[12.5px] xl:text-[13px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer whitespace-nowrap"
                               >
-                                <div className="flex items-center gap-1.5 min-w-0 flex-1">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-amber-400 group-hover/sub:scale-125 transition-all shrink-0" />
-                                  <span className="group-hover/sub:translate-x-0.5 transition-transform truncate">
-                                    Best Seller Reveals
-                                  </span>
-                                </div>
-                                <span className="text-[9.5px] xl:text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 shrink-0 whitespace-nowrap">
-                                  ★ Popular
+                                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 group-hover/sub:scale-125 transition-all shrink-0" />
+                                <span className="group-hover/sub:translate-x-0.5 transition-transform">
+                                  Best Seller Reveals
                                 </span>
                               </a>
                             </li>
@@ -2132,16 +2094,11 @@ export const Header: React.FC<HeaderProps> = ({
                                     handleCategoryClick(cat);
                                   }
                                 }}
-                                className="w-full text-left group/sub flex items-center justify-between gap-3 py-1 text-[13.5px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer whitespace-nowrap"
+                                className="w-fit text-left group/sub flex items-center gap-1.5 py-0.5 text-[12.5px] xl:text-[13px] font-medium text-stone-700 hover:text-[#D30915] transition-colors cursor-pointer whitespace-nowrap"
                               >
-                                <div className="flex items-center gap-2 min-w-0">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-rose-400 group-hover/sub:scale-125 transition-all shrink-0" />
-                                  <span className="group-hover/sub:translate-x-0.5 transition-transform whitespace-nowrap">
-                                    Gift Sets &amp; Bundles
-                                  </span>
-                                </div>
-                                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-stone-100 text-stone-700 border border-stone-200 shrink-0 whitespace-nowrap">
-                                  🎁 Gift
+                                <span className="w-1.5 h-1.5 rounded-full bg-rose-400 group-hover/sub:scale-125 transition-all shrink-0" />
+                                <span className="group-hover/sub:translate-x-0.5 transition-transform whitespace-nowrap">
+                                  Gift Sets &amp; Bundles
                                 </span>
                               </a>
                             </li>
@@ -2151,7 +2108,7 @@ export const Header: React.FC<HeaderProps> = ({
 
                       {/* Right Spotlight Promo Card (Displays Full Product Image on Clean White Background) */}
                       {cat.spotlight && (
-                        <div className="flex flex-col min-w-0 shrink-0 w-full max-w-[240px]">
+                        <div className="flex flex-col min-w-0 shrink-0 w-[185px]">
                           <div
                             onClick={() => {
                               setActiveMegaCategory(null);
@@ -2162,16 +2119,16 @@ export const Header: React.FC<HeaderProps> = ({
                                 onNavigate?.('shop');
                               }
                             }}
-                            className="group/promo relative flex flex-col bg-white border border-stone-200 hover:border-stone-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer w-full max-w-[240px] rounded-[12px] overflow-hidden box-border"
+                            className="group/promo relative flex flex-col bg-white border border-stone-200 hover:border-stone-400 transition-all duration-300 shadow-xs hover:shadow-md cursor-pointer w-[185px] rounded-[10px] overflow-hidden box-border"
                           >
                             {/* Image Container: Pure white background, no pink gradient or overlay badges */}
                             <div
                               className="relative w-full flex items-center justify-center bg-white overflow-hidden"
                               style={{
                                 width: '100%',
-                                height: '175px',
-                                maxHeight: '185px',
-                                borderRadius: '12px 12px 0 0',
+                                height: '135px',
+                                maxHeight: '140px',
+                                borderRadius: '10px 10px 0 0',
                                 overflow: 'hidden',
                                 position: 'relative',
                               }}
@@ -2183,22 +2140,22 @@ export const Header: React.FC<HeaderProps> = ({
                                 style={{
                                   width: '100%',
                                   height: '100%',
-                                  maxHeight: '175px',
+                                  maxHeight: '135px',
                                   objectFit: 'contain',
                                   objectPosition: 'center',
                                   display: 'block',
-                                  padding: '6px',
+                                  padding: '4px',
                                   boxSizing: 'border-box',
                                 }}
                               />
                             </div>
 
                             {/* Details below image: Only clean text */}
-                            <div className="p-2 flex items-center justify-between gap-1.5 bg-white border-t border-stone-100 min-w-0">
-                              <strong className="font-bold text-xs text-stone-900 group-hover/promo:text-[#D30915] transition-colors truncate">
+                            <div className="px-2 py-1.5 flex items-center justify-between gap-1 bg-white border-t border-stone-100 min-w-0">
+                              <strong className="font-bold text-[11px] text-stone-900 group-hover/promo:text-[#D30915] transition-colors truncate">
                                 {cat.spotlight.title}
                               </strong>
-                              <span className="text-[10.5px] font-bold text-[#D30915] flex items-center gap-1 shrink-0 whitespace-nowrap">
+                              <span className="text-[10px] font-bold text-[#D30915] flex items-center gap-0.5 shrink-0 whitespace-nowrap">
                                 Shop {cat.id !== 'jewelry' && (
                                   <ArrowRight className="w-3 h-3 group-hover/promo:translate-x-1 transition-transform" />
                                 )}
@@ -2213,6 +2170,7 @@ export const Header: React.FC<HeaderProps> = ({
               );
             })()}
           </nav>
+          </div>
         </div>
       </header>
 
@@ -2326,11 +2284,6 @@ export const Header: React.FC<HeaderProps> = ({
                                   : 'Become a Representative'
                                 : cat.name}
                             </span>
-                            {cat.id === 'jewelry' && cat.badge && (
-                              <span className="text-[8.5px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-[#FF3366] text-white">
-                                {cat.badge}
-                              </span>
-                            )}
                           </div>
                           <ArrowRight className="w-3.5 h-3.5 text-[#beb8c2]" />
                         </a>
@@ -2349,11 +2302,6 @@ export const Header: React.FC<HeaderProps> = ({
                         >
                           <div className="flex items-center gap-2">
                             <span>{cat.name}</span>
-                            {cat.badge && (
-                              <span className="text-[8.5px] font-black uppercase tracking-wider px-1.5 py-0.2 rounded-full bg-[#D30915] text-white">
-                                {cat.badge}
-                              </span>
-                            )}
                           </div>
                           <ChevronDown
                             className={`w-4 h-4 text-[#8a858f] transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#D30915]' : ''
@@ -2382,11 +2330,6 @@ export const Header: React.FC<HeaderProps> = ({
                                 className="w-full min-h-[40px] px-3 py-1.5 rounded-[10px] flex items-center justify-between text-left text-xs font-semibold text-[#302936] hover:bg-[#fff0f3] hover:text-[#D30915] transition-colors cursor-pointer"
                               >
                                 <span className="truncate">{sub.name}</span>
-                                {sub.badge && (
-                                  <span className="text-[8.5px] font-black px-1.5 py-0.2 rounded-full bg-[#fff0f3] text-[#D30915] border border-[#fecdd3] shrink-0 ml-1.5">
-                                    {sub.badge}
-                                  </span>
-                                )}
                               </a>
                             ))}
                             <a

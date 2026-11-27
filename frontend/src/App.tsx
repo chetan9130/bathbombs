@@ -6,8 +6,6 @@ import { MinimalCheckoutHeader } from './components/layout/MinimalCheckoutHeader
 import { usePathname, isCheckoutRoute } from './hooks/usePathname';
 import { AuthModal } from './components/auth/AuthModal';
 import { CartDrawer } from './components/cart/CartDrawer';
-import { CartExitIntentModal } from './components/cart/CartExitIntentModal';
-import { useCartExitIntent } from './hooks/useCartExitIntent';
 import { ToastNotification, type ToastData } from './components/ui/ToastNotification';
 import { Home } from './pages/Home';
 import { Shop } from './pages/Shop';
@@ -165,6 +163,7 @@ export function App() {
       return 'checkout';
     }
     if (
+      path === '/order-confirmation' ||
       path.startsWith('/order-confirmation/') ||
       path === '/thank-you' ||
       path === '/order-success'
@@ -229,7 +228,7 @@ export function App() {
       return 'not-found';
     }
 
-    if (path === '/' || path === '') {
+    if (path === '/' || path === '' || path === '/login') {
       return 'home';
     }
 
@@ -488,24 +487,6 @@ export function App() {
   const [toast, setToast] = useState<ToastData | null>(null);
   const [navDirection, setNavDirection] = useState<'forward' | 'backward'>('forward');
 
-  // Cart Abandonment Exit-Intent hook with session and 24h frequency control
-  const { isExitIntentOpen, closeExitIntent } = useCartExitIntent({
-    cart,
-    enabled:
-      currentView !== 'admin' &&
-      currentView !== 'admin-login' &&
-      currentView !== 'order-confirmation',
-  });
-
-  const handleClaimExitDiscount = (promoCode: string) => {
-    setAppliedCheckoutPromo(promoCode);
-    showToast(`VIP Promo ${promoCode} applied! 15% OFF your order.`, {
-      title: 'Discount Activated',
-      type: 'success',
-    });
-    handleTriggerCheckout();
-  };
-
   // Track scroll position per page for smooth return navigation
   const scrollPositions = useRef<Record<string, number>>({});
 
@@ -592,15 +573,14 @@ export function App() {
           window.history.pushState({ view: 'home' }, '', '/');
         }
         setIsAuthOpen(true);
+        showToast(
+          detail?.message || 'Your session has expired. Please sign in again.',
+          {
+            title: 'Session Expired',
+            type: 'info',
+          }
+        );
       }
-
-      showToast(
-        detail?.message || 'Your session has expired. Please sign in again.',
-        {
-          title: 'Session Expired',
-          type: 'info',
-        }
-      );
     };
 
     // Referral attribution is confirmed against the backend. Calling
@@ -850,7 +830,7 @@ export function App() {
       collection: 'Explore authentic handcrafted surprise reveals with guaranteed real cash ($2 - $2,500) or fine jewelry inside.',
       categories: 'Shop by surprise category: Cash Candles, Jewelry Candles, Wax Melts, and Curated Monthly Surprise Boxes.',
       'product-details': selectedProduct?.description || 'Handcrafted luxury soy candle with guaranteed hidden surprises inside.',
-      checkout: 'Complete your purchase with 256-bit SSL encrypted checkout and 100% win guarantee protection.',
+      checkout: 'Complete your purchase with 256-bit SSL encrypted checkout and guaranteed authentic surprise inside.',
       'order-confirmation': 'Your surprise package has been ordered and is preparing for express delivery.',
       account: 'Manage your profile, tracked shipping addresses, orders, and consultant status.',
       affiliate: 'Earn 20% direct customer commissions plus 5 levels of team overrides up to 35% total compensation.',
@@ -2291,15 +2271,6 @@ export function App() {
         onUpdateQuantity={handleUpdateQuantity}
         onRemoveItem={handleRemoveItem}
         onCheckout={handleTriggerCheckout}
-      />
-
-      {/* Cart Abandonment Exit-Intent Modal */}
-      <CartExitIntentModal
-        isOpen={isExitIntentOpen}
-        onClose={closeExitIntent}
-        cart={cart}
-        onClaimDiscount={handleClaimExitDiscount}
-        onViewCart={() => setIsCartOpen(true)}
       />
 
       {/* Representative Consultant Subscription & Enrollment Modal */}

@@ -42,15 +42,15 @@ export const settingsRouter = Router();
 settingsRouter.get(
   '/',
   (req, res, next) => {
-    // If request contains authorization or is under /api/admin, require Admin auth
-    if (req.baseUrl.includes('/admin') || req.headers.authorization) {
+    // Only require Admin role when accessed via /api/admin/settings (or when an Admin explicitly requests full settings)
+    if (req.baseUrl.includes('/admin')) {
       return authenticate(req, res, () => {
         requireRole(UserRole.ADMIN)(req, res, () => {
           settingsController.getSettings(req, res, next);
         });
       });
     }
-    // Otherwise serve public settings
+    // Public /api/settings and /api/store-settings always return public store settings even for logged-in shoppers/reps
     return settingsController.getPublicSettings(req, res, next);
   }
 );

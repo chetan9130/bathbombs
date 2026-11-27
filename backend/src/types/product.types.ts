@@ -87,6 +87,8 @@ export interface ProductResponseDTO {
   variants?: ProductVariantDTO[];
   limitedBatchInfo: LimitedBatchInfo;
   surpriseRevealInfo: SurpriseRevealInfo;
+  surpriseType?: string | null;
+  surpriseValue?: string | number | null;
   trustBadges: string[];
   reviewsSummary: ReviewsSummary;
   collections?: Array<{ id: string; name: string; slug: string }>;
@@ -115,6 +117,7 @@ export interface CreateProductDTO {
   compareAtPrice?: number | null;
   imageUrl?: string | null;
   categoryId?: string | null;
+  categorySlug?: string | null;
   surpriseType?: string | null;
   surpriseValue?: number | null;
   badge?: string | null;

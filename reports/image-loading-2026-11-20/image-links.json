@@ -1,0 +1,13 @@
+{
+  "checked": 3355,
+  "bad": [],
+  "fixed": [
+    {
+      "url": "/assets/ilovesurprises/cash-money-candles-new/48-pumpkin-spice-cash-money-candle.webp",
+      "status": 403,
+      "type": "text/html",
+      "recheckStatus": 200,
+      "fix": "Public product image file permissions changed to 0644"
+    }
+  ]
+}

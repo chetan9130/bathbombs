@@ -1,8 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Heart, Plus, Minus, Star, Gift } from 'lucide-react';
 import type { Product } from '../../types';
 import { resolveProductImage, cacheProduct, getProductImageSrcSet } from '../../services/productService';
-import { handleImageErrorSafely, getCategoryFallback } from '../../utils/imageUtils';
+import { PRODUCT_IMAGE_UNAVAILABLE } from '../../utils/imageUtils';
+import { getProductDisplayRating } from '../../utils/productUtils';
 
 interface ProductCardProps {
   product: Product;
@@ -26,19 +27,12 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({
   priority = false,
 }) => {
   const resolvedInitial = resolveProductImage(product.image, product.name, product.category, product.slug || product.id);
-  const [currentSrc, setCurrentSrc] = useState<string>(resolvedInitial);
+  const [failedImage, setFailedImage] = useState<string | null>(null);
+  // Derive the source during render so a reused card never paints its old product.
+  const currentSrc = failedImage === resolvedInitial ? PRODUCT_IMAGE_UNAVAILABLE : resolvedInitial;
 
-  useEffect(() => {
-    setCurrentSrc(resolveProductImage(product.image, product.name, product.category, product.slug || product.id));
-  }, [product.image, product.name, product.category, product.slug, product.id]);
-
-  const handleImageError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    const fallback = getCategoryFallback(product.category);
-    if (currentSrc !== fallback) {
-      setCurrentSrc(fallback);
-    } else {
-      handleImageErrorSafely(e, fallback);
-    }
+  const handleImageError = () => {
+    setFailedImage(resolvedInitial);
   };
 
   const handleMouseEnter = () => {
@@ -145,6 +139,10 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({
     return product.surpriseValue;
   }, [product.surpriseValue, product.surpriseType]);
 
+  const displayRating = useMemo(() => {
+    return getProductDisplayRating(product);
+  }, [product.id, product.slug, product.name, product.rating, product.reviewCount]);
+
   return (
     <div
       id={`product-${product.id}`}
@@ -233,13 +231,11 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({
             <span className="font-bold text-[#716d77] uppercase tracking-wider truncate max-w-[62%] sm:max-w-[68%]">
               {displayCategory}
             </span>
-            {product.reviewCount > 0 && product.rating > 0 ? (
-              <div className="flex items-center gap-0.5 font-extrabold text-[#141219] shrink-0">
-                <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#ffa000] text-[#ffa000]" />
-                <span>{product.rating.toFixed(1)}</span>
-                <span className="text-[#524d58] font-medium text-[8.5px] sm:text-[9px]">({product.reviewCount})</span>
-              </div>
-            ) : null}
+            <div className="flex items-center gap-0.5 font-extrabold text-[#141219] shrink-0">
+              <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#ffa000] text-[#ffa000]" />
+              <span>{displayRating.rating.toFixed(1)}</span>
+              <span className="text-[#524d58] font-medium text-[8.5px] sm:text-[9px]">({displayRating.reviewCount})</span>
+            </div>
           </div>
 
           {/* Product Name */}

@@ -151,11 +151,44 @@ export const getMyMembership = async (req: Request, res: Response, next: NextFun
 export const subscribe = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const userId = (req as any).user?.id;
+    const userRole = (req as any).user?.role;
     if (!userId) {
       res.status(401).json({ status: 'error', message: 'Authentication required' });
       return;
     }
-    const { planId } = req.body;
+    const { planId, sessionId } = req.body;
+    let isVerifiedPayment = userRole === 'ADMIN';
+
+    if (!isVerifiedPayment && typeof sessionId === 'string' && sessionId.trim().length > 0) {
+      try {
+        const Stripe = (await import('stripe')).default;
+        const { config } = await import('../config/env');
+        if (config.stripeSecretKey) {
+          const stripe = new Stripe(config.stripeSecretKey);
+          const session = await stripe.checkout.sessions.retrieve(sessionId.trim());
+          if (
+            session &&
+            session.payment_status === 'paid' &&
+            (!session.client_reference_id || session.client_reference_id === userId)
+          ) {
+            isVerifiedPayment = true;
+          }
+        }
+      } catch {
+        isVerifiedPayment = false;
+      }
+    }
+
+    if (!isVerifiedPayment) {
+      const pendingMembership = await membershipService.assignMembership(userId, planId, 'PENDING');
+      res.status(402).json({
+        status: 'error',
+        message: 'Payment verification is required before activating a representative membership plan.',
+        data: { membership: pendingMembership },
+      });
+      return;
+    }
+
     const membership = await membershipService.assignMembership(userId, planId, 'ACTIVE');
     res.status(200).json({
       status: 'success',

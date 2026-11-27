@@ -40,6 +40,9 @@ export const storefrontRouter = Router();
  *         description: Active storefront configuration.
  */
 storefrontRouter.get('/', (req, res, next) => {
+  if (!req.query.all) {
+    res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=120, stale-while-revalidate=300');
+  }
   storefrontController.getStorefrontConfig(req, res, next);
 });
 

@@ -3,11 +3,8 @@
  * Authoritative single-source-of-truth across ILoveSurprises frontend.
  */
 
-// Free shipping nationwide threshold in USD
-export const FREE_SHIPPING_THRESHOLD = 50;
-
-// Standard shipping fee when below threshold
-export const STANDARD_SHIPPING_FEE = 5.99;
+// Standard flat rate tracked shipping fee across all orders
+export const STANDARD_SHIPPING_FEE = 4.99;
 
 // Official customer return window in days (matches RefundPolicy.tsx)
 export const RETURN_POLICY_DAYS = 60;
@@ -29,5 +26,5 @@ export const OFFICIAL_SOCIAL_LINKS = {
   instagram: 'https://www.instagram.com/ilovesurprises',
   tiktok: 'https://www.tiktok.com/@ilovesurprises',
   // Twitter / X handle unconfirmed in metadata; base domain used
-  twitter: 'https://twitter.com',
+  twitter: 'https://x.com/ilovesurprises',
 };

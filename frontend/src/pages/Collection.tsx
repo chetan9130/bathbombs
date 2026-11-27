@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useProductsByCollection } from '../hooks/useProducts';
 import { deduplicateProducts } from '../utils/productUtils';
+import { getCategoryDefaultImage } from '../services/productService';
 import { ProductCard } from '../components/products/ProductCard';
 import { ProductCardSkeleton } from '../components/ui/ProductCardSkeleton';
 import type { Product, CartItem } from '../types';
@@ -127,11 +128,11 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
 
   // Clamp current page if URL specifies a page greater than totalPages
   useEffect(() => {
-    if (totalPages > 0 && currentPage > totalPages) {
+    if (!isLoading && !queryError && collection && totalPages > 0 && currentPage > totalPages) {
       setCurrentPage(totalPages);
       updateUrlParams(totalPages, sortBy);
     }
-  }, [totalPages, currentPage, sortBy, updateUrlParams]);
+  }, [isLoading, queryError, collection, totalPages, currentPage, sortBy, updateUrlParams]);
 
   const handlePageChange = useCallback((newPage: number) => {
     const validPage = Math.max(1, Math.min(totalPages || 1, newPage));
@@ -176,6 +177,18 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
     }
     return unique;
   }, [isDesktop, products]);
+
+  const collectionHeroImage = useMemo(() => {
+    const rawImg = collection?.imageUrl;
+    const isGoldNuggetFallback = rawImg && rawImg.includes('93d459aa-d530-474d-ba4c-32fb9af4f94c');
+    if (rawImg && !isGoldNuggetFallback) {
+      return rawImg;
+    }
+    if (displayedProducts.length > 0 && displayedProducts[0]?.image) {
+      return displayedProducts[0].image;
+    }
+    return getCategoryDefaultImage(collection?.title || collectionHandle);
+  }, [collection?.imageUrl, collection?.title, collectionHandle, displayedProducts]);
 
   // Set document title
   useEffect(() => {
@@ -289,16 +302,16 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
           </div>
 
           {/* Authentic Collection Image Showcase */}
-          {collection?.imageUrl && (
+          {collectionHeroImage && (
             <div className="hidden lg:block lg:w-72 lg:h-48 rounded-2xl overflow-hidden border border-[#eedbe6] shadow-sm shrink-0 relative isolate group">
               <img
-                src={collection.imageUrl}
-                alt={collection.title}
+                src={collectionHeroImage}
+                alt={collection?.title || 'Collection'}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-2.5 left-3 right-3 text-white text-[11px] font-bold truncate drop-shadow-sm pointer-events-none">
-                {collection.title}
+                {collection?.title}
               </div>
             </div>
           )}

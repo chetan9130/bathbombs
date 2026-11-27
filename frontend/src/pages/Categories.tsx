@@ -84,7 +84,7 @@ export const Categories: React.FC<CategoriesProps> = ({
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#141219] tracking-tight leading-[1.15] sm:leading-[1.1] m-0 mb-2.5 sm:mb-3.5 font-display">
             Explore All Collections{' '}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D30915] via-[#ff3880] to-[#B60711]">
-              with Guaranteed Wins
+              & Hidden Surprises
             </span>
           </h1>
 
@@ -120,8 +120,8 @@ export const Categories: React.FC<CategoriesProps> = ({
                 <ShieldCheck className="w-3.5 sm:w-4 h-3.5 sm:h-4" />
               </div>
               <div className="min-w-0">
-                <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate">100% Win</strong>
-                <span className="text-[9px] sm:text-[10px] text-[#716d77] block truncate">Guaranteed</span>
+                <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate">Surprise Inside</strong>
+                <span className="text-[9px] sm:text-[10px] text-[#716d77] block truncate">Authentic Reveal</span>
               </div>
             </div>
           </div>
@@ -278,7 +278,7 @@ export const Categories: React.FC<CategoriesProps> = ({
                 <div className="flex items-center gap-1 text-[9px] sm:text-[10px] font-bold">
                   {isCash ? (
                     <span className="inline-flex items-center gap-0.5 text-emerald-700 bg-emerald-50 px-2 sm:px-2.5 py-0.5 rounded-full border border-emerald-200">
-                      Win up to $2,500
+                      Cash up to $2,500
                     </span>
                   ) : (
                     <span className="inline-flex items-center gap-0.5 text-[#D30915] bg-[#fff1f2] px-2 sm:px-2.5 py-0.5 rounded-full border border-[#fecdd3]">
@@ -356,8 +356,8 @@ export const Categories: React.FC<CategoriesProps> = ({
             <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div className="min-w-0">
-            <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate">100% Win Rate</strong>
-            <span className="text-[9px] sm:text-[11px] text-[#716d77] block truncate">In every item</span>
+            <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate">Surprise Inside</strong>
+            <span className="text-[9px] sm:text-[11px] text-[#716d77] block truncate">In every single item</span>
           </div>
         </div>
 
@@ -366,8 +366,8 @@ export const Categories: React.FC<CategoriesProps> = ({
             <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
           </div>
           <div className="min-w-0">
-            <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate">Free Shipping</strong>
-            <span className="text-[9px] sm:text-[11px] text-[#716d77] block truncate">Orders $50+</span>
+            <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate">Tracked Shipping</strong>
+            <span className="text-[9px] sm:text-[11px] text-[#716d77] block truncate">Fast & Insured</span>
           </div>
         </div>
 

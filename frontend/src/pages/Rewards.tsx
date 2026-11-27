@@ -122,7 +122,7 @@ const RECENT_WINNERS = [
 
 const WHEEL_PRIZES = [
   { label: '50 Bonus PTS', pts: 50, color: '#f43f5e' },
-  { label: 'Free Shipping', pts: 25, color: '#059669' },
+  { label: '75 Bonus PTS', pts: 75, color: '#059669' },
   { label: '100 Bonus PTS', pts: 100, color: '#d97706' },
   { label: '10% Secret Drop', pts: 40, color: '#7c3aed' },
   { label: '150 Bonus PTS', pts: 150, color: '#D30915' },
@@ -325,7 +325,7 @@ export const Rewards: React.FC<RewardsProps> = ({
                     />
                   </div>
                   <p className="text-[11px] text-[#817c85] font-medium">
-                    Earn {Math.max(0, 2000 - pointsBalance)} more points to unlock 2x points multiplier & free express shipping!
+                    Earn {Math.max(0, 2000 - pointsBalance)} more points to unlock 2x points multiplier & priority dispatch!
                   </p>
                 </div>
               </div>
@@ -342,7 +342,7 @@ export const Rewards: React.FC<RewardsProps> = ({
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Free Shipping on orders $50+</span>
+                    <span>Priority Processing & Live Tracking</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -381,8 +381,8 @@ export const Rewards: React.FC<RewardsProps> = ({
               Spin The Surprise Wheel Of Fortune
             </h2>
             <p className="text-xs sm:text-sm text-[#716d77] font-medium">
-              Every Surprise Club member gets 1 free daily spin. Win instant bonus points, free express shipping codes, or
-              exclusive reveal vouchers!
+              Every Surprise Club member gets 1 free daily spin. Win instant bonus points, reveal vouchers, or
+              exclusive prize multipliers!
             </p>
           </div>
 
@@ -778,7 +778,7 @@ export const Rewards: React.FC<RewardsProps> = ({
             </h2>
             <p className="text-xs sm:text-sm text-[#716d77] font-medium">
               The more you unbox, the higher your multiplier climbs. Reach higher tiers to unlock guaranteed high-value
-              jewelry appraisals and free express delivery.
+              jewelry appraisals and priority order dispatch.
             </p>
           </div>
 
@@ -799,7 +799,7 @@ export const Rewards: React.FC<RewardsProps> = ({
                   </li>
                   <li className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>Free Shipping on $50+</span>
+                    <span>Priority Processing & Tracking</span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -864,7 +864,7 @@ export const Rewards: React.FC<RewardsProps> = ({
                   </li>
                   <li className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>FREE Express Shipping on ALL orders</span>
+                    <span>Priority VIP Order Dispatch</span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -982,7 +982,7 @@ export const Rewards: React.FC<RewardsProps> = ({
             },
             {
               q: 'How does the free daily spin work?',
-              a: 'Every member gets one free spin every 24 hours. Spin the wheel to win bonus points, express shipping coupons, or surprise gift cards added directly to your account.',
+              a: 'Every member gets one free spin every 24 hours. Spin the wheel to win bonus points, reveal discount coupons, or surprise gift cards added directly to your account.',
             },
           ].map((faq, index) => {
             const isOpen = openFaqIndex === index;

@@ -10,6 +10,8 @@ import {
   RotateCcw,
   X,
   ExternalLink,
+  CreditCard,
+  Banknote,
 } from 'lucide-react';
 import type { AdminOrderItem, AdminRefundRecord } from '../../types/admin';
 import { adminService } from '../../services/adminService';
@@ -558,49 +560,71 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
                           <div className="flex flex-col gap-1 items-start">
                             <div className="flex items-center gap-1.5">
                               {isCod ? (
-                                <span className="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
-                                  COD
+                                <span className="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                                  <Banknote className="w-2.5 h-2.5 text-amber-800" />
+                                  COD (Postpaid)
                                 </span>
                               ) : (
-                                <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
-                                  {o.paymentMethod || 'Online'}
+                                <span className="inline-flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                                  <CreditCard className="w-2.5 h-2.5 text-slate-600" />
+                                  {o.paymentMethod || 'Stripe'} (Prepaid)
                                 </span>
                               )}
                               {getPaymentBadge(o.paymentStatus)}
                             </div>
 
-                            <div className="relative inline-flex items-center mt-0.5">
-                              <select
-                                disabled={isUpdating}
-                                value={o.paymentStatus === 'paid' ? 'paid' : o.paymentStatus === 'failed' ? 'failed' : 'pending'}
-                                onChange={(e) => {
-                                  const val = e.target.value;
-                                  if (val === 'cod_paid') {
-                                    handleUpdatePaymentStatus(o, 'paid', 'COD');
-                                  } else {
+                            {/* Only COD is editable because it is postpaid; Stripe/online payments are prepaid and automated */}
+                            {isCod ? (
+                              <div className="relative inline-flex items-center mt-0.5">
+                                <select
+                                  disabled={isUpdating}
+                                  value={o.paymentStatus === 'paid' ? 'paid' : o.paymentStatus === 'failed' ? 'failed' : 'pending'}
+                                  onChange={(e) => {
+                                    const val = e.target.value;
                                     handleUpdatePaymentStatus(o, val as any);
-                                  }
-                                }}
-                                className={`text-[11px] font-bold py-1 px-2 rounded-lg border transition-all cursor-pointer shadow-2xs ${
-                                  o.paymentStatus === 'paid'
-                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-500'
-                                    : o.paymentStatus === 'failed'
-                                    ? 'bg-rose-50 border-rose-300 text-rose-800 hover:border-rose-500'
-                                    : 'bg-amber-50/70 border-amber-300 text-amber-900 hover:border-amber-500'
-                                } focus:outline-none focus:ring-1 focus:ring-[#D30915] disabled:opacity-60 disabled:cursor-not-allowed`}
-                                title="Update payment status"
-                              >
-                                <option value="pending">● Payment Pending</option>
-                                <option value="paid">✓ Payment Successful (Paid)</option>
-                                <option value="failed">✕ Payment Failed</option>
-                                {!isCod && (
-                                  <option value="cod_paid">✓ Paid via Cash on Delivery</option>
+                                  }}
+                                  className={`text-[11px] font-bold py-1 px-2 rounded-lg border transition-all cursor-pointer shadow-2xs ${
+                                    o.paymentStatus === 'paid'
+                                      ? 'bg-emerald-50 border-emerald-300 text-emerald-800 hover:border-emerald-500'
+                                      : o.paymentStatus === 'failed'
+                                      ? 'bg-rose-50 border-rose-300 text-rose-800 hover:border-rose-500'
+                                      : 'bg-amber-50/70 border-amber-300 text-amber-900 hover:border-amber-500'
+                                  } focus:outline-none focus:ring-1 focus:ring-[#D30915] disabled:opacity-60 disabled:cursor-not-allowed`}
+                                  title="Update COD payment collection status"
+                                >
+                                  <option value="pending">● Payment Pending</option>
+                                  <option value="paid">✓ Cash Collected (Paid)</option>
+                                  <option value="failed">✕ Payment Failed</option>
+                                </select>
+                                {isUpdating && (
+                                  <span className="ml-1.5 w-3 h-3 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
                                 )}
-                              </select>
-                              {isUpdating && (
-                                <span className="ml-1.5 w-3 h-3 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
-                              )}
-                            </div>
+                              </div>
+                            ) : (
+                              <div className="text-[10px] font-semibold mt-0.5">
+                                {o.paymentStatus === 'paid' ? (
+                                  <span className="text-emerald-700 flex items-center gap-1">
+                                    <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                                    Payment Successful
+                                  </span>
+                                ) : o.paymentStatus === 'failed' ? (
+                                  <span className="text-rose-700 flex items-center gap-1">
+                                    <XCircle className="w-3 h-3 text-rose-600" />
+                                    Payment Failed
+                                  </span>
+                                ) : o.paymentStatus === 'refunded' ? (
+                                  <span className="text-purple-700 flex items-center gap-1">
+                                    <RotateCcw className="w-3 h-3 text-purple-600" />
+                                    Refunded
+                                  </span>
+                                ) : (
+                                  <span className="text-amber-700 flex items-center gap-1">
+                                    <Clock className="w-3 h-3 text-amber-600" />
+                                    Payment Pending
+                                  </span>
+                                )}
+                              </div>
+                            )}
                           </div>
                         );
                       })()}
@@ -726,89 +750,130 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
                   </div>
                   <div className="flex items-center justify-between text-sm font-black text-[#141219] pt-2 border-t border-gray-100">
                     <span>
-                      {(selectedOrder.paymentMethod || '').toUpperCase() === 'COD' && selectedOrder.paymentStatus !== 'paid'
+                      {selectedOrder.paymentStatus === 'paid'
+                        ? 'Total Paid'
+                        : (selectedOrder.paymentMethod || '').toUpperCase() === 'COD'
                         ? 'Total Due (COD)'
-                        : 'Total Paid'}
+                        : 'Total Amount'}
                     </span>
                     <span className="text-[#D30915]">${selectedOrder.total.toFixed(2)}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Payment & Collection Controls */}
+              {/* Payment Status & Collection Controls */}
               {(() => {
                 const isCod = (selectedOrder.paymentMethod || '').toUpperCase() === 'COD';
+                const isPaid = selectedOrder.paymentStatus === 'paid';
+                const isFailed = selectedOrder.paymentStatus === 'failed';
+                const isRefunded = selectedOrder.paymentStatus === 'refunded';
+
+                if (isCod) {
+                  return (
+                    <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50/70 space-y-2.5">
+                      <div className="flex items-center justify-between flex-wrap gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-900 border border-amber-300">
+                            <Banknote className="w-3 h-3 text-amber-800" />
+                            Cash on Delivery (Postpaid)
+                          </span>
+                          <span className="text-xs font-bold text-gray-800">Payment Status:</span>
+                          {getPaymentBadge(selectedOrder.paymentStatus)}
+                        </div>
+                        <span className="text-xs font-black text-gray-900">
+                          ${selectedOrder.total.toFixed(2)} Total Due
+                        </span>
+                      </div>
+
+                      <p className="text-[11px] text-[#716d77] m-0">
+                        Postpaid order (COD). Confirm payment collection from the customer upon handover or record payment failure:
+                      </p>
+
+                      <div className="flex items-center gap-2 flex-wrap pt-1">
+                        <button
+                          type="button"
+                          disabled={updatingPaymentOrderId === selectedOrder.id || isPaid}
+                          onClick={() => handleUpdatePaymentStatus(selectedOrder, 'paid')}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 disabled:cursor-not-allowed text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                        >
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>{isPaid ? 'Payment Verified (Paid)' : 'Mark Payment Successful (Cash Collected)'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={updatingPaymentOrderId === selectedOrder.id || isFailed}
+                          onClick={() => handleUpdatePaymentStatus(selectedOrder, 'failed')}
+                          className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:bg-rose-300 disabled:cursor-not-allowed text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
+                        >
+                          <XCircle className="w-3.5 h-3.5" />
+                          <span>Mark Payment Failed</span>
+                        </button>
+
+                        {selectedOrder.paymentStatus !== 'pending' && (
+                          <button
+                            type="button"
+                            disabled={updatingPaymentOrderId === selectedOrder.id}
+                            onClick={() => handleUpdatePaymentStatus(selectedOrder, 'pending')}
+                            className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
+                          >
+                            <Clock className="w-3.5 h-3.5" />
+                            <span>Reset to Pending</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                }
+
+                // Prepaid / Online (Stripe) - Read-only display of payment success status
                 return (
                   <div
-                    className={`p-3.5 rounded-xl border space-y-2.5 ${
-                      isCod ? 'bg-amber-50/70 border-amber-200' : 'bg-[#faf7f9] border-[#eedbe6]'
+                    className={`p-3.5 rounded-xl border space-y-2 ${
+                      isPaid
+                        ? 'bg-emerald-50/70 border-emerald-200'
+                        : isFailed
+                        ? 'bg-rose-50/70 border-rose-200'
+                        : isRefunded
+                        ? 'bg-purple-50/70 border-purple-200'
+                        : 'bg-amber-50/60 border-amber-200'
                     }`}
                   >
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-2">
-                        {isCod ? (
-                          <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-amber-200 text-amber-900 border border-amber-300">
-                            Cash on Delivery (COD)
-                          </span>
-                        ) : (
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-200 text-slate-800 border border-slate-300">
-                            Payment: {selectedOrder.paymentMethod || 'Online'}
-                          </span>
-                        )}
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white text-slate-800 border border-slate-200 shadow-2xs">
+                          <CreditCard className="w-3 h-3 text-slate-600" />
+                          Payment: {selectedOrder.paymentMethod || 'Stripe'} (Prepaid)
+                        </span>
                         <span className="text-xs font-bold text-gray-800">Payment Status:</span>
                         {getPaymentBadge(selectedOrder.paymentStatus)}
                       </div>
-                      <span className="text-xs font-black text-gray-900">${selectedOrder.total.toFixed(2)} Total</span>
+                      <span className="text-xs font-black text-gray-900">
+                        ${selectedOrder.total.toFixed(2)} Total
+                      </span>
                     </div>
 
-                    <p className="text-[11px] text-[#716d77] m-0">
-                      {isCod
-                        ? 'Customer selected Cash on Delivery. Confirm payment collection upon handover or record payment failure:'
-                        : 'Record payment verification or failure for this transaction, or convert to Cash on Delivery (COD) if paying in cash:'}
-                    </p>
-
-                    <div className="flex items-center gap-2 flex-wrap pt-1">
-                      <button
-                        type="button"
-                        disabled={updatingPaymentOrderId === selectedOrder.id || selectedOrder.paymentStatus === 'paid'}
-                        onClick={() => handleUpdatePaymentStatus(selectedOrder, 'paid')}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-300 disabled:cursor-not-allowed text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      >
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>{selectedOrder.paymentStatus === 'paid' ? 'Payment Verified (Paid)' : 'Mark Payment Successful (Paid)'}</span>
-                      </button>
-
-                      <button
-                        type="button"
-                        disabled={updatingPaymentOrderId === selectedOrder.id || selectedOrder.paymentStatus === 'failed'}
-                        onClick={() => handleUpdatePaymentStatus(selectedOrder, 'failed')}
-                        className="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 disabled:bg-rose-300 disabled:cursor-not-allowed text-white text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-2xs"
-                      >
-                        <XCircle className="w-3.5 h-3.5" />
-                        <span>Mark Payment Failed</span>
-                      </button>
-
-                      {selectedOrder.paymentStatus !== 'pending' && (
-                        <button
-                          type="button"
-                          disabled={updatingPaymentOrderId === selectedOrder.id}
-                          onClick={() => handleUpdatePaymentStatus(selectedOrder, 'pending')}
-                          className="px-2.5 py-1.5 rounded-lg bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 text-xs font-semibold transition-all cursor-pointer flex items-center gap-1"
-                        >
-                          <Clock className="w-3.5 h-3.5" />
-                          <span>Reset to Pending</span>
-                        </button>
-                      )}
-
-                      {!isCod && (
-                        <button
-                          type="button"
-                          disabled={updatingPaymentOrderId === selectedOrder.id}
-                          onClick={() => handleUpdatePaymentStatus(selectedOrder, selectedOrder.paymentStatus as any, 'COD')}
-                          className="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-xs font-bold transition-all cursor-pointer flex items-center gap-1"
-                        >
-                          <span>Convert to Cash on Delivery (COD)</span>
-                        </button>
+                    <div className="pt-0.5">
+                      {isPaid ? (
+                        <div className="flex items-center gap-1.5 text-xs text-emerald-800 font-medium">
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                          <span>Payment Successful. Online transaction was processed and verified automatically via Stripe.</span>
+                        </div>
+                      ) : isFailed ? (
+                        <div className="flex items-center gap-1.5 text-xs text-rose-800 font-medium">
+                          <XCircle className="w-4 h-4 text-rose-600 shrink-0" />
+                          <span>Payment Failed. Customer online transaction was declined or not completed in Stripe.</span>
+                        </div>
+                      ) : isRefunded ? (
+                        <div className="flex items-center gap-1.5 text-xs text-purple-800 font-medium">
+                          <RotateCcw className="w-4 h-4 text-purple-600 shrink-0" />
+                          <span>Payment Refunded. Funds have been returned to the customer.</span>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-1.5 text-xs text-amber-800 font-medium">
+                          <Clock className="w-4 h-4 text-amber-600 shrink-0" />
+                          <span>Payment Pending. Awaiting payment authorization or webhook confirmation from Stripe.</span>
+                        </div>
                       )}
                     </div>
                   </div>

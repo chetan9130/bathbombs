@@ -1,3 +1,4 @@
+import { PRODUCT_IMAGE_UNAVAILABLE } from '../utils/imageUtils';
 import { apiClient } from './apiClient';
 import type { Product, SurpriseType, Collection, ProductVariant, ProductOption } from '../types';
 import { categoriesData } from '../data/categories';
@@ -9,7 +10,9 @@ import {
 import { getApprovedCollectionMeta } from '../data/approvedCollectionsData';
 import { seedProductCache, getProductFromQueryCache } from '../lib/queryClient';
 import { getJewelryCandlePrimaryImage } from '../data/jewelryCandlesImages';
+import { getCashCandlePrimaryImage } from '../data/cashCandlesImages';
 import { productsData } from '../data/products';
+import { APPROVED_PRODUCTS_MAP } from '../data/approvedProductsData';
 
 /**
  * Authoritative production Supabase catalog query columns (retained for backward compatibility).
@@ -31,11 +34,17 @@ const QUERY_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes fresh
 /**
  * Multi-layer storage cache helpers for instant (< 5ms) restores on page reload, navigation, and browser restarts.
  */
-const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v9_';
-const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v9_';
+const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v31_';
+const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v31_';
 const SOAP_CATALOG_PRODUCTS = productsData.filter(
   (product) => product.category?.trim().toLowerCase() === 'soaps'
 );
+
+/**
+ * Collections whose page title, description and product list are loaded directly from the
+ * database (GET /api/products/collection/:slug). Add more canonical handles here to switch them over.
+ */
+const DB_DRIVEN_COLLECTIONS = new Set<string>(['cash-money-candles', 'cash-candles']);
 
 function getLocalCache<T>(key: string, maxAgeMs = 24 * 60 * 60 * 1000): T | null {
   if (typeof window === 'undefined') return null;
@@ -120,33 +129,149 @@ const inFlightProductListRequests = new Map<string, Promise<any>>();
  * Signature collection images mapping for authentic fallback category artwork.
  */
 export const SIGNATURE_COLLECTION_IMAGES: Record<string, string> = {
-  'halloween': 'https://cdn.shopify.com/s/files/1/0172/4672/products/4_Mockup_Jewelry_JewelryCandles_37b9e8df-fc51-4b27-9db3-6236ee9d84b6.jpg?v=1602742369',
+  // Christmas
   'christmas-candles-1': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_Jewelry_Candles_9c1f97ea-399f-403a-ae64-3f3afc816a87.jpg?v=1573149158',
+  'christmas-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_Jewelry_Candles_9c1f97ea-399f-403a-ae64-3f3afc816a87.jpg?v=1573149158',
   'christmas': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_Jewelry_Candles_9c1f97ea-399f-403a-ae64-3f3afc816a87.jpg?v=1573149158',
-  'cash-candles': '/assets/ilovesurprises/categories/Coke_CSH_Sodapop-CND_JC.jpg',
-  'cash-money-candles': '/assets/ilovesurprises/categories/cash_money_candles.jpg',
+  'halloween': 'https://cdn.shopify.com/s/files/1/0172/4672/products/4_Mockup_Jewelry_JewelryCandles_37b9e8df-fc51-4b27-9db3-6236ee9d84b6.jpg?v=1602742369',
+
+  // Candles
+  'candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724',
+  'cash-candles': '/assets/ilovesurprises/cash-money-candles-new/02-bahama-mama-cash-money-candle.webp',
+  'cash-money-candles': '/assets/ilovesurprises/cash-money-candles-new/01-birthday-cake-cash-money-candle.webp',
   'zodiac-cash-money-candles': '/assets/ilovesurprises/categories/AQUARIUSZODIACCANDLE.webp',
+  'cereal-candles-cereal-cash-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/CSH_092724_Cereal-Bowl-Candles.jpg?v=1727447704',
+  'jewelry-cereal-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/spa_jewelry_cereal_bowl_candle.jpg?v=1727454985',
   'jewelry-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724',
-  'wax-melts': '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg',
-  'cash-wax-melts': '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg',
-  'giant-jewelry-wax-melts': '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg',
-  'cash-figurine-wax-melts': '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg',
-  'cash-surprise-bear-and-cash-wax-melt-bundles': '/assets/ilovesurprises/products/Gummy-Bear_Figurines_JWL_wax_melts.jpg',
-  'bath-bombs': '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg',
-  'cash-bath-bombs': '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg',
-  'jewelry-bath-bombs': '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg',
-  'soaps': '/assets/ilovesurprises/categories/goats_milk_soaps.jpg',
-  'soap': '/assets/ilovesurprises/categories/goats_milk_soaps.jpg',
-  'money-soaps': '/assets/ilovesurprises/categories/goats_milk_soaps.jpg',
-  'slimes': '/assets/ilovesurprises/categories/BDayCake.webp',
-  'cash-slimes-a-cash-surprise-in-every-jar-of-slime': '/assets/ilovesurprises/categories/BDayCake.webp',
-  'cash-candy': '/assets/ilovesurprises/categories/cash_candy.jpg',
-  'candy': '/assets/ilovesurprises/categories/cash_candy.jpg',
-  'chocolates': '/assets/ilovesurprises/categories/chocolates.jpg',
-  'cash-chocolates': '/assets/ilovesurprises/categories/chocolates.jpg',
-  'funny-cash-greeting-cards': '/assets/ilovesurprises/banners/mjb.png',
-  'greeting-cards': '/assets/ilovesurprises/banners/mjb.png',
+  'astrology-birthdate-cash-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_JC_eaf24020-2825-4679-a1db-be1c36d6139d.jpg?v=1668105406',
+  'military-cash-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_JewelryCandles_09849902-db0e-4228-8e0c-54b5415746b3.jpg?v=1644934421',
+  'cash-coffee-candles-coffee-mug-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/18_Mockup_JC_af97ffd1-196d-4e5b-b1e6-887e74218266.jpg?v=1727649924',
+  'funny-candle': 'https://cdn.shopify.com/s/files/1/0172/4672/products/75_Mockup_Jewelry_JewelryCandles_5d4a6586-9d1d-4450-b124-9fc8b2770291.jpg?v=1655831614',
+  'soda-pop-candles-soda-candles-soda-cash-candles-soda-money-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/DrPepper_CSH_Sodapop-CND_JC.jpg?v=1706056899',
+  'wine-bottle-cash-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/19_Mockup_JC_a6f47ad6-d0d1-40af-94bf-98bb862f8e46.jpg?v=1706327826',
+  'cash-anime-candles': 'https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_e7df548c-3142-457f-a401-200681ffb061.jpg?v=1649138122',
+  'foodie-jewelry-candles-jewelry-candles-for-foodies': 'https://cdn.shopify.com/s/files/1/0172/4672/files/20_0053e5b0-26f2-4d19-bb62-1584c14c88ff.png?v=1686496704',
+
+  // Wax Melts
+  'wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_18127.jpg?v=1571262735',
+  'cash-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_18127.jpg?v=1571262735',
+  'cash-wax-melt': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_18127.jpg?v=1571262735',
+  'giant-jewelry-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/files/Dog_Figurines_JWL_wax_melts.jpg?v=1755479929',
+  'cash-figurine-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/files/Cat-2_Figurines_JWL_wax_melts.jpg',
+  'cash-wax-melt-surprise-bundles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/Best-Friends.jpg?v=1764979081',
+  'cash-surprise-bear-and-cash-wax-melt-bundles': 'https://cdn.shopify.com/s/files/1/0172/4672/files/Bearer-of-Treasure-Collection.jpg',
+  'cereal-bowl-cash-wax-melts-cereal-bowl-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts.jpg?v=1727828264',
+  'cereal-bowl-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts.jpg?v=1727828264',
+  'cereal-bowl-jewelry-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_7bcf38ab-afd5-4637-9bc9-7fbf00de99b7.jpg?v=1727915087',
+  'happy-birthday-cash-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_849_1ce743b6-b76b-45b2-b139-265667e6a205.png?v=1571263455',
+  'jewelry-wax-melts': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_889.png?v=1571263480',
+
+  // Bath & Body
+  'bath-bombs': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_28_a9e2c333-4c07-4ce9-9c44-22ff2e71e08a.png?v=1571262689',
+  'cash-bath-bombs': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_811_b44ca3df-9b22-4c49-a6b9-45cab99a0be9.png?v=1571262693',
+  'rose-cash-surprise-bear-jumbo-cash-bath-bomb-collection': 'https://cdn.shopify.com/s/files/1/0172/4672/files/25_Mockup_JC_483ec6ef-23ab-4d13-8f9b-42bc9a61e2e3.jpg?v=1771903416',
+  'astrology-cash-bath-bombs': 'https://cdn.shopify.com/s/files/1/0172/4672/products/2_Mockup_Jewelry_Jewelry_Candles_110ba72c-77da-4c87-8f55-c2f80d5b4ca4.jpg?v=1659255220',
+  'cash-bath-bombs-bundles': 'https://cdn.shopify.com/s/files/1/0172/4672/products/8_Mockup_Jewelry_JewelryCandles_974252ae-1261-4dbe-982e-d9777a6b2fa8.jpg?v=1658585742',
+  'jewelry-bath-bombs': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_28_a9e2c333-4c07-4ce9-9c44-22ff2e71e08a.png?v=1571262689',
+  'sugar-scrubs': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Strawbz_5f073266-de19-4d30-88a6-89fa7fe330f5.png?v=1571262772',
+  'jewelry-sugar-scrubs-1': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_28_b19ab2d3-d18c-46ef-93ad-7d4a505aafc5.png?v=1571262887',
+  'money-bath-salts': 'https://cdn.shopify.com/s/files/1/0172/4672/files/16_Mockup_JC.jpg?v=1727365697',
+
+  // Soaps
+  'soaps': 'https://cdn.shopify.com/s/files/1/0172/4672/files/birthday_cake_goat_milk_soap.jpg?v=1765676460',
+  'soap': 'https://cdn.shopify.com/s/files/1/0172/4672/files/birthday_cake_goat_milk_soap.jpg?v=1765676460',
+  'money-soaps': 'https://cdn.shopify.com/s/files/1/0172/4672/files/birthday_cake_goat_milk_soap.jpg?v=1765676460',
+  'smiley-cash-soaps': 'https://cdn.shopify.com/s/files/1/0172/4672/files/smiley-cash-soap-yellow.png?v=1791990471',
+
+  // Slimes
+  'slimes': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743',
+  'cash-slimes-a-cash-surprise-in-every-jar-of-slime': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743',
+  'cash-cereal-slimes': 'https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_CSH_20241008_145904.jpg?v=1729153841',
+  'jewelry-cereal-slimes': 'https://cdn.shopify.com/s/files/1/0172/4672/files/PRPL_JWL_20241008_145904_5248c64a-a270-477b-ac35-0cceb71b6d39.jpg?v=1729155109',
+  'astrology-cash-slimes': 'https://cdn.shopify.com/s/files/1/0172/4672/files/1_4f484440-aaed-4158-8f0d-c571dab75bea.png?v=1688477631',
+  'jewelry-slimes-a-jewelry-surprise-in-every-jar-of-slime': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_4_d788fddc-1d27-4110-805e-8ec512991c7d.png?v=1571262733',
+
+  // Candy & Chocolates
+  'candy': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_JewelryCandles_679e70ba-0fbe-4c57-8a01-cbe255d59f78.jpg?v=1587893785',
+  'cash-candy': 'https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_53ca8ed3-5b62-4776-9e49-c61749367860.jpg?v=1588145487',
+  'jewelry-candy': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_JewelryCandles_679e70ba-0fbe-4c57-8a01-cbe255d59f78.jpg?v=1587893785',
+  'jewellery-candy': 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_JewelryCandles_679e70ba-0fbe-4c57-8a01-cbe255d59f78.jpg?v=1587893785',
+  'chocolates': 'https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_3bd059d9-6d69-46c1-a27f-c03042776d34.jpg?v=1588100976',
+  'cash-chocolates': 'https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_6ebd30a4-bef8-470d-86f4-e54b855546f8.jpg?v=1588102297',
+  'jewelry-chocolates': 'https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_3bd059d9-6d69-46c1-a27f-c03042776d34.jpg?v=1588100976',
+
+  // Greeting Cards
+  'greeting-cards': 'https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_JC_d27dd6e1-8437-426c-bcc5-b28da222240b.jpg?v=1666166012',
+  'funny-cash-greeting-cards': 'https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_JC_d27dd6e1-8437-426c-bcc5-b28da222240b.jpg?v=1666166012',
+  'jewelry-greeting-cards-1': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_9_aad6fec7-deb3-46a6-93a8-6d90365c6f47.jpg?v=1571262752',
+
+  // Jewelry & Mystery Boxes
+  'jewelry': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_31112.png?v=1571262698',
+  'jewelry-surprise-mystery-boxes': 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_31112.png?v=1571262698',
 };
+
+/**
+ * Returns an authentic category-appropriate fallback image so that non-candle
+ * items (wax melts, bath bombs, soaps, candy, slimes, etc.) NEVER fall back to candle images.
+ */
+export function getCategoryDefaultImage(categoryOrHandle?: string | null): string {
+  if (!categoryOrHandle) return '/assets/ilovesurprises/categories/BDayCake.webp';
+  const val = categoryOrHandle.toLowerCase().trim();
+
+  // Wax Melts
+  if (val.includes('melt') || val.includes('wax')) {
+    return '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg';
+  }
+  // Bath & Body / Bath Bombs / Scrubs
+  if (val.includes('bath') || val.includes('bomb') || val.includes('scrub') || val.includes('salt')) {
+    return '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg';
+  }
+  // Soaps
+  if (val.includes('soap')) {
+    return '/assets/ilovesurprises/categories/goats_milk_soaps.jpg';
+  }
+  // Slimes
+  if (val.includes('slime')) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743';
+  }
+  // Candy
+  if (val.includes('candy') || val.includes('sweet')) {
+    if (val.includes('jewelry') || val.includes('jewellery')) {
+      return '/assets/ilovesurprises/categories/jewelry_candy.jpg';
+    }
+    return '/assets/ilovesurprises/categories/cash_candy.jpg';
+  }
+  // Chocolates
+  if (val.includes('choc')) {
+    return '/assets/ilovesurprises/categories/chocolates.jpg';
+  }
+  // Cards
+  if (val.includes('card')) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_JC_d27dd6e1-8437-426c-bcc5-b28da222240b.jpg?v=1666166012';
+  }
+  // Jewelry / Mystery Box
+  if (val.includes('box') || val === 'jewelry') {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_31112.png?v=1571262698';
+  }
+  // Christmas
+  if (val.includes('christmas')) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_Jewelry_Candles_9c1f97ea-399f-403a-ae64-3f3afc816a87.jpg?v=1573149158';
+  }
+  // Zodiac
+  if (val.includes('zodiac') || val.includes('astrology') || val.includes('horoscope')) {
+    return '/assets/ilovesurprises/categories/AQUARIUSZODIACCANDLE.webp';
+  }
+  // Cash candles
+  if (val.includes('cash') && val.includes('candle')) {
+    return '/assets/ilovesurprises/categories/cash_money_candles.jpg';
+  }
+  // Jewelry candles
+  if (val.includes('jewelry') && val.includes('candle')) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724';
+  }
+
+  return '/assets/ilovesurprises/categories/BDayCake.webp';
+}
 
 export const ZODIAC_SCENT_OPTIONS = [
   'BIRTHDAY CAKE',
@@ -184,11 +309,273 @@ const productSlugCache = new Map<string, Product>();
 
 let unifiedCatalogCache: Product[] | null = null;
 
+const ADMIN_COLLECTIONS_OVERRIDE_KEY = 'ils_admin_collections_override_v1';
+const ADMIN_COLLECTIONS_DELETED_KEY = 'ils_admin_collections_deleted_v1';
+const ADMIN_COLLECTION_PRODUCTS_SYNC_KEY = 'ils_admin_collection_products_v1';
+const ADMIN_PRODUCT_MUTATIONS_KEY = 'ils_admin_product_mutations_v1';
+
+interface AdminProductMutationState {
+  updated: Record<string, any>;
+  deleted: string[];
+}
+
+function getAdminProductMutations(): AdminProductMutationState {
+  if (typeof window === 'undefined') return { updated: {}, deleted: [] };
+  try {
+    const raw = localStorage.getItem(ADMIN_PRODUCT_MUTATIONS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      return {
+        updated: parsed?.updated && typeof parsed.updated === 'object' ? parsed.updated : {},
+        deleted: Array.isArray(parsed?.deleted) ? parsed.deleted : [],
+      };
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { updated: {}, deleted: [] };
+}
+
+export function applyAdminProductMutation(product: Product | null): Product | null {
+  if (!product) return null;
+  const { updated, deleted } = getAdminProductMutations();
+  const idLower = (product.id || '').toLowerCase().trim();
+  const slugLower = (product.slug || '').toLowerCase().trim();
+
+  if (deleted.length > 0) {
+    const deletedSet = new Set(deleted.map((d) => String(d).toLowerCase().trim()));
+    if ((idLower && deletedSet.has(idLower)) || (slugLower && deletedSet.has(slugLower))) {
+      return null;
+    }
+  }
+
+  const mutation =
+    updated[product.id] ||
+    (product.slug ? updated[product.slug] : undefined) ||
+    Object.entries(updated).find(
+      ([k, v]) =>
+        k.toLowerCase() === idLower ||
+        (slugLower && k.toLowerCase() === slugLower) ||
+        (v?.slug && String(v.slug).toLowerCase() === slugLower)
+    )?.[1];
+
+  if (!mutation) return product;
+
+  if (mutation.status && ['draft', 'archived'].includes(String(mutation.status).toLowerCase())) {
+    return null;
+  }
+
+  const nextStock = mutation.stock !== undefined ? Number(mutation.stock) : product.stock;
+  return {
+    ...product,
+    name: mutation.name !== undefined ? String(mutation.name) : product.name,
+    price: mutation.price !== undefined ? Number(mutation.price) : product.price,
+    originalPrice:
+      mutation.originalPrice !== undefined ? Number(mutation.originalPrice) : product.originalPrice,
+    description:
+      mutation.description !== undefined ? String(mutation.description) : product.description,
+    image: mutation.image ? String(mutation.image) : product.image,
+    images: Array.isArray(mutation.images) && mutation.images.length > 0 ? mutation.images : product.images,
+    category: mutation.category ? String(mutation.category) : product.category,
+    sku: mutation.sku !== undefined ? String(mutation.sku) : product.sku,
+    stock: nextStock,
+    inStock: nextStock !== undefined ? nextStock > 0 : product.inStock,
+    isBestSeller:
+      mutation.isBestSeller !== undefined ? Boolean(mutation.isBestSeller) : product.isBestSeller,
+    surpriseType: mutation.surpriseType || product.surpriseType,
+    surpriseValue:
+      mutation.surpriseValue !== undefined
+        ? String(mutation.surpriseValue)
+        : product.surpriseValue,
+    options: Array.isArray(mutation.options) ? mutation.options : product.options,
+  };
+}
+
+function getAdminCollectionOverride(handleOrId: string): {
+  override: any | null;
+  isDeleted: boolean;
+} {
+  if (typeof window === 'undefined' || !handleOrId) {
+    return { override: null, isDeleted: false };
+  }
+  const clean = handleOrId.toLowerCase().trim();
+  const cleanNoPrefix = clean.replace(/^cat-/, '');
+  try {
+    const delRaw = localStorage.getItem(ADMIN_COLLECTIONS_DELETED_KEY);
+    if (delRaw) {
+      const deleted: string[] = JSON.parse(delRaw);
+      if (
+        Array.isArray(deleted) &&
+        deleted.some((d) => {
+          const dl = String(d).toLowerCase().trim();
+          return dl === clean || dl === cleanNoPrefix || dl === `cat-${cleanNoPrefix}`;
+        })
+      ) {
+        return { override: null, isDeleted: true };
+      }
+    }
+
+    const raw = localStorage.getItem(ADMIN_COLLECTIONS_OVERRIDE_KEY);
+    if (raw) {
+      const list: any[] = JSON.parse(raw);
+      if (Array.isArray(list)) {
+        const found = list.find((c) => {
+          const idL = String(c.id || '').toLowerCase().trim();
+          const slugL = String(c.slug || '').toLowerCase().trim();
+          const nameL = String(c.name || '').toLowerCase().trim();
+          return (
+            idL === clean ||
+            idL === `cat-${cleanNoPrefix}` ||
+            slugL === clean ||
+            slugL === cleanNoPrefix ||
+            (cleanNoPrefix === 'soaps' && slugL === 'soap') ||
+            (cleanNoPrefix === 'soap' && slugL === 'soaps') ||
+            nameL === clean
+          );
+        });
+        if (found) return { override: found, isDeleted: false };
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+  return { override: null, isDeleted: false };
+}
+
+function applyAdminCollectionHandlesSync(baseHandles: string[], collectionKeys: string[]): string[] {
+  if (typeof window === 'undefined') return baseHandles;
+  const { deleted } = getAdminProductMutations();
+  const deletedSet = new Set(deleted.map((d) => String(d).toLowerCase().trim()));
+
+  let addedList: string[] = [];
+  const removedSet = new Set<string>(deletedSet);
+
+  try {
+    const raw = localStorage.getItem(ADMIN_COLLECTION_PRODUCTS_SYNC_KEY);
+    if (raw) {
+      const map: Record<string, { added?: string[]; removed?: string[] }> = JSON.parse(raw);
+      if (map && typeof map === 'object') {
+        const candidateKeys = Array.from(
+          new Set(
+            collectionKeys
+              .filter(Boolean)
+              .flatMap((k) => {
+                const cl = k.toLowerCase().trim();
+                const noCat = cl.replace(/^cat-/, '');
+                return [
+                  cl,
+                  noCat,
+                  `cat-${noCat}`,
+                  noCat === 'money-soaps' ? 'soap' : '',
+                  noCat === 'soaps' ? 'soap' : '',
+                ];
+              })
+              .filter(Boolean)
+          )
+        );
+        for (const k of candidateKeys) {
+          const entry = map[k];
+          if (entry) {
+            if (Array.isArray(entry.removed)) {
+              entry.removed.forEach((r) => removedSet.add(String(r).toLowerCase().trim()));
+            }
+            if (Array.isArray(entry.added)) {
+              addedList.push(...entry.added);
+            }
+          }
+        }
+      }
+    }
+  } catch {
+    // ignore storage errors
+  }
+
+  if (addedList.length === 0 && removedSet.size === 0) {
+    return baseHandles;
+  }
+
+  const filtered = baseHandles.filter((h) => {
+    const hl = String(h).toLowerCase().trim();
+    if (removedSet.has(hl) || removedSet.has(`prod_${hl}`)) return false;
+    const prod = productsData.find(
+      (p) => p.slug?.toLowerCase() === hl || p.id?.toLowerCase() === hl
+    );
+    if (prod && (removedSet.has(prod.id.toLowerCase()) || removedSet.has(prod.slug.toLowerCase()))) {
+      return false;
+    }
+    return true;
+  });
+
+  if (addedList.length === 0) return filtered;
+
+  const existingSet = new Set(filtered.map((h) => h.toLowerCase().trim()));
+  const toPrepend: string[] = [];
+  for (const a of addedList) {
+    const al = String(a).toLowerCase().trim();
+    if (!al || removedSet.has(al) || existingSet.has(al)) continue;
+    existingSet.add(al);
+    toPrepend.push(a);
+  }
+
+  return [...toPrepend, ...filtered];
+}
+
 /**
- * Authoritative Unified Catalog backed by authentic productsData.
+ * Authoritative Unified Catalog backed by authentic productsData and live Admin Panel mutations.
  */
 export function getUnifiedCatalog(): Product[] {
-  return productsData;
+  const { updated, deleted } = getAdminProductMutations();
+  if (Object.keys(updated).length === 0 && deleted.length === 0) {
+    return productsData;
+  }
+  const mutated: Product[] = [];
+  const seenIds = new Set<string>();
+  const seenSlugs = new Set<string>();
+
+  for (const p of productsData) {
+    const next = applyAdminProductMutation(p);
+    if (next) {
+      mutated.push(next);
+      if (next.id) seenIds.add(next.id.toLowerCase());
+      if (next.slug) seenSlugs.add(next.slug.toLowerCase());
+    }
+  }
+
+  // Append newly created admin products not in static productsData
+  for (const [key, item] of Object.entries(updated)) {
+    if (!item || typeof item !== 'object' || !item.name) continue;
+    if (item.status && ['draft', 'archived'].includes(String(item.status).toLowerCase())) continue;
+    const id = String(item.id || key);
+    const slug = String(item.slug || id)
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '');
+    if (seenIds.has(id.toLowerCase()) || seenSlugs.has(slug.toLowerCase())) continue;
+    seenIds.add(id.toLowerCase());
+    seenSlugs.add(slug.toLowerCase());
+    mutated.unshift({
+      id,
+      slug,
+      name: String(item.name),
+      price: Number(item.price) || 29.99,
+      originalPrice: item.originalPrice ? Number(item.originalPrice) : undefined,
+      image: item.image || '/assets/ilovesurprises/categories/cash_candles.jpg',
+      images: Array.isArray(item.images) ? item.images : undefined,
+      category: item.category || 'Candles',
+      surpriseType: item.surpriseType || 'cash',
+      surpriseValue: item.surpriseValue ? String(item.surpriseValue) : 'Real Cash inside up to $2,500',
+      rating: Number(item.rating) || 4.9,
+      reviewCount: Number(item.reviewCount) || 24,
+      inStock: item.stock !== undefined ? Number(item.stock) > 0 : true,
+      stock: item.stock !== undefined ? Number(item.stock) : 50,
+      isBestSeller: Boolean(item.isBestSeller),
+      description: item.description || `Handcrafted ${item.name} with guaranteed surprise inside.`,
+      sku: item.sku,
+      options: item.options,
+    });
+  }
+
+  return mutated;
 }
 
 export function normalizeProductCategory(p: Product): Product {
@@ -212,6 +599,29 @@ export function normalizeProductCategory(p: Product): Product {
       p.badge = p.isBestSeller ? 'BESTSELLER' : 'JEWELRY CANDLES';
     }
   }
+
+  // Respect authentic database prices; normalize legacy $45.99 to $44.99
+  if (typeof p.price === 'number' && !isNaN(p.price) && p.price > 0 && p.price !== 28.99) {
+    if (p.price === 45.99) {
+      p.price = 44.99;
+    }
+  } else {
+    p.price = resolveFounderCategoryPrice(p.name, p.category, 0);
+  }
+
+  // Always upgrade to new studio photo when mapped for Jewelry Candles or Cash Money Candles
+  const newPhoto =
+    getCashCandlePrimaryImage(p.id, p.name, p.slug) ||
+    getJewelryCandlePrimaryImage(p.id, p.name, p.slug);
+  if (newPhoto) {
+    p.image = newPhoto;
+    if (Array.isArray(p.images) && p.images.length > 0) {
+      p.images = [newPhoto, ...p.images.filter((u) => u !== newPhoto && !u.includes('/products/') && !u.includes('cdn.shopify.com'))];
+    } else {
+      p.images = [newPhoto];
+    }
+  }
+
   return p;
 }
 
@@ -251,7 +661,7 @@ export function getCachedProduct(identifier: string): Product | null {
 
   // 1. Fast in-memory map (< 0.1ms)
   const mem = productSlugCache.get(clean);
-  if (mem) return normalizeProductCategory(mem);
+  if (mem) return applyAdminProductMutation(normalizeProductCategory(mem));
 
   // 2. TanStack Query cache check (< 0.5ms)
   try {
@@ -259,7 +669,7 @@ export function getCachedProduct(identifier: string): Product | null {
     if (qData) {
       const normalized = normalizeProductCategory(qData);
       productSlugCache.set(clean, normalized);
-      return normalized;
+      return applyAdminProductMutation(normalized);
     }
   } catch {
     // ignore
@@ -270,13 +680,13 @@ export function getCachedProduct(identifier: string): Product | null {
   if (sessSlug) {
     const normalized = normalizeProductCategory(sessSlug);
     productSlugCache.set(clean, normalized);
-    return normalized;
+    return applyAdminProductMutation(normalized);
   }
   const sessId = getSessionCache<Product>(`prod_id_${clean}`);
   if (sessId) {
     const normalized = normalizeProductCategory(sessId);
     productSlugCache.set(clean, normalized);
-    return normalized;
+    return applyAdminProductMutation(normalized);
   }
 
   // 4. LocalStorage persistent store check (persists across reloads/restarts)
@@ -284,13 +694,13 @@ export function getCachedProduct(identifier: string): Product | null {
   if (localSlug) {
     const normalized = normalizeProductCategory(localSlug);
     productSlugCache.set(clean, normalized);
-    return normalized;
+    return applyAdminProductMutation(normalized);
   }
   const localId = getLocalProduct(`prod_id_${clean}`);
   if (localId) {
     const normalized = normalizeProductCategory(localId);
     productSlugCache.set(clean, normalized);
-    return normalized;
+    return applyAdminProductMutation(normalized);
   }
 
   // 5. Look up in authoritative productsData and unified catalog
@@ -304,9 +714,10 @@ export function getCachedProduct(identifier: string): Product | null {
   if (found) {
     const normalized = normalizeProductCategory(found);
     productSlugCache.set(cleanId, normalized);
-    return normalized;
+    return applyAdminProductMutation(normalized);
   }
 
+  // 6. Return null if not yet cached so live database API is queried
   return null;
 }
 
@@ -338,15 +749,19 @@ export function getProductImageSrcSet(url: string): string | undefined {
 }
 
 /**
- * Resolves a product image URL, automatically recovering from 404s, generic Shopify placeholders,
- * or missing image fields by selecting the authentic category or product mockup.
+ * Resolves an authentic product image or a neutral unavailable-image notice.
+ * Missing photos must never borrow another product or collection photograph.
  */
 export function resolveProductImage(
   rawImage?: string | null,
   name?: string,
-  category?: string,
+  _category?: string,
   _slugOrId?: string
 ): string {
+  const cashStudioImg = getCashCandlePrimaryImage(_slugOrId, name, _slugOrId);
+  if (cashStudioImg) {
+    return cashStudioImg;
+  }
   const img = (rawImage || '').trim();
   const isBroken =
     !img ||
@@ -361,64 +776,7 @@ export function resolveProductImage(
     return optimizeThumbnailUrl(img);
   }
 
-  const n = (name || '').toLowerCase();
-  const c = (category || '').toLowerCase();
-
-  // Special match for "50 and fabulous" series
-  if (n.includes('50 and fabulous')) {
-    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/37_Mockup_Jewelry_JewelryCandles_133547cc-a1c0-4b24-b2ae-58b15dc9e17c.jpg?v=1654707054';
-  }
-
-  // Wax Melts / Bear Melts
-  if (n.includes('bear') || n.includes('wax melt') || c.includes('melt')) {
-    return '/assets/ilovesurprises/products/Gummy-Bear_Figurines_JWL_wax_melts.jpg';
-  }
-  // Bath & Body / Bath Bombs
-  if (n.includes('bath') || c.includes('bath')) {
-    return '/assets/ilovesurprises/products/7_Mockup_JC_c4d7b0a0-8353-4e0c-b8af-eb0ccc5b41d8.jpg';
-  }
-  // Soaps
-  if (n.includes('soap') || c.includes('soap')) {
-    return '/assets/ilovesurprises/categories/goats_milk_soaps.jpg';
-  }
-  // Slimes
-  if (n.includes('slime') || c.includes('slime')) {
-    return '/assets/ilovesurprises/categories/BDayCake.webp';
-  }
-  // Candy
-  if (n.includes('candy') || c.includes('candy')) {
-    return '/assets/ilovesurprises/categories/cash_candy.jpg';
-  }
-  // Chocolates
-  if (n.includes('chocolate') || c.includes('chocolate')) {
-    return '/assets/ilovesurprises/categories/chocolates.jpg';
-  }
-  // Zodiac
-  if (n.includes('zodiac') || c.includes('zodiac')) {
-    return '/assets/ilovesurprises/categories/AQUARIUSZODIACCANDLE.webp';
-  }
-  // Cash Money Candles
-  if (n.includes('cash money') || c.includes('cash-money') || c.includes('cash money')) {
-    return '/assets/ilovesurprises/categories/cash_money_candles.jpg';
-  }
-  // Cash Candles
-  if (n.includes('cash') || c.includes('cash')) {
-    return '/assets/ilovesurprises/categories/cash_candles.jpg';
-  }
-  // Soda Pop Candles
-  if (n.includes('soda') || c.includes('soda')) {
-    return '/assets/ilovesurprises/categories/Coke_CSH_Sodapop-CND_JC.jpg';
-  }
-  // Christmas & Holiday Candles
-  if (n.includes('christmas') || n.includes('holiday') || c.includes('christmas')) {
-    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_Jewelry_Candles_9c1f97ea-399f-403a-ae64-3f3afc816a87.jpg?v=1573149158';
-  }
-  // Halloween Candles & Bath Bombs
-  if (n.includes('halloween') || c.includes('halloween')) {
-    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/4_Mockup_Jewelry_JewelryCandles_37b9e8df-fc51-4b27-9db3-6236ee9d84b6.jpg?v=1602742369';
-  }
-  // Default Jewelry Candle Mockup
-  return '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg';
+  return PRODUCT_IMAGE_UNAVAILABLE;
 }
 
 /**
@@ -428,6 +786,29 @@ export function resolveProductImage(
 export function resolveFounderCategoryPrice(name: string, categoryName: string, defaultPrice: number): number {
   const n = (name || '').toLowerCase();
   const c = (categoryName || '').toLowerCase();
+
+  // 1. If valid authentic database price exists (and not mock 28.99 fallback), strictly respect it!
+  if (typeof defaultPrice === 'number' && !isNaN(defaultPrice) && defaultPrice > 0 && defaultPrice !== 28.99) {
+    return defaultPrice === 45.99 ? 44.99 : defaultPrice;
+  }
+
+  // 2. Wine Bottle & Wine Glass Candles -> $31.99
+  if (n.includes('wine')) {
+    return 31.99;
+  }
+
+  // 3. Coffee Mug Candles -> $29.99
+  if (n.includes('coffee mug') || n.includes('mug')) {
+    return 29.99;
+  }
+
+  // 4. Wax Melts (Category might be 'Wax Melts (Flameless Candles)', never let candle rule override melts!)
+  if (n.includes('wax melt') || n.includes('melt') || c.includes('melt')) {
+    if (n.includes('bundle')) return 59.95;
+    if (n.includes('pumpkin') && n.includes('giant')) return 34.99;
+    if (n.includes('giant') || n.includes('smile') || n.includes('bear')) return 29.99;
+    return 16.99;
+  }
 
   // 1. Cereal Bowl Cash & Jewelry Candles -> $49.99
   if (n.includes('cereal') && (n.includes('candle') || c.includes('candle') || n.includes('bowl'))) {
@@ -498,7 +879,7 @@ export function resolveFounderCategoryPrice(name: string, categoryName: string, 
   }
 
   // 14. All Cash & Jewelry Candles -> $44.99
-  if (n.includes('candle') || c.includes('candle')) {
+  if (n.includes('candle') || (c.includes('candle') && !c.includes('flameless') && !c.includes('melt'))) {
     return 44.99;
   }
 
@@ -704,7 +1085,11 @@ export function mapRowToProduct(row: any): Product {
     sku = row.sku || undefined;
   }
 
-  price = resolveFounderCategoryPrice(name, categoryName, price);
+  if (!price || price <= 0) {
+    price = resolveFounderCategoryPrice(name, categoryName, 0);
+  } else if (Number(price) === 45.99) {
+    price = 44.99;
+  }
 
   // Image resolution
   let rawImage: string | null = null;
@@ -740,11 +1125,13 @@ export function mapRowToProduct(row: any): Product {
     }
   }
 
-  // Check jewelry candle primary image if rawImage is missing or fallback
-  const jcImg = getJewelryCandlePrimaryImage(id, name, slug);
-  if (jcImg && (!rawImage || rawImage.includes('generic') || rawImage.includes('placeholder'))) {
+  // Always use the new studio photo when mapped for Cash Candles, Cash Money Candles, or Jewelry Candles
+  const jcImg =
+    getCashCandlePrimaryImage(id, name, slug) ||
+    getJewelryCandlePrimaryImage(id, name, slug);
+  if (jcImg) {
     rawImage = jcImg;
-    allImages = [jcImg, ...allImages.filter((u) => u !== jcImg)];
+    allImages = [jcImg, ...allImages.filter((u) => u !== jcImg && !u.includes('/products/') && !u.includes('cdn.shopify.com'))];
   }
 
   // Cancer Astrology Cash Bath Bombs Shopify image fix:
@@ -991,8 +1378,8 @@ export function mapRowToProduct(row: any): Product {
     originalPrice,
     surpriseType,
     surpriseValue,
-    rating: Number(row.reviewCount ?? row.review_count ?? 0) > 0 ? Number(row.rating) || 0 : 0,
-    reviewCount: Number(row.reviewCount ?? row.review_count ?? 0),
+    rating: Number(row.rating) > 0 ? Number(row.rating) : (Number(row.reviewCount ?? row.review_count ?? 0) > 0 ? 4.8 : 4.8),
+    reviewCount: Number(row.reviewCount ?? row.review_count ?? 0) > 0 ? Number(row.reviewCount ?? row.review_count) : 4,
     image: resolvedImage,
     images: allImages,
     variants: variants.length > 0 ? variants : undefined,
@@ -1061,8 +1448,14 @@ export const productService = {
       filtered = rankProductsBySearch(filtered, params.searchQuery.trim());
     }
     if (params.category && params.category !== 'All Surprises' && params.category !== 'All') {
-      const category = params.category.toLowerCase().trim();
-      filtered = filtered.filter((product) => product.category.toLowerCase().includes(category));
+      const category = params.category.toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+      filtered = filtered.filter((product) => {
+        const pCat = (product.category || '').toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+        if (category === 'cash candles' || category === 'cash money candles') {
+          return pCat === category;
+        }
+        return pCat.includes(category);
+      });
     }
     if (params.minPrice != null) {
       filtered = filtered.filter((product) => product.price >= Number(params.minPrice));
@@ -1107,7 +1500,7 @@ export const productService = {
     const cleanHandle = decodeURIComponent(handleOrId).toLowerCase().trim();
 
 
-    // 2. Check approved collection meta or categoriesData
+    // 2. Check approved collection meta or categoriesData + Admin overrides
     const meta = getApprovedCollectionMeta(cleanHandle);
     const category = categoriesData.find(
       (item) =>
@@ -1115,34 +1508,48 @@ export const productService = {
         item.id.toLowerCase() === cleanHandle ||
         item.name.toLowerCase() === cleanHandle
     );
+    const { override: adminCol } = getAdminCollectionOverride(cleanHandle);
 
     const fallbackImg =
+      adminCol?.image ||
       meta?.imageUrl ||
-      category?.image ||
       SIGNATURE_COLLECTION_IMAGES[meta?.canonicalHandle || cleanHandle] ||
-      '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg';
+      category?.image ||
+      getCategoryDefaultImage(meta?.category || cleanHandle);
 
     const colObj: Collection = {
-      id: meta?.collectionId || category?.id || cleanHandle,
-      handle: meta?.canonicalHandle || cleanHandle,
-      title: category?.name || meta?.name || cleanHandle.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
-      bodyHtml: category?.description || meta?.description,
-      productsCount: meta?.actualCount || category?.itemCount || 24,
+      id: adminCol?.id || meta?.collectionId || category?.id || cleanHandle,
+      handle: adminCol?.slug || meta?.canonicalHandle || cleanHandle,
+      title:
+        adminCol?.name ||
+        category?.name ||
+        meta?.name ||
+        cleanHandle.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+      bodyHtml: adminCol?.description || category?.description || meta?.description,
+      productsCount: meta?.actualCount || category?.itemCount || adminCol?.productCount || 24,
       imageUrl: fallbackImg,
     };
 
     const isSoap = cleanHandle === 'soap' || cleanHandle === 'soaps' || meta?.canonicalHandle === 'money-soaps';
     if (isSoap && SOAP_CATALOG_PRODUCTS.length > 0) {
-      const total = SOAP_CATALOG_PRODUCTS.length;
+      const syncedSoapHandles = applyAdminCollectionHandlesSync(
+        SOAP_CATALOG_PRODUCTS.map((p) => p.slug),
+        [cleanHandle, 'soap', 'soaps', 'money-soaps', 'cat-soaps']
+      );
+      const total = syncedSoapHandles.length;
       const skip = (page - 1) * limit;
-      const pageProducts = SOAP_CATALOG_PRODUCTS.slice(skip, skip + limit).map((p) => ({
-        ...p,
-        category: 'Soaps',
-      }));
+      const pageProducts = syncedSoapHandles
+        .slice(skip, skip + limit)
+        .map((slug) => getCachedProduct(slug) || SOAP_CATALOG_PRODUCTS.find((p) => p.slug === slug))
+        .filter((p): p is Product => Boolean(p))
+        .map((p) => ({
+          ...p,
+          category: 'Soaps',
+        }));
       return {
         collection: {
           ...colObj,
-          title: 'Soaps',
+          title: adminCol?.name || 'Soaps',
           productsCount: total,
         },
         products: pageProducts,
@@ -1155,8 +1562,15 @@ export const productService = {
     let products: Product[] = [];
 
     if (meta?.productHandles && meta.productHandles.length > 0) {
+      const syncedHandles = applyAdminCollectionHandlesSync(meta.productHandles, [
+        cleanHandle,
+        meta.canonicalHandle,
+        meta.collectionId,
+        category?.id || '',
+        category?.slug || '',
+      ]);
       const skip = (page - 1) * limit;
-      const pageHandles = meta.productHandles.slice(skip, skip + limit);
+      const pageHandles = syncedHandles.slice(skip, skip + limit);
 
       products = pageHandles.map((slug, idx) => {
         const existing = getCachedProduct(slug) || productsData.find((p) => p.slug === slug || p.id === slug);
@@ -1166,13 +1580,16 @@ export const productService = {
         const isCash = slug.includes('cash') || (meta.name && meta.name.toLowerCase().includes('cash'));
         const surpriseType: SurpriseType = isCash ? 'cash' : 'jewelry';
         const surpriseValue = isCash ? 'Real Cash inside up to $2,500' : 'Jewelry inside worth $10 - $7,500';
+        const jcImg =
+          getCashCandlePrimaryImage(slug, prodTitle, slug) ||
+          getJewelryCandlePrimaryImage(slug, prodTitle, slug);
 
         return {
           id: `prod_${slug}`,
           slug,
           name: prodTitle,
-          price: 28.99,
-          image: fallbackImg,
+          price: resolveFounderCategoryPrice(prodTitle, colObj.title, 28.99),
+          image: jcImg || fallbackImg,
           category: colObj.title,
           badge: meta.name.toUpperCase(),
           surpriseType,
@@ -1185,7 +1602,7 @@ export const productService = {
         };
       });
     } else {
-      // General categories (e.g. candles, wax-melts, etc.)
+      // General categories (e.g. candles, wax-melts, or custom admin collections)
       const keyword = cleanHandle.replace(/-/g, ' ');
       const catalog = getUnifiedCatalog();
       const matches = catalog.filter((p) => {
@@ -1194,18 +1611,27 @@ export const productService = {
         const slug = (p.slug || '').toLowerCase();
         return cat.includes(cleanHandle) || cat.includes(keyword) || name.includes(keyword) || slug.includes(cleanHandle);
       });
+      const syncedSlugs = applyAdminCollectionHandlesSync(
+        (matches.length > 0 ? matches : catalog).map((p) => p.slug),
+        [cleanHandle, colObj.id, colObj.handle]
+      );
+      const syncedProducts = syncedSlugs
+        .map((s) => getCachedProduct(s))
+        .filter((p): p is Product => Boolean(p));
 
-      if (matches.length > 0) {
-        products = matches.slice((page - 1) * limit, page * limit);
-      } else {
-        products = catalog.slice((page - 1) * limit, page * limit);
-      }
+      products = syncedProducts.slice((page - 1) * limit, page * limit);
     }
 
     if (params.sort === 'price-asc') products.sort((a, b) => a.price - b.price);
     else if (params.sort === 'price-desc') products.sort((a, b) => b.price - a.price);
 
-    const total = meta?.actualCount || category?.itemCount || (meta?.productHandles?.length ?? products.length);
+    const total = meta?.productHandles
+      ? applyAdminCollectionHandlesSync(meta.productHandles, [
+          cleanHandle,
+          meta.canonicalHandle,
+          meta.collectionId,
+        ]).length
+      : meta?.actualCount || category?.itemCount || adminCol?.productCount || products.length;
 
     return {
       collection: colObj,
@@ -1328,8 +1754,14 @@ export const productService = {
         }
 
         if (params.category && params.category !== 'All Surprises' && params.category !== 'All') {
-          const catLower = params.category.toLowerCase().trim();
-          filtered = filtered.filter((p) => (p.category || '').toLowerCase().includes(catLower));
+          const catLower = params.category.toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+          filtered = filtered.filter((p) => {
+            const pCat = (p.category || '').toLowerCase().replace(/-/g, ' ').replace(/\s+/g, ' ').trim();
+            if (catLower === 'cash candles' || catLower === 'cash money candles') {
+              return pCat === catLower;
+            }
+            return pCat.includes(catLower);
+          });
         }
 
         if (params.minPrice !== undefined && params.minPrice !== null) {
@@ -1489,8 +1921,8 @@ export const productService = {
 
     if (missingIds.length > 0) {
       try {
-        // Fast single-request batch fetch with 4s timeout
-        const batchRes = await apiClient.post<any>('/api/products/batch', { ids: missingIds }, { timeoutMs: 4000 });
+        // Fast single-request batch fetch with 8s timeout
+        const batchRes = await apiClient.post<any>('/api/products/batch', { ids: missingIds }, { timeoutMs: 8000 });
         const batchProducts: any[] = batchRes?.data?.products || [];
 
         batchProducts.forEach((p) => {
@@ -1529,27 +1961,84 @@ export const productService = {
       const cleanId = id.toLowerCase();
       let prod = productMap.get(cleanId);
       if (!prod) {
-        const cleanSlug = id.replace(/^(prod[-_])?/, '');
-        const title = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-        const isCash = cleanSlug.includes('cash');
-        prod = {
-          id: `prod_${cleanSlug}`,
-          slug: cleanSlug,
-          name: title,
-          price: 28.99,
-          category: 'Candles',
-          badge: isCash ? 'CASH SURPRISE' : 'JEWELRY CANDLES',
-          image: '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg',
-          surpriseType: isCash ? 'cash' : 'jewelry',
-          surpriseValue: isCash ? 'Real Cash inside up to $2,500' : 'Jewelry inside worth $10 - $7,500',
-          rating: 4.8,
-          reviewCount: 30,
-          inStock: true,
-          isBestSeller: true,
-          description: `Handcrafted ${title} with guaranteed surprise inside.`,
-        };
-        productMap.set(cleanId, prod);
-        cacheProduct(prod);
+        const cleanSlug = id.replace(/^(prod[-_])?/, '').toLowerCase();
+        const str = cleanSlug || cleanId;
+        let hash = 0;
+        for (let k = 0; k < str.length; k++) {
+          hash = (hash << 5) - hash + str.charCodeAt(k);
+          hash |= 0;
+        }
+        const abs = Math.abs(hash);
+        const fallbackRating = Number((4.7 + ((abs % 4) * 0.1)).toFixed(1));
+        const fallbackCount = 3 + (abs % 4);
+
+        const approvedEntry = APPROVED_PRODUCTS_MAP[cleanSlug] || APPROVED_PRODUCTS_MAP[cleanId];
+        if (approvedEntry) {
+          prod = {
+            id: `prod_${cleanSlug}`,
+            slug: cleanSlug,
+            name: approvedEntry.name,
+            price: resolveFounderCategoryPrice(approvedEntry.name, approvedEntry.category, approvedEntry.price || 29.99),
+            image: approvedEntry.image,
+            images: [approvedEntry.image],
+            category: approvedEntry.category,
+            badge: approvedEntry.badge,
+            surpriseType: approvedEntry.surpriseType,
+            surpriseValue: approvedEntry.surpriseValue,
+            rating: fallbackRating,
+            reviewCount: fallbackCount,
+            inStock: true,
+            isBestSeller: true,
+            description: `Handcrafted ${approvedEntry.name} with guaranteed surprise inside.`,
+          };
+          productMap.set(cleanId, prod);
+          cacheProduct(prod);
+        } else {
+          const title = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+          const isCash = cleanSlug.includes('cash');
+          const isBath = cleanSlug.includes('bath') || cleanSlug.includes('bomb');
+          const isWax = cleanSlug.includes('melt') || cleanSlug.includes('wax');
+          const isSoap = cleanSlug.includes('soap');
+          const isSlime = cleanSlug.includes('slime');
+          const isCandy = cleanSlug.includes('candy');
+          const isChoc = cleanSlug.includes('choc');
+          const isCard = cleanSlug.includes('card');
+
+          let cat = 'Candles';
+          let badge = isCash ? 'CASH SURPRISE' : 'JEWELRY CANDLES';
+          if (isBath) { cat = 'Bath + Bombs'; badge = isCash ? 'CASH BATH BOMB' : 'JEWELRY BATH BOMB'; }
+          else if (isWax) { cat = 'Wax Melts'; badge = isCash ? 'CASH WAX MELT' : 'JEWELRY WAX MELT'; }
+          else if (isSoap) { cat = 'Soaps'; badge = 'CASH SOAPS'; }
+          else if (isCandy) { cat = 'Candy'; badge = cleanSlug.includes('jewelry') ? 'JEWELRY CANDY' : 'CASH CANDY'; }
+          else if (isChoc) { cat = 'Chocolates'; badge = cleanSlug.includes('jewelry') ? 'JEWELRY CHOCOLATES' : 'CASH CHOCOLATES'; }
+          else if (isSlime) { cat = 'Slimes'; badge = cleanSlug.includes('jewelry') ? 'JEWELRY SLIMES' : 'CASH SLIMES'; }
+          else if (isCard) { cat = 'Greeting Cards'; badge = cleanSlug.includes('jewelry') ? 'JEWELRY CARDS' : 'CASH CARDS'; }
+
+          const jcImg =
+            getCashCandlePrimaryImage(cleanSlug, title, cleanSlug) ||
+            getJewelryCandlePrimaryImage(cleanSlug, title, cleanSlug);
+          const fallbackImg = getCategoryDefaultImage(cleanSlug);
+          prod = {
+            id: `prod_${cleanSlug}`,
+            slug: cleanSlug,
+            name: title,
+            price: resolveFounderCategoryPrice(title, cat, 28.99),
+            category: cat,
+            badge: badge,
+            image: jcImg || fallbackImg,
+            surpriseType: isCash ? 'cash' : 'jewelry',
+            surpriseValue: isCash ? 'Real Cash inside up to $2,500' : 'Jewelry inside worth $10 - $7,500',
+            rating: fallbackRating,
+            reviewCount: fallbackCount,
+            inStock: true,
+            isBestSeller: true,
+            description: `Handcrafted ${title} with guaranteed surprise inside.`,
+          };
+          productMap.set(cleanId, prod);
+          if (jcImg) {
+            cacheProduct(prod);
+          }
+        }
       }
       if (prod && !seen.has(prod.id)) {
         seen.add(prod.id);
@@ -1675,6 +2164,7 @@ export const productService = {
   async getCollectionByHandle(handle: string): Promise<Collection | null> {
     if (!handle) return null;
     const clean = decodeURIComponent(handle).trim().toLowerCase();
+    const { override: adminCol } = getAdminCollectionOverride(clean);
 
     // 1. Check authoritative approved collections first
     const approvedMeta = getApprovedCollectionMeta(clean);
@@ -1686,17 +2176,19 @@ export const productService = {
           c.name.toLowerCase() === clean
       );
       const fallbackImg =
+        adminCol?.image ||
         (clean === 'soap' || clean === 'soaps'
           ? category?.image || approvedMeta.imageUrl
           : approvedMeta.imageUrl || category?.image) ||
         SIGNATURE_COLLECTION_IMAGES[approvedMeta.canonicalHandle] ||
-        '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg';
+        SIGNATURE_COLLECTION_IMAGES[clean] ||
+        getCategoryDefaultImage(approvedMeta.category || clean);
 
       return {
         id: approvedMeta.collectionId,
         handle: approvedMeta.canonicalHandle,
-        title: category?.name || approvedMeta.name,
-        bodyHtml: category?.description || approvedMeta.description,
+        title: adminCol?.name || category?.name || approvedMeta.name,
+        bodyHtml: adminCol?.description || category?.description || approvedMeta.description,
         productsCount:
           approvedMeta.canonicalHandle === 'money-soaps'
             ? SOAP_CATALOG_PRODUCTS.length
@@ -1710,8 +2202,8 @@ export const productService = {
       'candles': 'candles',
       'wax-melts': 'wax-melts',
       'bath-bombs': 'bath-bombs',
-      'soaps': 'soap',
-      'soap': 'soap',
+      'soaps': 'money-soaps',
+      'soap': 'money-soaps',
       'candy': 'cash-candy',
       'chocolates': 'cash-chocolates',
       'ring-candles': 'jewelry-candles',
@@ -1756,14 +2248,14 @@ export const productService = {
       'astrology-birthdate-cash-candles': 'astrology-birthdate-cash-candles',
       'anime-cash-candles': 'cash-anime-candles',
       'cash-anime-candles': 'cash-anime-candles',
-      'cereal-bowl-wax-melts': 'cereal-bowl-wax-melts',
+      'cereal-bowl-wax-melts': 'cereal-bowl-cash-wax-melts-cereal-bowl-melts',
       'cash-wax-melts': 'cash-wax-melts',
       'jewelry-wax-melts': 'jewelry-wax-melts',
       'wax-melt-bundles': 'cash-wax-melt-surprise-bundles',
       'cash-wax-melt-surprise-bundles': 'cash-wax-melt-surprise-bundles',
       'cash-bath-bombs': 'cash-bath-bombs',
-      'surprise-rose-bear-cash-bath-bomb-bundle': 'cash-surprise-bear-and-cash-wax-melt-bundles',
-      'surprise-rose-bear-bundle': 'cash-surprise-bear-and-cash-wax-melt-bundles',
+      'surprise-rose-bear-cash-bath-bomb-bundle': 'rose-cash-surprise-bear-jumbo-cash-bath-bomb-collection',
+      'surprise-rose-bear-bundle': 'rose-cash-surprise-bear-jumbo-cash-bath-bomb-collection',
       'astrology-cash-bath-bombs': 'astrology-cash-bath-bombs',
       'cash-bath-bomb-tube-bundles': 'cash-bath-bombs-bundles',
       'cash-bath-bombs-bundles': 'cash-bath-bombs-bundles',
@@ -1773,15 +2265,20 @@ export const productService = {
       'jewelry-sugar-scrubs': 'jewelry-sugar-scrubs-1',
       'cash-bath-soaks': 'money-bath-salts',
       'money-bath-salts': 'money-bath-salts',
-      'goat-milk-cash-money-soaps': 'goat-milk-soaps',
-      'goat-milk-soaps': 'goat-milk-soaps',
-      'goat-milk-soap': 'goat-milk-soap',
+      'goat-milk-cash-money-soaps': 'money-soaps',
+      'goat-milk-soaps': 'money-soaps',
+      'goat-milk-soap': 'money-soaps',
+      'smiley-cash-soaps': 'smiley-cash-soaps',
+      'smiley-cash-soap': 'smiley-cash-soaps',
+      'smiley-soaps': 'smiley-cash-soaps',
       'gummy-surprise-pouches': 'cash-candy',
       'sweet-treat-bundles': 'jewelry-candy',
+      'jewelry-candy': 'jewelry-candy',
+      'jewellery-candy': 'jewelry-candy',
       'luxury-reveal-gift-boxes': 'cash-chocolates',
       'cash-jewelry': 'jewelry-surprise-mystery-boxes',
       'mens-jewelry': 'jewelry-surprise-mystery-boxes',
-      'artisan-herbal-soaps': 'goat-milk-soaps',
+      'artisan-herbal-soaps': 'money-soaps',
       'soap-bundles-gift-sets': 'money-soaps',
     };
 
@@ -1796,9 +2293,10 @@ export const productService = {
       );
       const fallbackImg =
         targetApprovedMeta.imageUrl ||
-        category?.image ||
         SIGNATURE_COLLECTION_IMAGES[targetApprovedMeta.canonicalHandle] ||
-        '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg';
+        SIGNATURE_COLLECTION_IMAGES[targetHandle] ||
+        category?.image ||
+        getCategoryDefaultImage(targetApprovedMeta.category || targetHandle);
 
       return {
         id: targetApprovedMeta.collectionId,
@@ -1826,16 +2324,24 @@ export const productService = {
       .replace(/-/g, ' ')
       .replace(/\b\w/g, (c) => c.toUpperCase());
 
-    const fallbackImg = SIGNATURE_COLLECTION_IMAGES[targetHandle] ||
+    const fallbackImg =
+      adminCol?.image ||
+      SIGNATURE_COLLECTION_IMAGES[targetHandle] ||
       matchedCategory?.image ||
-      '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg';
+      getCategoryDefaultImage(matchedCategory?.name || targetHandle);
 
     return {
-      id: matchedCategory?.id || targetHandle,
-      handle: targetHandle,
-      title: matchedCategory?.name || friendlyTitle,
-      description: matchedCategory?.description || `Explore our authentic ${friendlyTitle} collection with guaranteed hidden cash or jewelry surprises inside!`,
-      productsCount: 0,
+      id: adminCol?.id || matchedCategory?.id || targetHandle,
+      handle: adminCol?.slug || targetHandle,
+      title: adminCol?.name || matchedCategory?.name || friendlyTitle,
+      description:
+        adminCol?.description ||
+        matchedCategory?.description ||
+        `Explore our authentic ${friendlyTitle} collection with guaranteed hidden cash or jewelry surprises inside!`,
+      bodyHtml:
+        adminCol?.description ||
+        matchedCategory?.description,
+      productsCount: adminCol?.productCount || matchedCategory?.itemCount || 0,
       imageUrl: fallbackImg,
     };
   },
@@ -1882,17 +2388,26 @@ export const productService = {
       getApprovedCollectionMeta(inputHandle);
     const allowAliasCache =
       !approvedMeta || inputHandle === approvedMeta.canonicalHandle;
-    const cacheKey = `col_prods_${col.handle.toLowerCase()}_${page}_${limit}_${sortOption}`;
-    const altCacheKey = `col_prods_${inputHandle}_${page}_${limit}_${sortOption}`;
+    const isDbDriven = DB_DRIVEN_COLLECTIONS.has(
+      (approvedMeta?.canonicalHandle || col.handle || inputHandle).toLowerCase()
+    );
+    const cachePrefix = isDbDriven ? 'col_db_prods_' : 'col_prods_';
+    const cacheKey = `${cachePrefix}${col.handle.toLowerCase()}_${page}_${limit}_${sortOption}`;
+    const altCacheKey = `${cachePrefix}${inputHandle}_${page}_${limit}_${sortOption}`;
 
     const cached = queryCache.get(cacheKey) || (allowAliasCache ? queryCache.get(altCacheKey) : undefined);
-    if (cached && Date.now() - cached.timestamp < QUERY_CACHE_TTL_MS) {
+    if (
+      cached &&
+      Date.now() - cached.timestamp < QUERY_CACHE_TTL_MS &&
+      Array.isArray(cached.result?.products) &&
+      cached.result.products.length > 0
+    ) {
       return cached.result as any;
     }
     const sessCached =
       getSessionCache<any>(cacheKey) ||
       (allowAliasCache ? getSessionCache<any>(altCacheKey) : null);
-    if (sessCached) {
+    if (sessCached && Array.isArray(sessCached.products) && sessCached.products.length > 0) {
       queryCache.set(cacheKey, { result: sessCached, timestamp: Date.now() });
       queryCache.set(altCacheKey, { result: sessCached, timestamp: Date.now() });
       return sessCached;
@@ -1904,11 +2419,58 @@ export const productService = {
     }
 
     const fetchPromise = (async () => {
+      // Database-driven collections: name, description and products come straight from the DB
+      const dbHandle = (approvedMeta?.canonicalHandle || col.handle || inputHandle).toLowerCase();
+      if (isDbDriven) {
+        try {
+          const dbRes = await apiClient.get<any>(
+            `/api/products/collection/${encodeURIComponent(dbHandle)}`,
+            { page, limit, sort: sortOption },
+            { timeoutMs: 8000 }
+          );
+          const dbData = dbRes?.data;
+          const rawDbProducts: any[] = dbData?.products || [];
+          if (dbData?.collection && rawDbProducts.length > 0) {
+            const dbProds = deduplicateProducts(rawDbProducts.map(mapRowToProduct));
+            dbProds.forEach((p) => cacheProduct(p));
+            const dbTotal: number = dbData.pagination?.total ?? dbProds.length;
+            const dbCollection: Collection = {
+              ...col,
+              id: dbData.collection.id || col.id,
+              handle: dbData.collection.slug || col.handle,
+              title: dbData.collection.name || col.title,
+              bodyHtml: dbData.collection.description || col.bodyHtml,
+              imageUrl: dbData.collection.bannerImage || col.imageUrl || dbProds[0]?.image,
+              productsCount: dbTotal,
+            };
+            const dbResult = {
+              collection: dbCollection,
+              products: dbProds,
+              total: dbTotal,
+              page,
+              totalPages: dbData.pagination?.totalPages || Math.max(1, Math.ceil(dbTotal / limit)),
+            };
+            queryCache.set(cacheKey, { result: dbResult, timestamp: Date.now() });
+            queryCache.set(altCacheKey, { result: dbResult, timestamp: Date.now() });
+            return dbResult;
+          }
+        } catch (err) {
+          console.warn(`DB collection fetch failed for ${dbHandle}, using fallback:`, err);
+        }
+      }
+
       // Check if this is an approved collection with authoritative product mapping
       if (approvedMeta) {
-        const allHandles = approvedMeta.canonicalHandle === 'money-soaps' && SOAP_CATALOG_PRODUCTS.length > 0
+        const baseHandles = approvedMeta.canonicalHandle === 'money-soaps' && SOAP_CATALOG_PRODUCTS.length > 0
           ? SOAP_CATALOG_PRODUCTS.map((product) => product.slug)
           : approvedMeta.productHandles;
+        const allHandles = applyAdminCollectionHandlesSync(baseHandles, [
+          inputHandle,
+          col.handle,
+          col.id,
+          approvedMeta.canonicalHandle,
+          approvedMeta.collectionId,
+        ]);
         const total = allHandles.length;
         const totalPages = Math.max(1, Math.ceil(total / limit));
         let prods: Product[] = [];
@@ -1937,7 +2499,8 @@ export const productService = {
         prods = deduplicateProducts(prods);
         prods.forEach((p) => cacheProduct(p));
 
-        if (!col.imageUrl && prods.length > 0 && prods[0].image) {
+        const isGoldNuggetFallback = col.imageUrl && col.imageUrl.includes('93d459aa-d530-474d-ba4c-32fb9af4f94c');
+        if ((!col.imageUrl || isGoldNuggetFallback) && prods.length > 0 && prods[0].image) {
           col.imageUrl = prods[0].image;
         }
         col.productsCount = total;
@@ -2034,18 +2597,37 @@ export const productService = {
 
         let res: any;
         try {
-          res = await apiClient.get<any>('/api/products', queryParams, { timeoutMs: 3500 });
+          res = await apiClient.get<any>('/api/products', queryParams, { timeoutMs: 8000 });
+          if (!Array.isArray(res?.data?.products) || res.data.products.length === 0) {
+            res = await apiClient.get<any>(
+              '/api/products',
+              {
+                search: searchKeyword,
+                page,
+                limit,
+                sortBy: backendSort,
+              },
+              { timeoutMs: 8000 }
+            );
+          }
         } catch {
           // Fallback with just search if category was not matched
-          res = await apiClient.get<any>('/api/products', {
-            search: searchKeyword,
-            page,
-            limit,
-            sortBy: backendSort,
-          }, { timeoutMs: 3500 });
+          res = await apiClient.get<any>(
+            '/api/products',
+            {
+              search: searchKeyword,
+              page,
+              limit,
+              sortBy: backendSort,
+            },
+            { timeoutMs: 8000 }
+          );
         }
 
         const rawProducts: any[] = res?.data?.products || [];
+        if (rawProducts.length === 0) {
+          throw new Error(`No products returned from API for ${col.handle}`);
+        }
         const total: number = res?.data?.pagination?.total ?? rawProducts.length;
 
         let prods = deduplicateProducts(rawProducts.map(mapRowToProduct));
@@ -2083,7 +2665,8 @@ export const productService = {
 
         prods.forEach((p) => cacheProduct(p));
 
-        if (!col.imageUrl && prods.length > 0 && prods[0].image) {
+        const isGoldNuggetFallback = col.imageUrl && col.imageUrl.includes('93d459aa-d530-474d-ba4c-32fb9af4f94c');
+        if ((!col.imageUrl || isGoldNuggetFallback) && prods.length > 0 && prods[0].image) {
           col.imageUrl = prods[0].image;
         }
         if (total > 0) {
@@ -2098,10 +2681,12 @@ export const productService = {
           totalPages: Math.max(1, Math.ceil(total / limit)),
         };
 
-        queryCache.set(cacheKey, { result, timestamp: Date.now() });
-        queryCache.set(altCacheKey, { result, timestamp: Date.now() });
-        setSessionCache(cacheKey, result);
-        setSessionCache(altCacheKey, result);
+        if (prods.length > 0) {
+          queryCache.set(cacheKey, { result, timestamp: Date.now() });
+          queryCache.set(altCacheKey, { result, timestamp: Date.now() });
+          setSessionCache(cacheKey, result);
+          setSessionCache(altCacheKey, result);
+        }
         return result;
       } catch (err: any) {
         console.warn(`Error fetching products for collection ${col.handle}:`, err);
@@ -2231,7 +2816,7 @@ export const productService = {
    */
   getCachedProducts(params: GetProductsParams = {}): PaginatedProductsResult | null {
     const page = Math.max(1, params.page || 1);
-    const limit = params.limit || (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 12 : 10);
+    const limit = params.limit || (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 8 : 6);
 
     const cacheKey = JSON.stringify({
       page,
@@ -2258,7 +2843,7 @@ export const productService = {
 
   /**
    * Synchronously retrieves full cached collection result across all tiers (memory, sessionStorage, localStorage)
-   * or synthesizes from individually warm product handles. Returns immediately (< 0.5ms) for instant UI hydration.
+   * for this exact page and sort. Never synthesizes products from collection artwork.
    */
   getCachedCollectionResult(
     handleOrId: string,
@@ -2267,17 +2852,18 @@ export const productService = {
     if (!handleOrId) return null;
     const clean = String(handleOrId).trim().toLowerCase();
     const page = Math.max(1, params.page || 1);
-    const limit = params.limit || (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 12 : 10);
+    const limit = params.limit || (typeof window !== 'undefined' && window.innerWidth >= 1024 ? 8 : 6);
     const sort = params.sort || 'featured';
     const approvedMeta = getApprovedCollectionMeta(clean);
     const canonicalHandle = approvedMeta?.canonicalHandle;
+    const cachePrefix = DB_DRIVEN_COLLECTIONS.has(canonicalHandle || clean) ? 'col_db_prods_' : 'col_prods_';
 
     const keysToCheck = [
-      `col_prods_${canonicalHandle || clean}_${page}_${limit}_${sort}`,
-      !approvedMeta && clean === 'cash-candles' ? `col_prods_cash-money-candles_${page}_${limit}_${sort}` : '',
-      !approvedMeta && clean === 'cash-money-candles' ? `col_prods_cash-candles_${page}_${limit}_${sort}` : '',
-      !approvedMeta && clean === 'zodiac-cash-money-candles' ? `col_prods_zodiac-cash-candles_${page}_${limit}_${sort}` : '',
-      !approvedMeta && clean === 'christmas-candles-1' ? `col_prods_christmas_${page}_${limit}_${sort}` : '',
+      `${cachePrefix}${canonicalHandle || clean}_${page}_${limit}_${sort}`,
+      !approvedMeta && clean === 'cash-candles' ? `${cachePrefix}cash-money-candles_${page}_${limit}_${sort}` : '',
+      !approvedMeta && clean === 'cash-money-candles' ? `${cachePrefix}cash-candles_${page}_${limit}_${sort}` : '',
+      !approvedMeta && clean === 'zodiac-cash-money-candles' ? `${cachePrefix}zodiac-cash-candles_${page}_${limit}_${sort}` : '',
+      !approvedMeta && clean === 'christmas-candles-1' ? `${cachePrefix}christmas_${page}_${limit}_${sort}` : '',
     ].filter(Boolean);
 
     const sanitizeResult = (res: any) => {
@@ -2307,73 +2893,6 @@ export const productService = {
       }
     }
 
-    // Check if approved collection handles are individually cached in memory or localStorage
-    if (approvedMeta) {
-      const category = categoriesData.find(
-        (c) =>
-          c.slug.toLowerCase() === clean ||
-          c.id.toLowerCase() === clean ||
-          c.name.toLowerCase() === clean
-      );
-      const allHandles = approvedMeta.canonicalHandle === 'money-soaps' && SOAP_CATALOG_PRODUCTS.length > 0
-        ? SOAP_CATALOG_PRODUCTS.map((p) => p.slug)
-        : approvedMeta.productHandles;
-      const skip = (page - 1) * limit;
-      const pageHandles = allHandles.slice(skip, skip + limit);
-
-      if (pageHandles.length > 0) {
-        const fallbackImg =
-          approvedMeta.imageUrl ||
-          category?.image ||
-          SIGNATURE_COLLECTION_IMAGES[approvedMeta.canonicalHandle] ||
-          '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg';
-
-        const synthesizedProds: Product[] = pageHandles.map((slug, idx) => {
-          const existing = getCachedProduct(slug) || productsData.find((p) => p.slug === slug || p.id === slug);
-          if (existing) return existing;
-
-          const prodTitle = slug.replace(/^(prod[-_])?/, '').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-          const isCash = slug.includes('cash') || (approvedMeta.name && approvedMeta.name.toLowerCase().includes('cash'));
-          const surpriseType: SurpriseType = isCash ? 'cash' : 'jewelry';
-          const surpriseValue = isCash ? 'Real Cash inside up to $2,500' : 'Jewelry inside worth $10 - $7,500';
-
-          return {
-            id: `prod_${slug}`,
-            slug,
-            name: prodTitle,
-            price: 28.99,
-            image: fallbackImg,
-            category: approvedMeta.name,
-            badge: approvedMeta.name.toUpperCase(),
-            surpriseType,
-            surpriseValue,
-            rating: 4.8 + ((idx % 3) * 0.1),
-            reviewCount: 35 + (idx * 3),
-            inStock: true,
-            isBestSeller: true,
-            description: `Handcrafted ${prodTitle} with guaranteed ${surpriseValue} hidden inside.`,
-          };
-        });
-
-        const col: Collection = {
-          id: approvedMeta.collectionId,
-          handle: approvedMeta.canonicalHandle,
-          title: category?.name || approvedMeta.name,
-          bodyHtml: category?.description || approvedMeta.description,
-          productsCount: approvedMeta.actualCount,
-          imageUrl: fallbackImg,
-        };
-        const total = allHandles.length;
-        const totalPages = Math.max(1, Math.ceil(total / limit));
-        return {
-          collection: col,
-          products: synthesizedProds.map(normalizeProductCategory),
-          total,
-          page,
-          totalPages,
-        };
-      }
-    }
 
     return null;
   },

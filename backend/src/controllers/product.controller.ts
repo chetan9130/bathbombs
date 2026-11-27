@@ -28,6 +28,24 @@ export const getProduct = async (req: Request, res: Response, next: NextFunction
   }
 };
 
+export const getCollectionWithProducts = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const slug = String(req.params.slug || '');
+    const page = req.query.page ? Number(req.query.page) : 1;
+    const limit = req.query.limit ? Number(req.query.limit) : 20;
+    const sort = req.query.sort ? String(req.query.sort) : 'featured';
+    const result = await productService.getCollectionWithProducts(slug, { page, limit, sort });
+    if (!result) {
+      res.status(404).json({ status: 'error', success: false, message: 'Collection not found' });
+      return;
+    }
+    res.setHeader('Cache-Control', 'public, max-age=120, s-maxage=300, stale-while-revalidate=86400');
+    res.status(200).json({ status: 'success', data: result });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const createReview = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     if (!req.user) {
@@ -48,9 +66,18 @@ export const createReview = async (req: Request, res: Response, next: NextFuncti
 
 export const getProductReviews = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const reviews = await productService.getProductReviews(String(req.params.id));
+    const page = req.query.page ? Number(req.query.page) : 1;
+    const limit = req.query.limit ? Number(req.query.limit) : 20;
+    const result = await productService.getProductReviews(String(req.params.id), { page, limit });
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=120');
-    res.status(200).json({ status: 'success', data: { reviews } });
+    res.status(200).json({
+      status: 'success',
+      data: {
+        reviews: result.reviews,
+        pagination: result.pagination,
+        stats: result.stats,
+      },
+    });
   } catch (error) {
     next(error);
   }
@@ -92,6 +119,7 @@ export const getProductsBatch = async (req: Request, res: Response, next: NextFu
 export const productController = {
   listProducts,
   getProduct,
+  getCollectionWithProducts,
   getProductsBatch,
   getProductReviews,
   getRecentReviews,

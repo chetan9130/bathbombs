@@ -1,5 +1,5 @@
 import React from 'react';
-import { Lock, ArrowLeft, ShieldAlert, ShieldCheck, Eye, Database, Server, Cookie, KeyRound, Mail } from 'lucide-react';
+import { Lock, ArrowLeft, ShieldCheck, Eye, Database, Server, Cookie, KeyRound, Mail } from 'lucide-react';
 
 interface PrivacyPolicyProps {
   onNavigateToHome?: () => void;
@@ -172,17 +172,6 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({
             </div>
           </div>
 
-        </div>
-
-        {/* Important Notice Callout */}
-        <div className="mt-8 bg-amber-50/80 rounded-2xl border border-amber-200 p-5 sm:p-6 text-left">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
-              <strong className="font-bold block mb-1">IMPORTANT BEFORE PUBLISHING:</strong>
-              This is website-ready baseline copy, not legal advice. Insert the confirmed business/legal entity, postal address, privacy email, payment/analytics providers, cookie practices, state privacy disclosures, and any required international provisions before launch.
-            </div>
-          </div>
         </div>
 
       </div>

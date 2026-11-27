@@ -64,7 +64,7 @@ interface AdminCommerceProps {
   onToggleCollectionFeatured?: (id: string) => Promise<any> | void;
   onReorderCollections?: (id: string, direction: 'up' | 'down') => void;
   onAssignProductToCollection?: (productId: string, collectionId: string) => Promise<any> | void;
-  onRemoveProductFromCollection?: (productId: string) => Promise<any> | void;
+  onRemoveProductFromCollection?: (productId: string, collectionId?: string) => Promise<any> | void;
   canEdit?: boolean;
   onShowToast: (message: string, options?: { title?: string; type?: 'success' | 'info' }) => void;
 }
@@ -1912,7 +1912,10 @@ export const AdminCommerce: React.FC<AdminCommerceProps> = ({
                         <button
                           type="button"
                           onClick={async () => {
-                            await onRemoveProductFromCollection(prod.id);
+                            await onRemoveProductFromCollection(
+                              prod.id,
+                              selectedCollectionForProducts.id || selectedCollectionForProducts.slug
+                            );
                             onShowToast(`Removed "${prod.name}" from ${selectedCollectionForProducts.name}`, {
                               type: 'info',
                             });

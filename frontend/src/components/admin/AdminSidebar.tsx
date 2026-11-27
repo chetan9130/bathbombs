@@ -17,6 +17,7 @@ import {
   Layers,
   Layout,
   LogOut,
+  Star,
 } from 'lucide-react';
 import type { AdminTab, AdminRole } from '../../types/admin';
 import { ADMIN_ROLES_CONFIG } from '../../services/adminService';
@@ -105,6 +106,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         badge: pendingCommissionsCount > 0 ? `${pendingCommissionsCount}` : undefined,
         badgeColor: 'bg-amber-100 text-amber-900 border border-amber-200',
       },
+      { id: 'reviews', label: 'Product Reviews', icon: Star },
       { id: 'content', label: 'Homepage Content', icon: Layout },
       { id: 'reports', label: 'Analytics & Reports', icon: BarChart3 },
       { id: 'permissions', label: 'Roles & Staff', icon: ShieldCheck },

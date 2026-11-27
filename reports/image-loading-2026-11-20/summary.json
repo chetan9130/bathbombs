@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-20",
+  "site": "https://ilovesurprises.com/collections/cereal-bowl-wax-melts",
+  "status": "deployed and verified",
+  "cause": "Cold-query placeholder cards and synthesized collection-cache entries used collection artwork before real product records arrived.",
+  "fixes": [
+    "Cold collection/shop queries render skeletons until their own products arrive.",
+    "Exact page caches remain usable; synthesized page caches and cross-query previous cards are removed.",
+    "Versioned caches prevent old substitute images from returning.",
+    "Product-card images update synchronously with product identity.",
+    "Missing or failed images show a neutral Image unavailable notice.",
+    "Direct page-two navigation waits for real pagination totals before clamping.",
+    "Fixed public read permissions for Pumpkin Spice product photo."
+  ],
+  "verification": {
+    "collections": 46,
+    "stableCollectionPages": 46,
+    "javascriptErrors": [],
+    "productHandlesChecked": 3677,
+    "productHandlesResolved": 3677,
+    "imageUrlsChecked": 3355,
+    "imageUrlsFailingAfterRepair": 0,
+    "desktopAndMobileDelayedApi": true,
+    "refreshImageStability": true,
+    "missingImageNeutralPlaceholder": true,
+    "regressionTestsPassed": 13,
+    "productionSourceBuildPassed": true,
+    "fullSuite": {
+      "passed": 247,
+      "failed": 6,
+      "failures": [
+        "Analytics permission error propagation",
+        "Jewelry collection banner expectation",
+        "Goat milk soap banner expectation",
+        "Product price sorting expectation",
+        "Review endpoint query-string expectation",
+        "Soap collection banner expectation"
+      ],
+      "note": "Existing unrelated suite failures remain; no claim that the entire application passes all tests."
+    }
+  },
+  "remaining": {
+    "productsWithoutSourcePhotos": [
+      {
+        "slug": "zoldyck-killua-anime-cash-candle",
+        "name": "Zoldyck, Killua | Anime Cash Candle"
+      },
+      {
+        "slug": "iino-miko-anime-cash-candle",
+        "name": "Iino, Miko | Anime Cash Candle"
+      },
+      {
+        "slug": "katsuragi-misato-anime-cash-candle",
+        "name": "Katsuragi, Misato | Anime Cash Candle"
+      },
+      {
+        "slug": "hikigaya-hachiman-anime-cash-candle",
+        "name": "Hikigaya, Hachiman | Anime Cash Candle"
+      },
+      {
+        "slug": "worlds-largest-dog-bone-cash-wax-melts",
+        "name": "WORLDS LARGEST DOG BONE CASH WAX MELTS"
+      },
+      {
+        "slug": "copy-of-worlds-largest-christmas-tree-cash-wax-melt",
+        "name": "WORLDS LARGEST BUNDT CAKE CASH WAX MELT"
+      },
+      {
+        "slug": "clean-and-sober-bitches-funny-greeting-cards",
+        "name": "Clean and Sober Bitches Funny Greeting Cards"
+      },
+      {
+        "slug": "a-hug-in-candle-funny-cash-greeting-cards",
+        "name": "A hug in Candle Funny Cash Greeting Cards"
+      },
+      {
+        "slug": "blowjob-season-funny-cash-greeting-cards",
+        "name": "Blowjob Season Funny Cash Greeting Cards"
+      },
+      {
+        "slug": "congrats-grad-greetings-card",
+        "name": "Congrats Grad Greetings Card"
+      },
+      {
+        "slug": "follow-your-dreams-greetings-card",
+        "name": "Follow Your Dreams Greetings Card"
+      }
+    ],
+    "note": "These 11 products require authentic photo assets; the fix displays a neutral notice and does not invent replacement photographs."
+  },
+  "deployment": {
+    "activeRoot": "/var/www/releases/image-loading-20261120/frontend/dist-hotfix-v2",
+    "previousRoot": "/var/www/releases/surprise-fbb4a19-20261026/frontend/dist",
+    "nginxBackup": "/var/www/releases/image-loading-20261120/nginx.enabled.before.conf",
+    "method": "Server checkout lagged the published bundle. Applied bounded AST-checked fixes to the existing published module graph, versioned module URLs, and retained old assets. Equivalent maintainable TypeScript fixes and regression tests are saved in the local workspace; source-fix.tar.gz is retained with the server release.",
+    "rollback": "Restore nginx.enabled.before.conf to /etc/nginx/sites-enabled/ilovesurprises; validate nginx -t, then reload nginx. Previous release assets remain intact."
+  }
+}

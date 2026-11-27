@@ -369,9 +369,18 @@ export const updateOrderStatus = async (
       updateData.paymentMethod = input.paymentMethod;
     }
 
-    if (input.paymentStatus) {
-      updateData.paymentStatus = input.paymentStatus;
-      if (input.paymentStatus === PaymentStatus.PAID && order.paymentStatus !== PaymentStatus.PAID) {
+    // Automatically mark COD orders as PAID when delivered so Representative commissions are credited
+    const effectivePaymentStatus =
+      input.paymentStatus ||
+      (input.status === OrderStatus.DELIVERED &&
+      order.paymentMethod === 'COD' &&
+      order.paymentStatus === PaymentStatus.PENDING
+        ? PaymentStatus.PAID
+        : undefined);
+
+    if (effectivePaymentStatus) {
+      updateData.paymentStatus = effectivePaymentStatus;
+      if (effectivePaymentStatus === PaymentStatus.PAID && order.paymentStatus !== PaymentStatus.PAID) {
         shouldProcessCommission = true;
       }
 
@@ -385,11 +394,11 @@ export const updateOrderStatus = async (
         await tx.payment_transactions.update({
           where: { id: existingTx.id },
           data: {
-            status: input.paymentStatus,
+            status: effectivePaymentStatus,
             updatedAt: new Date(),
           },
         });
-      } else if (input.paymentStatus === PaymentStatus.PAID) {
+      } else if (effectivePaymentStatus === PaymentStatus.PAID) {
         await tx.payment_transactions.create({
           data: {
             id: crypto.randomUUID(),
@@ -403,6 +412,19 @@ export const updateOrderStatus = async (
           },
         });
       }
+    }
+
+    if (input.status === OrderStatus.CANCELLED && order.inventoryDeducted) {
+      const orderItems = await tx.order_items.findMany({ where: { orderId: order.id } });
+      for (const item of orderItems) {
+        if (item.productId) {
+          await tx.products.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity }, updatedAt: new Date() },
+          });
+        }
+      }
+      updateData.inventoryDeducted = false;
     }
 
     await tx.orders.update({
@@ -495,13 +517,25 @@ export const createOrUpdateFulfillment = async (
       ? OrderStatus.DELIVERED
       : OrderStatus.SHIPPED;
 
+  const autoPaidCod =
+    newOrderStatus === OrderStatus.DELIVERED &&
+    order.paymentMethod === 'COD' &&
+    order.paymentStatus === PaymentStatus.PENDING;
+
   await prisma.orders.update({
     where: { id: order.id },
     data: {
       status: newOrderStatus,
+      ...(autoPaidCod ? { paymentStatus: PaymentStatus.PAID } : {}),
       updatedAt: now,
     },
   });
+
+  if (autoPaidCod) {
+    await processOrderCommission(order.id).catch((err) => {
+      console.error(`[order.service] Failed to process commission for delivered COD order ${order.id}:`, err?.message || err);
+    });
+  }
 
   return getOrderById(order.id);
 };

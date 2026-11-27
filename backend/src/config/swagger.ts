@@ -97,7 +97,7 @@ const options: swaggerJsdoc.Options = {
               type: 'object',
               properties: {
                 isActive: { type: 'boolean', example: true },
-                announcementCopy: { type: 'string', example: '⚡ FREE SHIPPING ON SURPRISE CANDLE ORDERS OVER $50 + REAL CASH PRIZES IN EVERY CANDLE!' },
+                announcementCopy: { type: 'string', example: '⚡ GUARANTEED REAL CASH ($2-$2,500) OR FINE JEWELRY IN EVERY SINGLE ITEM! ✨' },
               },
             },
             promotionalDiscountAlertBar: {
@@ -123,7 +123,7 @@ const options: swaggerJsdoc.Options = {
         HeroContent: {
           type: 'object',
           properties: {
-            desktopBannerImage: { type: 'string', example: '/assets/ilovesurprises/banners/New banner.jpeg' },
+            desktopBannerImage: { type: 'string', example: '/assets/ilovesurprises/banners/Neww banner.jpeg' },
             mobileBannerImage: { type: 'string', example: '/assets/ilovesurprises/banners/mobile-banner.jpg' },
             headline: { type: 'string', example: 'ILoveSurprises.com — Discover jewelry, cash, and surprises inside every candle & bath bomb' },
             subheadline: { type: 'string', example: 'Handcrafted soy candles with authentic real cash and luxury jewelry reveals.' },

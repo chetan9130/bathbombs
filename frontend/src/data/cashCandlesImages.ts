@@ -1,0 +1,97 @@
+/**
+ * Authoritative Studio Images for Cash Candles & Cash Money Candles (77 high-res WebP assets)
+ */
+export const CASH_CANDLES_BY_HANDLE: Record<string, string> = {
+  "birthday-cake-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/01-birthday-cake-cash-money-candle.webp",
+  "bahama-mama-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/02-bahama-mama-cash-money-candle.webp",
+  "happy-birthday-to-you-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/03-happy-birthday-to-you-cash-money-candle.webp",
+  "baked-apple-pie-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/04-baked-apple-pie-cash-money-candle.webp",
+  "black-raspberry-vanilla-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/05-black-raspberry-vanilla-cash-money-candle.webp",
+  "calming-lavender-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/06-Calming-Lavender.webp",
+  "amazon-rainforest-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/07-amazon-rainforest-cash-money-candle.webp",
+  "cinnamon-apple-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/08-cinnamon-apple-cash-money-candle.webp",
+  "blueberry-muffin-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/09-blueberry-muffin-cash-money-candle.webp",
+  "cinnamon-bun-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/10-cinnamon-bun-cash-money-candle.webp",
+  "chocolate-chip-cookies-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/11-chocolate-chip-cookies-cash-money-candle.webp",
+  "carnival-cotton-candy-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/12-carnival-cotton-candy-cash-money-candle.webp",
+  "aloha-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/13-aloha-cash-money-candle.webp",
+  "vanilla-lavender-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/14-vanilla-lavender-cash-money-candle.webp",
+  "bedtime-spa-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/15-bedtime-spa-cash-money-candle.webp",
+  "fresh-linen-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/16-fresh-linen-cash-money-candle.webp",
+  "fresh-cut-roses-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/17-fresh-cut-roses-cash-money-candle.webp",
+  "french-vanilla-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/18-french-vanilla-cash-money-candle.webp",
+  "cozy-cabin-in-the-woods-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/19-cozy-cabin-in-the-woods-cash-money-candle.webp",
+  "freshly-picked-strawberries-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/20-freshly-picked-strawberries-cash-money-candle.webp",
+  "apple-mango-martini-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/21-apple-mango-martini-cash-money-candle.webp",
+  "believe-in-the-magic-of-christmas": "/assets/ilovesurprises/cash-money-candles-new/22-believe-in-the-magic-of-christmas.webp",
+  "jamaican-me-crazy-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/23-jamaican-me-crazy-cash-money-candle.webp",
+  "bombshell-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/24-bombshell-cash-money-candle.webp",
+  "sugar-cookies-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/25-sugar-cookies-cash-money-candle.webp",
+  "honeysuckle-jasmine-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/26-honeysuckle-jasmine-cash-money-candle.webp",
+  "sweet-pea-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/27-sweet-pea-cash-money-candle.webp",
+  "georgia-peach-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/28-georgia-peach-cash-money-candle.webp",
+  "caribbean-coconut-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/29-caribbean-coconut-cash-money-candle.webp",
+  "a-christmas-story-christmas-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/30-a-christmas-story-christmas-cash-candle.webp",
+  "better-than-sex-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/31-better-than-sex-cash-money-candle.webp",
+  "lilac-bloom-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/32-lilac-bloom-cash-money-candle.webp",
+  "footprints-in-the-sand-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/33-footprints-in-the-sand-cash-money-candle.webp",
+  "cafe-mocha-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/34-cafe-mocha-cash-money-candle.webp",
+  "if-you-like-pina-coladas-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/35-if-you-like-pina-coladas-cash-money-candle.webp",
+  "black-cherries-wine-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/36-black-cherries-wine-cash-money-candle.webp",
+  "gardenia-flowers-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/37-gardenia-flowers-cash-money-candle.webp",
+  "god-always-provides-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/38-god-always-provides-cash-candle.webp",
+  "very-vanilla-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/39-very-vanilla-cash-money-candle.webp",
+  "raindrops-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/40-raindrops-cash-money-candle.webp",
+  "here-comes-santa-claus-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/41-here-comes-santa-claus-cash-money-candle.webp",
+  "iced-lemon-cookies-cash-money-candles": "/assets/ilovesurprises/cash-money-candles-new/42-iced-lemon-cookies-cash-money-candles.webp",
+  "mary-jane-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/43-mary-jane-cash-candle.webp",
+  "wine-country-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/44-wine-country-cash-money-candle.webp",
+  "eucalyptus-mints-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/45-eucalyptus-mints-cash-candle.webp",
+  "summer-sands-beach-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/46-summer-sands-beach-cash-money-candle.webp",
+  "cherry-blossom-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/47-cherry-blossom-cash-candle.webp",
+  "pumpkin-spice-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/48-pumpkin-spice-cash-money-candle.webp",
+  "vanilla-cupcake-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/49-vanilla-cupcake-cash-candle.webp",
+  "midsummer-nights-dream-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/50-midsummer-nights-dream-cash-candle.webp",
+  "youre-beautiful-the-way-you-are-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/51-youre-beautiful-the-way-you-are-cash-money-candle.webp",
+  "big-nick-energy-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/52-big-nick-energy-cash-money-candle.webp",
+  "our-lady-of-guadalupe-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/53-our-lady-of-guadalupe-cash-money-candle.webp",
+  "the-grinch-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/54-the-grinch-cash-candle.webp",
+  "happy-birthday-to-you-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/55-happy-birthday-to-you-cash-candle.webp",
+  "i-can-do-all-thing-through-christ-who-strengthens-me-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/56-i-can-do-all-thing-through-christ-who-strengthens-me-cash-candle.webp",
+  "copy-of-believe-in-the-magic-of-christmas-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/57-copy-of-believe-in-the-magic-of-christmas-cash-candle.webp",
+  "you-are-so-loved-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/58-you-are-so-loved-cash-money-candle.webp",
+  "unscented-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/59-unscented-cash-money-candle.webp",
+  "fresh-cut-peony-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/60-fresh-cut-peony-cash-candle.webp",
+  "spells-of-love-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/61-spells-of-love-cash-candle.webp",
+  "sex-on-the-beach-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/62-sex-on-the-beach-cash-candle.webp",
+  "my-heart-belongs-to-you-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/63-my-heart-belongs-to-you-cash-money-candle.webp",
+  "believe-in-the-magic-of-your-birthday-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/64-believe-in-the-magic-of-your-birthday-cash-candle.webp",
+  "you-complete-me-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/65-you-complete-me-cash-money-candle.webp",
+  "happy-wife-happy-life-i-love-you-hunny-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/66-happy-wife-happy-life-i-love-you-hunny-cash-candle.webp",
+  "believe-in-the-magic-of-our-anniversary-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/67-believe-in-the-magic-of-our-anniversary-cash-candle.webp",
+  "i-love-pink-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/68-i-love-pink-cash-candle.webp",
+  "birthday-sex-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/69-birthday-sex-cash-candle.webp",
+  "rainbow-magic-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/70-rainbow-magic-cash-candle.webp",
+  "pretty-n-pink-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/71-pretty-n-pink-cash-candle.webp",
+  "happy-grinchday-i-mean-happy-birthday-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/72-happy-grinchday-i-mean-happy-birthday-cash-candle.webp",
+  "back-and-body-hurts-happy-birthday-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/73-back-and-body-hurts-happy-birthday-cash-money-candle.webp",
+  "save-the-planet-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/74-save-the-planet-cash-candle.webp",
+  "happy-birthday-you-filthy-animal-cash-candle": "/assets/ilovesurprises/cash-money-candles-new/75-happy-birthday-you-filthy-animal-cash-candle.webp",
+  "giant-treasure-chest-cash-candle-worlds-largest": "/assets/ilovesurprises/cash-money-candles-new/76-giant-treasure-chest-cash-candle-worlds-largest.webp",
+  "67-six-seven-cash-money-candle": "/assets/ilovesurprises/cash-money-candles-new/77-67-six-seven-cash-money-candle.webp",
+};
+
+export function getCashCandlePrimaryImage(
+  identifier?: string | null,
+  _name?: string | null,
+  handle?: string | null
+): string | null {
+  for (const cand of [identifier, handle]) {
+    if (!cand) continue;
+    const clean = String(cand).trim().toLowerCase().replace(/^prod[-_]/, '');
+    if (CASH_CANDLES_BY_HANDLE[clean]) {
+      return CASH_CANDLES_BY_HANDLE[clean];
+    }
+  }
+  return null;
+}

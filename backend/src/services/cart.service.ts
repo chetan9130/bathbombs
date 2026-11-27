@@ -17,15 +17,12 @@ export const calculateCartSummary = (
 ): CartSummaryDTO => {
   const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = Math.round(items.reduce((sum, item) => sum + item.lineTotal, 0) * 100) / 100;
-  const freeShippingThreshold = 50.0;
-  const freeShippingEligible = subtotal >= freeShippingThreshold;
-  const shipping = subtotal === 0 ? 0 : freeShippingEligible ? 0 : 5.99;
+  const freeShippingThreshold = 0;
+  const freeShippingEligible = false;
+  const shipping = subtotal === 0 ? 0 : 4.99;
   const discount = 0;
   const total = Math.round((subtotal + shipping - discount) * 100) / 100;
-  const amountNeededForFreeShipping = Math.max(
-    0,
-    Math.round((freeShippingThreshold - subtotal) * 100) / 100
-  );
+  const amountNeededForFreeShipping = 0;
 
   return {
     id: cartId,

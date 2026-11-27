@@ -1,5 +1,6 @@
+import { randomUUID } from 'crypto';
 import { prisma } from '../lib/prisma';
-import { formatDbProduct } from './product.service';
+import { formatDbProduct, invalidateProductCaches } from './product.service';
 
 // Curated collections baseline to guarantee exact count and storefront consistency
 export const CURATED_COLLECTIONS = [
@@ -11,7 +12,7 @@ export const CURATED_COLLECTIONS = [
     tagline: '#1 Candle store for premium soy & essential oil candles',
     description: 'Explore our complete handcrafted soy and essential oil candle collections with hidden cash and fine jewelry reveals.',
     productCount: 28878,
-    image: '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg',
+    image: '/assets/ilovesurprises/categories/BDayCake.webp',
     featured: true,
     sortOrder: 1,
   },
@@ -23,7 +24,7 @@ export const CURATED_COLLECTIONS = [
     tagline: 'Artisan aromatic clean-burn candles',
     description: 'Long-lasting clean burn scented candles with surprise reveals inside.',
     productCount: 37228,
-    image: '/assets/ilovesurprises/categories/cash_candles.jpg',
+    image: '/assets/ilovesurprises/categories/Coke_CSH_Sodapop-CND_JC.jpg',
     featured: true,
     sortOrder: 2,
   },
@@ -35,7 +36,7 @@ export const CURATED_COLLECTIONS = [
     tagline: 'Certified fine jewelry reveals',
     description: 'Solid 925 sterling silver, 14k gold, and genuine gemstones valued up to $7,500.',
     productCount: 18476,
-    image: '/assets/ilovesurprises/hero/hero-lifestyle-reveal.jpg',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_31112.png?v=1571262698',
     featured: true,
     sortOrder: 3,
   },
@@ -47,7 +48,7 @@ export const CURATED_COLLECTIONS = [
     tagline: 'Luxury jewelry in every candle',
     description: 'Hand-poured aromatic soy candles with a real ring, necklace, or earrings valued up to $7,500 inside.',
     productCount: 100,
-    image: '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/files/birthday-cake-jewelry-candle-two-flames.png?v=1791140655',
     featured: true,
     sortOrder: 4,
   },
@@ -81,32 +82,32 @@ export const CURATED_COLLECTIONS = [
     name: 'Wax Melts',
     slug: 'wax-melts',
     tagline: 'Scented melts you’ll love',
-    description: 'Artisan hand-crafted scented wax melts shaped like cute figurines with hidden surprise treasures.',
+    description: 'Artisan hand-crafted scented wax melts with hidden surprise treasures.',
     productCount: 8376,
-    image: '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_163_91c25549-8f86-4ce3-8227-82f5cba35475.jpg?v=1571262688',
     featured: true,
     sortOrder: 4,
   },
   {
     id: 'cat-bath-body',
     dbId: '328913158333',
-    name: 'Bath & Body',
+    name: 'Bath Bombs',
     slug: 'bath-bombs',
     tagline: 'Pamper yourself every day',
     description: 'Soothing bath bombs, comforting hugs and plush bath rituals with pampering surprise reveals.',
     productCount: 9068,
-    image: '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg',
+    image: '/assets/ilovesurprises/products/2_Mockup_Jewelry_JewelryCandles_ff0372e7-4dfa-481d-b13c-f0ff63f7313e.jpg',
     featured: true,
     sortOrder: 5,
   },
   {
     id: 'cat-soaps',
-    dbId: '328912961725',
+    dbId: '293183258813',
     name: 'Soaps',
     slug: 'soap',
     tagline: 'Handmade & skin loving',
     description: 'Ultra-nourishing organic goat milk soaps crafted with essential oils and gentle botanical extracts.',
-    productCount: 18,
+    productCount: 92,
     image: '/assets/ilovesurprises/categories/goats_milk_soaps.jpg',
     featured: true,
     sortOrder: 6,
@@ -118,8 +119,8 @@ export const CURATED_COLLECTIONS = [
     slug: 'slimes',
     tagline: 'Fun, colorful & surprising',
     description: 'Sweet scented gourmet surprise slimes and birthday celebration reveal treats for all ages.',
-    productCount: 1652,
-    image: '/assets/ilovesurprises/categories/BDayCake.webp',
+    productCount: 114,
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743',
     featured: true,
     sortOrder: 7,
   },
@@ -132,6 +133,18 @@ export const CURATED_COLLECTIONS = [
     description: 'Artisan sweet treats and candies concealing real surprise cash bills.',
     productCount: 300,
     image: '/assets/ilovesurprises/categories/cash_candy.jpg',
+    featured: true,
+    sortOrder: 8,
+  },
+  {
+    id: 'cat-jewelry-candy',
+    dbId: '162829402158',
+    name: 'Jewelry Candy',
+    slug: 'jewelry-candy',
+    tagline: 'Candy with a jewelry surprise inside',
+    description: 'Inspired by the magic and imagination of Charlie and the Chocolate Factory, each Jewelry Candy tube is filled with delicious assorted candy and a genuine jewelry surprise inside.',
+    productCount: 28,
+    image: '/assets/ilovesurprises/categories/jewelry_candy.jpg',
     featured: true,
     sortOrder: 8,
   },
@@ -155,13 +168,48 @@ export const CURATED_COLLECTIONS = [
     tagline: 'Cards with real reveals',
     description: 'Hilarious and heartfelt surprise greeting cards with real cash or jewelry inside.',
     productCount: 688,
-    image: '/assets/ilovesurprises/categories/Coke_CSH_Sodapop-CND_JC.jpg',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/JC-GC-TalkTurkeyToMe_d8db5774-554c-433f-8d73-da015ef84927.jpg?v=1571262642',
     featured: true,
     sortOrder: 10,
+  },
+  {
+    id: 'cat-christmas-candles',
+    dbId: '155711438894',
+    name: 'Christmas Candles',
+    slug: 'christmas-candles-1',
+    tagline: 'Festive holiday surprise candles',
+    description: 'Magical Christmas reveal candles and seasonal celebration scents with hidden treasures.',
+    productCount: 98,
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/100_Mockup_Jewelry_Jewelry_Candles_73bf4773-502f-4fc2-8345-aeffa4f452fe.jpg?v=1573158519',
+    featured: true,
+    sortOrder: 11,
   },
 ];
 
 const collectionProductsCache = new Map<string, { data: any[]; expiresAt: number }>();
+const collectionMetadataOverrides = new Map<string, Partial<typeof CURATED_COLLECTIONS[0]> & { orderIndex?: number }>();
+const deletedCollectionIds = new Set<string>();
+const customCreatedCollections = new Map<string, {
+  id: string;
+  dbId: string;
+  name: string;
+  slug: string;
+  tagline: string;
+  description: string;
+  productCount: number;
+  image: string;
+  featured: boolean;
+  orderIndex: number;
+}>();
+
+const STRICT_CURATED_COUNT_IDS = new Set(['cat-soaps', 'cat-slimes']);
+const SLIME_COLLECTION_DB_IDS = [
+  '159751798862', // Cash Slimes
+  '162211921998', // Cash Cereal Slimes
+  '162212085838', // Jewelry Cereal Slimes
+  '292854038717', // Astrology Cash Slimes
+  '159753044046', // Jewelry Slimes
+];
 
 export class CollectionService {
   /**
@@ -186,26 +234,176 @@ export class CollectionService {
     const dbMapBySlug = new Map(dbCollections.map((c) => [c.slug.toLowerCase(), c]));
     const dbMapById = new Map(dbCollections.map((c) => [c.id, c]));
 
-    const result = CURATED_COLLECTIONS.map((c, idx) => {
-      const dbMatch = dbMapBySlug.get(c.slug.toLowerCase()) || dbMapById.get(c.dbId);
-      const dbCount = dbMatch?._count?.product_collections || 0;
-      const finalCount = Math.max(c.productCount, dbCount);
+    const result = CURATED_COLLECTIONS
+      .filter((c) => !deletedCollectionIds.has(c.id) && !deletedCollectionIds.has(c.slug))
+      .map((c, idx) => {
+        const dbMatch = dbMapBySlug.get(c.slug.toLowerCase()) || dbMapById.get(c.dbId);
+        const dbCount = dbMatch?._count?.product_collections || 0;
+        const finalCount = STRICT_CURATED_COUNT_IDS.has(c.id)
+          ? c.productCount
+          : Math.max(c.productCount, dbCount);
+        const override = collectionMetadataOverrides.get(c.id) || collectionMetadataOverrides.get(c.slug) || {};
 
-      return {
-        id: c.id,
-        name: c.name,
-        slug: c.slug,
-        productCount: finalCount,
-        featured: c.featured,
-        orderIndex: idx + 1,
-        image: c.image,
-        tagline: c.tagline,
-        description: c.description,
-        dbId: dbMatch?.id || c.dbId,
-      };
-    });
+        return {
+          id: c.id,
+          name: override.name ?? dbMatch?.name ?? c.name,
+          slug: override.slug ?? dbMatch?.slug ?? c.slug,
+          productCount: finalCount,
+          featured: override.featured !== undefined ? override.featured : c.featured,
+          orderIndex: override.orderIndex ?? (idx + 1),
+          image: override.image ?? dbMatch?.bannerImage ?? c.image,
+          tagline: override.tagline ?? c.tagline,
+          description: override.description ?? dbMatch?.description ?? c.description,
+          dbId: dbMatch?.id || c.dbId,
+        };
+      });
 
-    return result;
+    for (const custom of customCreatedCollections.values()) {
+      if (!deletedCollectionIds.has(custom.id) && !deletedCollectionIds.has(custom.slug)) {
+        result.push({ ...custom });
+      }
+    }
+
+    return result.sort((a, b) => (a.orderIndex || 99) - (b.orderIndex || 99));
+  }
+
+  /**
+   * Creates a new collection in the database and admin list
+   */
+  async createCollection(data: {
+    id?: string;
+    name: string;
+    slug?: string;
+    tagline?: string;
+    description?: string;
+    image?: string;
+    featured?: boolean;
+    orderIndex?: number;
+  }) {
+    const slug = (data.slug || data.name || 'new-collection')
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+    const id = data.id || `cat-${slug}`;
+    let dbId: string = randomUUID();
+
+    try {
+      const created = await prisma.collections.upsert({
+        where: { slug },
+        update: {
+          name: data.name,
+          description: data.description || data.tagline || null,
+          bannerImage: data.image || null,
+          isActive: true,
+          updatedAt: new Date(),
+        },
+        create: {
+          id: dbId,
+          name: data.name,
+          slug,
+          description: data.description || data.tagline || null,
+          bannerImage: data.image || null,
+          isActive: true,
+          updatedAt: new Date(),
+        },
+      });
+      dbId = created.id;
+    } catch (err: any) {
+      console.warn('DB createCollection fallback:', err?.message);
+    }
+
+    deletedCollectionIds.delete(id);
+    deletedCollectionIds.delete(slug);
+
+    const record = {
+      id,
+      dbId,
+      name: data.name,
+      slug,
+      tagline: data.tagline || 'Curated surprise collection',
+      description: data.description || '',
+      productCount: 0,
+      image: data.image || '/assets/ilovesurprises/categories/Coke_CSH_Sodapop-CND_JC.jpg',
+      featured: Boolean(data.featured),
+      orderIndex: data.orderIndex || (CURATED_COLLECTIONS.length + customCreatedCollections.size + 1),
+    };
+
+    customCreatedCollections.set(id, record);
+    collectionProductsCache.clear();
+    invalidateProductCaches();
+    return record;
+  }
+
+  /**
+   * Updates an existing collection
+   */
+  async updateCollection(
+    collectionIdOrSlug: string,
+    updates: {
+      name?: string;
+      slug?: string;
+      tagline?: string;
+      description?: string;
+      image?: string;
+      featured?: boolean;
+      orderIndex?: number;
+    }
+  ) {
+    const curated = CURATED_COLLECTIONS.find(
+      (c) => c.id === collectionIdOrSlug || c.slug === collectionIdOrSlug || c.dbId === collectionIdOrSlug
+    );
+    const key = curated?.id || collectionIdOrSlug;
+    const prev = collectionMetadataOverrides.get(key) || {};
+    collectionMetadataOverrides.set(key, { ...prev, ...updates });
+
+    if (customCreatedCollections.has(key)) {
+      const existing = customCreatedCollections.get(key)!;
+      customCreatedCollections.set(key, { ...existing, ...updates });
+    }
+
+    const targetDbId = curated?.dbId || collectionIdOrSlug;
+    const targetSlug = curated?.slug || collectionIdOrSlug;
+
+    try {
+      await prisma.collections.updateMany({
+        where: {
+          OR: [{ id: targetDbId }, { slug: targetSlug }],
+        },
+        data: {
+          ...(updates.name !== undefined && { name: updates.name }),
+          ...(updates.slug !== undefined && { slug: updates.slug }),
+          ...(updates.description !== undefined && { description: updates.description }),
+          ...(updates.image !== undefined && { bannerImage: updates.image }),
+          updatedAt: new Date(),
+        },
+      });
+    } catch (err: any) {
+      console.warn('DB updateCollection fallback:', err?.message);
+    }
+
+    collectionProductsCache.clear();
+    invalidateProductCaches();
+    return { id: key, ...updates };
+  }
+
+  /**
+   * Deletes a collection
+   */
+  async deleteCollection(collectionIdOrSlug: string) {
+    const curated = CURATED_COLLECTIONS.find(
+      (c) => c.id === collectionIdOrSlug || c.slug === collectionIdOrSlug || c.dbId === collectionIdOrSlug
+    );
+    deletedCollectionIds.add(collectionIdOrSlug);
+    if (curated) {
+      deletedCollectionIds.add(curated.id);
+      deletedCollectionIds.add(curated.slug);
+    }
+    customCreatedCollections.delete(collectionIdOrSlug);
+
+    collectionProductsCache.clear();
+    invalidateProductCaches();
+    return { success: true, id: collectionIdOrSlug };
   }
 
   /**
@@ -227,25 +425,58 @@ export class CollectionService {
     const dbId = curated?.dbId || collectionIdOrSlug;
 
     try {
-      const dbProducts = await prisma.products.findMany({
-        where: {
-          OR: [
-            {
-              product_collections: {
-                some: {
-                  OR: [
-                    { collectionId: dbId },
-                    { collections: { slug: { equals: searchSlug, mode: 'insensitive' } } },
-                    { collections: { name: { contains: curated?.name || searchSlug, mode: 'insensitive' } } },
-                  ],
+      const isSoapCollection =
+        curated?.id === 'cat-soaps' ||
+        searchSlug === 'soap' ||
+        searchSlug === 'soaps' ||
+        searchSlug === 'goat-milk-soaps';
+      const isSlimeCollection =
+        curated?.id === 'cat-slimes' ||
+        searchSlug === 'slimes' ||
+        searchSlug.includes('slime');
+
+      const whereClause: any = isSoapCollection
+        ? {
+            product_collections: {
+              some: {
+                collectionId: '293183258813',
+              },
+            },
+          }
+        : isSlimeCollection
+        ? {
+            product_collections: {
+              some: {
+                collectionId: {
+                  in: searchSlug === 'slimes' ? SLIME_COLLECTION_DB_IDS : [dbId, ...SLIME_COLLECTION_DB_IDS],
                 },
               },
             },
-            { categoryId: collectionIdOrSlug },
-            { categories: { slug: { equals: searchSlug, mode: 'insensitive' } } },
-            { badge: { contains: curated?.name || searchSlug, mode: 'insensitive' } },
-          ],
-        },
+            NOT: {
+              slug: { contains: 'mystery-jewelry-surprise' },
+            },
+          }
+        : {
+            OR: [
+              {
+                product_collections: {
+                  some: {
+                    OR: [
+                      { collectionId: dbId },
+                      { collections: { slug: { equals: searchSlug, mode: 'insensitive' } } },
+                      { collections: { name: { contains: curated?.name || searchSlug, mode: 'insensitive' } } },
+                    ],
+                  },
+                },
+              },
+              { categoryId: collectionIdOrSlug },
+              { categories: { slug: { equals: searchSlug, mode: 'insensitive' } } },
+              { badge: { contains: curated?.name || searchSlug, mode: 'insensitive' } },
+            ],
+          };
+
+      const dbProducts = await prisma.products.findMany({
+        where: whereClause,
         take: limit,
         orderBy: { createdAt: 'desc' },
         include: {
@@ -314,6 +545,7 @@ export class CollectionService {
     });
 
     collectionProductsCache.clear();
+    invalidateProductCaches();
     return { success: true, productId, collectionId: targetColId };
   }
 
@@ -337,6 +569,7 @@ export class CollectionService {
     });
 
     collectionProductsCache.clear();
+    invalidateProductCaches();
     return { success: true, productId, collectionId: targetColId };
   }
 }

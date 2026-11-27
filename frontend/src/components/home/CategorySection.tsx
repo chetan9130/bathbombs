@@ -4,7 +4,59 @@ import { categoriesData } from '../../data/categories';
 import { CategorySkeleton } from '../ui/CategorySkeleton';
 import { handleImageErrorSafely, getCategoryFallback } from '../../utils/imageUtils';
 import { productService } from '../../services/productService';
-import { FREE_SHIPPING_THRESHOLD, RETURN_POLICY_LABEL } from '../../config/policyConstants';
+import { adminService } from '../../services/adminService';
+import { RETURN_POLICY_LABEL } from '../../config/policyConstants';
+
+const HOMEPAGE_COLLECTIONS: { name: string; slug: string; tagline?: string; image?: string }[] = [
+  {
+    name: 'Cash Money Candles',
+    slug: 'cash-money-candles',
+    tagline: 'Real cash ($2-$2,500) inside',
+    image: '/assets/ilovesurprises/cash-money-candles-new/01-birthday-cake-cash-money-candle.webp',
+  },
+  {
+    name: 'Giant Cash Mega Melts',
+    slug: 'cash-wax-melts',
+    tagline: 'Real cash in every melt',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_18127.jpg?v=1571262735',
+  },
+  {
+    name: 'Cash Bath Bombs',
+    slug: 'cash-bath-bombs',
+    tagline: 'Fizzy baths with cash inside',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_811_b44ca3df-9b22-4c49-a6b9-45cab99a0be9.png?v=1571262693',
+  },
+  {
+    name: 'Goat Milk Cash Money Soaps',
+    slug: 'money-soaps',
+    tagline: 'Handmade soaps with cash inside',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/files/birthday_cake_goat_milk_soap.jpg?v=1765676460',
+  },
+  {
+    name: 'Cash Candy',
+    slug: 'cash-candy',
+    tagline: 'Sweet surprise cash candy',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_53ca8ed3-5b62-4776-9e49-c61749367860.jpg?v=1588145487',
+  },
+  {
+    name: 'Jewelry Chocolate',
+    slug: 'jewelry-chocolates',
+    tagline: 'Chocolates with jewelry inside',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_3bd059d9-6d69-46c1-a27f-c03042776d34.jpg?v=1588100976',
+  },
+  {
+    name: 'Cash Slimes',
+    slug: 'cash-slimes',
+    tagline: 'A cash surprise in every jar',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743',
+  },
+  {
+    name: 'Funny Cash Greeting Card',
+    slug: 'funny-cash-greeting-cards',
+    tagline: 'Funny cards with real cash',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_JC_d27dd6e1-8437-426c-bcc5-b28da222240b.jpg?v=1666166012',
+  },
+];
 
 interface CategorySectionProps {
   selectedCategory?: string;
@@ -22,16 +74,55 @@ export const CategorySection: React.FC<CategorySectionProps> = React.memo(({
   onViewAllCategories: _onViewAllCategories,
 }) => {
   const [isExpanded, setIsExpanded] = React.useState(false);
+  const [syncVersion, setSyncVersion] = React.useState(0);
+
+  React.useEffect(() => {
+    const handleAdminSync = () => setSyncVersion((v) => v + 1);
+    window.addEventListener('ils_admin_updated', handleAdminSync);
+    window.addEventListener('ils_catalog_updated', handleAdminSync);
+    window.addEventListener('storage', handleAdminSync);
+    return () => {
+      window.removeEventListener('ils_admin_updated', handleAdminSync);
+      window.removeEventListener('ils_catalog_updated', handleAdminSync);
+      window.removeEventListener('storage', handleAdminSync);
+    };
+  }, []);
+
+  // Actual storefront collections shown on the homepage, in the same order as the
+  // top navigation menu (with Cash Money Candles in place of the generic Candles).
+  const liveCategories = React.useMemo(() => {
+    let adminCols: ReturnType<typeof adminService.getCollections> = [];
+    try {
+      adminCols = adminService.getCollections();
+    } catch {
+      // Fallback to static categoriesData only
+    }
+
+    return HOMEPAGE_COLLECTIONS.map((entry) => {
+      const base = categoriesData.find((c) => c.slug === entry.slug);
+      const adminCol = adminCols.find((c) => (c.slug || '').toLowerCase().trim() === entry.slug);
+      return {
+        id: base?.id || `home-${entry.slug}`,
+        name: entry.name,
+        slug: entry.slug,
+        tagline: entry.tagline || base?.tagline || 'Mystery surprise inside',
+        description: base?.description || '',
+        image: entry.image || base?.image || adminCol?.image || getCategoryFallback(entry.slug),
+        itemCount: adminCol?.productCount ?? base?.itemCount ?? 0,
+        featured: base?.featured ?? false,
+      };
+    });
+  }, [syncVersion]);
 
   const displayedCategories = React.useMemo(() => {
-    return isExpanded ? categoriesData : categoriesData.slice(0, 6);
-  }, [isExpanded]);
+    return isExpanded ? liveCategories : liveCategories.slice(0, 6);
+  }, [isExpanded, liveCategories]);
 
   const handleToggleCollections = () => {
     setIsExpanded((prev) => !prev);
   };
 
-  const handleCardClick = (category: typeof categoriesData[0]) => {
+  const handleCardClick = (category: typeof liveCategories[0]) => {
     if (onSelectCollection) {
       onSelectCollection(category.slug);
     } else if (onSelectCategory) {
@@ -62,7 +153,7 @@ export const CategorySection: React.FC<CategorySectionProps> = React.memo(({
           className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#D30915] hover:text-[#B60711] hover:underline active:scale-95 transition-all self-center sm:self-end cursor-pointer"
           aria-expanded={isExpanded}
         >
-          <span>{isExpanded ? 'Show less collections' : `View all ${categoriesData.length} collections`}</span>
+          <span>{isExpanded ? 'Show less collections' : `View all ${liveCategories.length} collections`}</span>
           <span className="text-[13px]">{isExpanded ? '↑' : '→'}</span>
         </button>
       </div>
@@ -152,7 +243,7 @@ export const CategorySection: React.FC<CategorySectionProps> = React.memo(({
           </div>
           <div className="min-w-0 flex-1">
             <strong className="block text-[11px] sm:text-xs font-black text-[#141219] truncate leading-tight">
-              Free Shipping ${FREE_SHIPPING_THRESHOLD}+
+              Fast Tracked Shipping
             </strong>
             <span className="text-[9px] sm:text-[11px] text-[#716d77] block truncate leading-tight mt-0.5 font-medium">
               Fast & reliable delivery

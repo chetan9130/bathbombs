@@ -27,7 +27,7 @@ import {
 // ─── DEFAULT SYSTEM VALUES ───────────────────────────────────────────────────
 
 export const DEFAULT_HERO: HeroContentConfigDTO = {
-  desktopBannerImage: '/assets/ilovesurprises/banners/New banner.jpeg',
+  desktopBannerImage: '/assets/ilovesurprises/banners/Neww banner.jpeg',
   mobileBannerImage: '/assets/ilovesurprises/banners/mobile-banner.jpg',
   headline: 'ILoveSurprises.com — Discover jewelry, cash, and surprises inside every candle & bath bomb',
   subheadline: 'Handcrafted soy candles and bath treats with authentic real cash and luxury jewelry reveals in every product.',
@@ -136,20 +136,20 @@ export const DEFAULT_SHOWCASE_CARDS: readonly ShowcaseCardDTO[] = [
     sortOrder: 3,
   },
   {
-    id: 'showcase-jewelry-candy',
-    cardKey: 'jewelry-candy',
+    id: 'showcase-jewelry-candles',
+    cardKey: 'jewelry-candles',
     displayTitle: 'Jewelry Candles',
     title: 'Jewelry Candles',
     highlightBadge: '💎 Real Jewelry Inside',
     badge: '💎 Real Jewelry Inside',
-    tagline: 'Delicious sweet treats with a real surprise jewelry piece hidden inside every single tube',
+    tagline: 'Hand-poured 100% natural soy wax candles with a genuine hidden ring, necklace, bracelet, or earrings inside ($15 – $7,500)',
     ctaButtonText: 'Shop Jewelry Candles',
     ctaText: 'Shop Jewelry Candles',
     targetCategoryKey: 'Jewelry Candles',
     categoryKey: 'Jewelry Candles',
-    showcaseImageUri: 'https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_f8e103f9-76ed-434e-a46b-87c79da2da4d.jpg?v=1588143552',
-    image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_f8e103f9-76ed-434e-a46b-87c79da2da4d.jpg?v=1588143552',
-    itemCount: 28,
+    showcaseImageUri: 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724',
+    image: 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724',
+    itemCount: 100,
     accentBorder: 'hover:border-purple-500',
     displayOnHomepage: true,
     isActive: true,
@@ -161,7 +161,7 @@ export const DEFAULT_SHOWCASE_CARDS: readonly ShowcaseCardDTO[] = [
 export const DEFAULT_BANNERS: StorewideBannersDTO = {
   topStickyAnnouncementBar: {
     isActive: true,
-    announcementCopy: '⚡ FREE SHIPPING ON SURPRISE CANDLE ORDERS OVER $50 + REAL CASH PRIZES IN EVERY CANDLE!',
+    announcementCopy: '⚡ GUARANTEED REAL CASH ($2-$2,500) OR FINE JEWELRY IN EVERY SINGLE ITEM! ✨',
     announcementLink: '/shop',
   },
   promotionalDiscountAlertBar: {
@@ -597,17 +597,28 @@ const ensureInitialized = async (): Promise<void> => {
             // ignore
           }
 
-          const cardKey = meta.cardKey || b.id.replace(/^showcase-/, '');
-          const title = b.title;
+          const rawCardKey = meta.cardKey || b.id.replace(/^showcase-/, '');
+          const isLegacyJewelryCandy =
+            rawCardKey === 'jewelry-candy' ||
+            b.id === 'showcase-jewelry-candy' ||
+            b.id === 'jewelry-candy';
+          const cardKey = isLegacyJewelryCandy ? 'jewelry-candles' : rawCardKey;
+          const title = isLegacyJewelryCandy ? 'Jewelry Candles' : b.title;
           const badge = meta.highlightBadge || meta.badge || 'Holiday Priority';
-          const tagline = b.subtitle || '';
+          const rawTagline = b.subtitle || '';
+          const tagline =
+            isLegacyJewelryCandy &&
+            (rawTagline.toLowerCase().includes('sweet treats') ||
+              rawTagline.toLowerCase().includes('single tube'))
+              ? 'Hand-poured 100% natural soy wax candles with a genuine hidden ring, necklace, bracelet, or earrings inside ($15 – $7,500)'
+              : rawTagline;
           const ctaText = meta.ctaButtonText || meta.ctaText || 'Shop Collection';
           const categoryKey = meta.targetCategoryKey || meta.categoryKey || title;
           const image = b.imageUrl;
           const displayOnHomepage = meta.displayOnHomepage !== undefined ? meta.displayOnHomepage : true;
 
           return {
-            id: b.id,
+            id: isLegacyJewelryCandy ? 'showcase-jewelry-candles' : b.id,
             cardKey,
             displayTitle: title,
             title,
@@ -620,7 +631,7 @@ const ensureInitialized = async (): Promise<void> => {
             categoryKey,
             showcaseImageUri: image,
             image,
-            itemCount: meta.itemCount ?? 0,
+            itemCount: isLegacyJewelryCandy ? 100 : (meta.itemCount ?? 0),
             accentBorder: meta.accentBorder ?? 'hover:border-red-500',
             displayOnHomepage,
             isActive: b.isActive,

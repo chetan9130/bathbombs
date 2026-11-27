@@ -51,14 +51,13 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
     name: 'Candles',
     slug: 'candles',
     href: '/collections/candles',
-    badge: 'POPULAR',
     columns: [
       {
         heading: 'Cash & Novelty Candles',
         items: [
-          { id: 'cash-money-candles', name: 'Cash Money Candles', slug: 'cash-money-candles', badge: '💵 Up to $2,500', isPopular: true },
-          { id: 'cash-candles', name: 'Cash Candles', slug: 'cash-candles', badge: '💵 Real Cash', isPopular: true },
-          { id: 'jewelry-candles', name: 'Jewelry Candles', slug: 'jewelry-candles', badge: '💎 Real Jewelry', isPopular: true },
+          { id: 'cash-money-candles', name: 'Cash Money Candles', slug: 'cash-money-candles', isPopular: true },
+          { id: 'cash-candles', name: 'Cash Candles', slug: 'cash-candles', isPopular: true },
+          { id: 'jewelry-candles', name: 'Jewelry Candles', slug: 'jewelry-candles', isPopular: true },
           { id: 'funny-cash-candles', name: 'Funny Cash Candles', slug: 'funny-candle' },
           { id: 'military-cash-candles', name: 'Military Cash Candles', slug: 'military-cash-candles' },
           { id: 'soda-pop-cash-candles', name: 'Soda Pop Cash Candles', slug: 'soda-pop-candles-soda-candles-soda-cash-candles-soda-money-candles' },
@@ -78,16 +77,16 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Zodiac, Astrology & Anime',
         items: [
-          { id: 'zodiac-cash-candles', name: 'Zodiac Cash Candles', slug: 'zodiac-cash-money-candles', badge: '✨ Cosmic' },
+          { id: 'zodiac-cash-candles', name: 'Zodiac Cash Candles', slug: 'zodiac-cash-money-candles' },
           { id: 'astrology-birthdate-cash-candles', name: 'Astrology BirthDATE Cash Candles', slug: 'astrology-birthdate-cash-candles' },
-          { id: 'anime-cash-candles', name: 'Anime Cash Candles', slug: 'cash-anime-candles', badge: '🔥 Trending' },
+          { id: 'anime-cash-candles', name: 'Anime Cash Candles', slug: 'cash-anime-candles' },
         ],
       },
     ],
     spotlight: {
       title: 'Diamond Jewelry & Cash Candles',
       subtitle: 'Real diamonds, 14k gold, or up to $2,500 cash in every candle.',
-      image: '/assets/ilovesurprises/categories/1_Mockup_Jewelry_JewelryCandles_93d459aa-d530-474d-ba4c-32fb9af4f94c.jpg',
+      image: '/assets/ilovesurprises/cash-money-candles-new/01-birthday-cake-cash-money-candle.webp',
       badge: '★ Best Seller',
       priceStart: '$28.99',
       ctaText: 'Shop All Candles',
@@ -105,18 +104,18 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Cash & Surprise Melts',
         items: [
-          { id: 'cereal-bowl-wax-melts-cash', name: 'Cereal Bowl Wax Melts (Cash Inside)', slug: 'cereal-bowl-wax-melts', badge: '💵 Cash Inside', isPopular: true },
+          { id: 'cereal-bowl-wax-melts-cash', name: 'Cereal Bowl Wax Melts (Cash Inside)', slug: 'cereal-bowl-wax-melts', isPopular: true },
           { id: 'giant-cash-mega-melts', name: 'Giant Cash Mega Melts', slug: 'cash-wax-melts' },
           { id: 'cash-wax-melts', name: 'Cash Wax Melts', slug: 'cash-wax-melt' },
           { id: 'happy-birthday-cash-wax-melts', name: 'Happy Birthday Cash Wax Melts', slug: 'happy-birthday-cash-wax-melts' },
-          { id: 'wax-melt-bundles', name: 'Wax Melt Bundles', slug: 'cash-wax-melt-surprise-bundles', badge: 'Save 25%' },
+          { id: 'wax-melt-bundles', name: 'Wax Melt Bundles', slug: 'cash-wax-melt-surprise-bundles' },
           { id: 'surprise-bears', name: 'Surprise Bears', slug: 'cash-surprise-bear-and-cash-wax-melt-bundles' },
         ],
       },
       {
         heading: 'Jewelry Wax Melts',
         items: [
-          { id: 'cereal-bowl-wax-melts-jewelry', name: 'Cereal Bowl Wax Melts (Jewelry Inside)', slug: 'cereal-bowl-jewelry-wax-melts', badge: '💎 Jewelry' },
+          { id: 'cereal-bowl-wax-melts-jewelry', name: 'Cereal Bowl Wax Melts (Jewelry Inside)', slug: 'cereal-bowl-jewelry-wax-melts' },
           { id: 'jewelry-wax-melts', name: 'Jewelry Wax Melts', slug: 'jewelry-wax-melts' },
           { id: 'giant-jewelry-mega-melts', name: 'Giant Jewelry Mega Melts', slug: 'giant-jewelry-wax-melts' },
         ],
@@ -143,11 +142,11 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Bath Bombs & Bundles',
         items: [
-          { id: 'cash-bath-bombs', name: 'Cash Bath Bombs', slug: 'cash-bath-bombs', badge: '💵 Cash Inside', isPopular: true },
-          { id: 'surprise-rose-bear-bundle', name: 'Surprise Rose Bear / Cash Bath Bomb Bundle', slug: 'rose-cash-surprise-bear-jumbo-cash-bath-bomb-collection', badge: '🎁 Gift Set' },
+          { id: 'cash-bath-bombs', name: 'Cash Bath Bombs', slug: 'cash-bath-bombs', isPopular: true },
+          { id: 'surprise-rose-bear-bundle', name: 'Surprise Rose Bear / Cash Bath Bomb Bundle', slug: 'rose-cash-surprise-bear-jumbo-cash-bath-bomb-collection' },
           { id: 'astrology-cash-bath-bombs', name: 'Astrology Cash Bath Bombs', slug: 'astrology-cash-bath-bombs' },
           { id: 'cash-bath-bomb-tube-bundles', name: 'Cash Bath Bomb Tube Bundles', slug: 'cash-bath-bombs-bundles' },
-          { id: 'jewelry-bath-bombs', name: 'Jewelry Bath Bombs', slug: 'jewelry-bath-bombs', badge: '💎 Jewelry' },
+          { id: 'jewelry-bath-bombs', name: 'Jewelry Bath Bombs', slug: 'jewelry-bath-bombs' },
         ],
       },
       {
@@ -180,17 +179,15 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Handmade Artisan Soaps',
         items: [
-          { id: 'goat-milk-cash-money-soaps', name: 'Goat Milk Cash Money Soaps', slug: 'goat-milk-soaps', badge: '💵 Cash Inside', isPopular: true },
-          { id: 'cash-mystery-bars', name: 'Cash Mystery Soap Bars', slug: 'money-soaps' },
-          { id: 'artisan-herbal-soaps', name: 'Artisan Herbal Soaps', slug: 'soap' },
-          { id: 'soap-bundles-gift-sets', name: 'Soap Bundles & Gift Sets', slug: 'soap' },
+          { id: 'goat-milk-cash-money-soaps', name: 'Goat Milk Cash Money Soaps', slug: 'goat-milk-soaps', isPopular: true },
+          { id: 'smiley-cash-soaps', name: 'Smiley Cash Soaps', slug: 'smiley-cash-soaps', isPopular: true },
         ],
       },
     ],
     spotlight: {
       title: 'Goat Milk Cash Money Soaps',
       subtitle: 'Real dollar bills sealed inside rich, velvety botanical soap bars.',
-      image: '/assets/ilovesurprises/categories/goats_milk_soaps.jpg',
+      image: '/assets/ilovesurprises/products/birthday_cake_goat_milk_soap.jpg',
       badge: '🌿 100% Organic',
       priceStart: '$9.99',
       ctaText: 'Shop Soaps',
@@ -204,12 +201,11 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
     name: 'Jewelry',
     slug: 'jewelry',
     href: '/collections/jewelry',
-    badge: 'REAL GEMS',
     columns: [
       {
         heading: 'Jewelry Collections',
         items: [
-          { id: 'mystery-rings', name: 'Mystery Rings', slug: 'ring-candles', badge: '💎 Diamonds', isPopular: true },
+          { id: 'mystery-rings', name: 'Mystery Rings', slug: 'ring-candles', isPopular: true },
           { id: 'necklaces-pendants', name: 'Necklaces & Pendants', slug: 'necklace-candles' },
           { id: 'bracelets-bangles', name: 'Bracelets & Bangles', slug: 'bracelet-candles' },
           { id: 'earrings', name: 'Earrings & Studs', slug: 'earring-candles' },
@@ -218,10 +214,10 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Surprise Reveals',
         items: [
-          { id: 'cash-jewelry', name: 'Cash Jewelry', slug: 'cash-jewelry', badge: '💵 Win Cash' },
+          { id: 'cash-jewelry', name: 'Cash Jewelry', slug: 'cash-jewelry' },
           { id: 'zodiac-birthstone-jewelry', name: 'Zodiac & Birthstone Jewelry', slug: 'zodiac-candles' },
           { id: 'mens-jewelry', name: 'Men’s Jewelry', slug: 'mens-jewelry' },
-          { id: 'jewelry-surprise-mystery-boxes', name: 'Jewelry Surprise Mystery Boxes', slug: 'jewelry-surprise-mystery-boxes', badge: '🎁 8 Curated' },
+          { id: 'jewelry-surprise-mystery-boxes', name: 'Jewelry Surprise Mystery Boxes', slug: 'jewelry-surprise-mystery-boxes' },
         ],
       },
     ],
@@ -247,10 +243,8 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Sweet Surprise Candy',
         items: [
-          { id: 'cash-candy', name: 'Cash Candy', slug: 'cash-candy', badge: '💵 Real Cash', isPopular: true },
-          { id: 'jewelry-candy', name: 'Jewelry Candy', slug: 'jewelry-candy', badge: '💎 Real Jewelry' },
-          { id: 'gummy-surprise-pouches', name: 'Gummy Surprise Pouches', slug: 'gummy-surprise-pouches' },
-          { id: 'sweet-treat-bundles', name: 'Sweet Treat Bundles', slug: 'sweet-treat-bundles' },
+          { id: 'cash-candy', name: 'Cash Candy', slug: 'cash-candy', isPopular: true },
+          { id: 'jewelry-candy', name: 'Jewelry Candy', slug: 'jewelry-candy' },
         ],
       },
     ],
@@ -275,10 +269,8 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Gourmet Chocolates',
         items: [
-          { id: 'cash-chocolates', name: 'Cash Chocolates', slug: 'cash-chocolates', badge: '💵 Cash Inside', isPopular: true },
-          { id: 'jewelry-chocolate', name: 'Jewelry Chocolate', slug: 'jewelry-chocolates', badge: '💎 Real Jewelry' },
-          { id: 'gourmet-chocolate-bars', name: 'Gourmet Chocolate Bars', slug: 'city-cash-chocolates' },
-          { id: 'luxury-reveal-gift-boxes', name: 'Luxury Reveal Gift Boxes', slug: 'luxury-reveal-gift-boxes', badge: 'Gift Ready' },
+          { id: 'cash-chocolates', name: 'Cash Chocolates', slug: 'cash-chocolates', isPopular: true },
+          { id: 'jewelry-chocolate', name: 'Jewelry Chocolate', slug: 'jewelry-chocolates' },
         ],
       },
     ],
@@ -303,18 +295,18 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Sensory Gourmet Slimes',
         items: [
-          { id: 'cash-slimes', name: 'Cash Slimes', slug: 'cash-slimes', badge: '💵 Real Cash', isPopular: true },
+          { id: 'cash-slimes', name: 'Cash Slimes', slug: 'cash-slimes', isPopular: true },
           { id: 'cash-cereal-slimes', name: 'Cash Cereal Slimes', slug: 'cash-cereal-slimes', isPopular: true },
           { id: 'jewelry-cereal-slimes', name: 'Jewelry Cereal Slimes', slug: 'jewelry-cereal-slimes' },
           { id: 'astrology-cash-slimes', name: 'Astrology Cash Slimes', slug: 'astrology-cash-slimes' },
-          { id: 'jewelry-slimes', name: 'Jewelry Slimes', slug: 'jewelry-slimes', badge: '💎 Jewelry' },
+          { id: 'jewelry-slimes', name: 'Jewelry Slimes', slug: 'jewelry-slimes' },
         ],
       },
     ],
     spotlight: {
       title: 'Scented Gourmet Slimes',
       subtitle: 'Glossy, cloud, and butter slimes with hidden charms, cash, and jewels.',
-      image: '/assets/ilovesurprises/categories/BDayCake.webp',
+      image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743',
       badge: '🎉 Viral Sensation',
       priceStart: '$12.99',
       ctaText: 'Shop Slimes',
@@ -332,8 +324,8 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       {
         heading: 'Surprise Greeting Cards',
         items: [
-          { id: 'funny-cash-greeting-cards', name: 'Funny Cash Greeting Cards', slug: 'funny-cash-greeting-cards', badge: '💵 Real Cash', isPopular: true },
-          { id: 'jewelry-greeting-cards', name: 'Jewelry Greeting Cards', slug: 'jewelry-greeting-cards-1', badge: '💎 Jewelry' },
+          { id: 'funny-cash-greeting-cards', name: 'Funny Cash Greeting Cards', slug: 'funny-cash-greeting-cards', isPopular: true },
+          { id: 'jewelry-greeting-cards', name: 'Jewelry Greeting Cards', slug: 'jewelry-greeting-cards-1' },
         ],
       },
     ],
@@ -362,7 +354,6 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
     slug: 'appraise-your-jewelry',
     href: '/appraise-your-jewelry',
     isDirectLink: true,
-    badge: '💎 Value',
   },
   {
     id: 'contact',

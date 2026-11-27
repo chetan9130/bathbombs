@@ -73,7 +73,7 @@ A direct-to-consumer (DTC) sensory e-commerce storefront delivering unboxing exc
 ### 🛍️ Customer Experience & Commerce
 * **Dynamic Catalog & Multi-Facet Filtering**: Browse products with instant filtering by category, reveal type (Cash, Jewelry, Trinket, Charm, Mystery), ring size (5–11), scent notes, price bracket, and in-stock availability.
 * **Interactive Product Customization**: High-resolution image galleries, ring size selectors, real-time inventory indicators, scent profile tags, and verified customer reviews.
-* **Slide-Out Cart Drawer**: Persistent shopping cart with line-item customization, live subtotal computation, and a visual free-shipping progress tracker.
+* **Slide-Out Cart Drawer**: Persistent shopping cart with line-item customization, live subtotal computation, and order summary.
 * **Interactive Map Checkout**: Multi-step checkout featuring an embedded Leaflet map modal with OpenStreetMap Nominatim reverse geocoding for pinpoint address selection.
 * **Order Tracking & Receipt Generation**: Instant order confirmation with simulated US tracking numbers (`9400...`), order status timelines, and celebratory unboxing animations.
 * **Customer Account Management**: Self-service profile editing, saved address book, order history ledger, wishlist curation, and localized currency selection (USD, CAD, EUR, GBP, AUD).

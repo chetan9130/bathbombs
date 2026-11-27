@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ShieldAlert, Scale } from 'lucide-react';
+import { ArrowLeft, Scale } from 'lucide-react';
 
 interface TermsProps {
   onNavigateToHome?: () => void;
@@ -153,17 +153,6 @@ export const Terms: React.FC<TermsProps> = ({
             </p>
           </div>
 
-        </div>
-
-        {/* Important Notice Callout */}
-        <div className="mt-8 bg-amber-50/80 rounded-2xl border border-amber-200 p-5 sm:p-6 text-left">
-          <div className="flex items-start gap-3">
-            <ShieldAlert className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
-            <div className="text-xs sm:text-sm text-amber-900 leading-relaxed font-medium">
-              <strong className="font-bold block mb-1">IMPORTANT BEFORE PUBLISHING:</strong>
-              This is baseline website copy, not legal advice. Add the confirmed legal entity, business address, governing law/jurisdiction, support contact, payment terms, affiliate terms, and any required consumer-law provisions before launch.
-            </div>
-          </div>
         </div>
 
         {/* Support Callout */}

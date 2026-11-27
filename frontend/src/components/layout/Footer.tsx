@@ -492,27 +492,62 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     </a>
                   </li>
                   <li>
-                    <a href="#affiliate" className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center">
+                    <a
+                      href="/affiliate"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate?.('affiliate');
+                      }}
+                      className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center cursor-pointer"
+                    >
                       📈 5-Tier Team Bonus Plan
                     </a>
                   </li>
                   <li>
-                    <a href="#affiliate" className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center">
+                    <a
+                      href="/affiliate"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate?.('affiliate');
+                      }}
+                      className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center cursor-pointer"
+                    >
                       💼 Rep Portal Dashboard
                     </a>
                   </li>
                   <li>
-                    <a href="#affiliate" className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center">
+                    <a
+                      href="/affiliate"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate?.('affiliate');
+                      }}
+                      className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center cursor-pointer"
+                    >
                       💳 Monthly Direct Payouts (15th of each month)
                     </a>
                   </li>
                   <li>
-                    <a href="#affiliate" className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center">
+                    <a
+                      href="/contact"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate?.('contact');
+                      }}
+                      className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center cursor-pointer"
+                    >
                       🎁 Fundraiser & Bulk School Orders
                     </a>
                   </li>
                   <li>
-                    <a href="#affiliate" className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center">
+                    <a
+                      href="/contact"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate?.('contact');
+                      }}
+                      className="hover:text-[#D30915] hover:translate-x-1 inline-block transition-all py-1 sm:py-0.5 min-h-[36px] sm:min-h-0 flex items-center cursor-pointer"
+                    >
                       🏪 Wholesale & Boutique Inquiries
                     </a>
                   </li>
@@ -566,7 +601,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
                     {/* Twitter / X */}
                     <a
-                      href="https://twitter.com"
+                      href="https://x.com/ilovesurprises"
                       target="_blank"
                       rel="noreferrer"
                       aria-label="Twitter / X"

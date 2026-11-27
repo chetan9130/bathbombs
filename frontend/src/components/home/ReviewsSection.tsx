@@ -44,7 +44,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = React.memo(({ isLoa
           <div className="max-w-2xl">
             {/* Top Eyebrow Tag */}
             <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#D30915]/10 text-[#D30915] text-[10px] sm:text-[11px] font-black uppercase tracking-wider mb-2.5 shadow-2xs">
-              <span>Verified customer reviews</span>
+              <span>Customer reviews & reveals</span>
             </div>
 
             {/* Main Headline */}
@@ -54,7 +54,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = React.memo(({ isLoa
 
             {/* Subtext */}
             <p className="text-xs sm:text-sm lg:text-[14px] text-[#55505a] leading-relaxed m-0 font-medium">
-              Reviews shown here are from customers with a paid, delivered order.
+              Real reviews and surprise reveals from our wonderful community across America.
             </p>
           </div>
 
@@ -62,7 +62,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = React.memo(({ isLoa
           <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 p-3 sm:p-3.5 rounded-[18px] bg-white/95 backdrop-blur-md border border-[#ebdce6] shadow-sm shrink-0">
             <span className="text-sm font-bold text-[#141219]">
               {reviews.length > 0
-                ? `${reviews.length} recent verified review${reviews.length === 1 ? '' : 's'}`
+                ? `${reviews.length} recent community review${reviews.length === 1 ? '' : 's'}`
                 : 'No reviews yet'}
             </span>
           </div>
@@ -144,7 +144,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = React.memo(({ isLoa
                             )}
                           </div>
                           <span className="text-[10px] text-[#716d77] block truncate">
-                            Verified purchase | {review.date}
+                            {review.verified ? 'Verified buyer • ' : ''}{review.date}
                           </span>
                         </div>
                       </div>

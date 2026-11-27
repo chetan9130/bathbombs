@@ -333,19 +333,18 @@ export function getJewelryCandlePrimaryImage(
 
   // 2. Match by exact product handle second
   for (const cand of candidates) {
-    const cleanHandle = String(cand).trim().toLowerCase();
+    const cleanHandle = String(cand).trim().toLowerCase().replace(/^prod[-_]/, '');
     if (JEWELRY_CANDLES_BY_HANDLE[cleanHandle]) {
       return JEWELRY_CANDLES_BY_HANDLE[cleanHandle];
     }
   }
 
-  // 3. Fallback match by exact title
+  // 3. Fallback match by exact title or title slug
   if (name) {
     const cleanName = String(name).trim().toLowerCase();
     if (JEWELRY_CANDLES_BY_TITLE[cleanName]) {
       return JEWELRY_CANDLES_BY_TITLE[cleanName];
     }
-    // Also try title converted to slug
     const asSlug = cleanName.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     if (JEWELRY_CANDLES_BY_HANDLE[asSlug]) {
       return JEWELRY_CANDLES_BY_HANDLE[asSlug];

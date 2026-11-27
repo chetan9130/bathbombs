@@ -1,8 +1,11 @@
 import { Router } from 'express';
 import { appraisalController } from '../controllers/appraisal.controller';
+import { authenticate } from '../middlewares/auth.middleware';
+import { requireRole } from '../middlewares/role.middleware';
 import { validateRequest } from '../middlewares/validate.middleware';
 import { uploadImageMiddleware } from '../middlewares/upload.middleware';
 import { appraisalLookupLimiter } from '../middlewares/rateLimit.middleware';
+import { UserRole } from '@prisma/client';
 import {
   submitCustomerAppraisalSchema,
   lookupAppraisalCodeSchema,
@@ -33,13 +36,24 @@ const handleMulterUpload = (req: any, res: any, next: any) => {
 export const appraisalRouter = Router();
 
 /**
- * Customer Appraisal Submissions Listing & Detail
+ * Customer Appraisal Submissions Listing & Detail (Protected: Admin/Staff only)
  */
-appraisalRouter.get('/submissions', validateRequest(listAppraisalsQuerySchema), (req, res, next) => {
-  req.query.tab = 'submissions';
-  appraisalController.listAdminAppraisals(req, res, next);
-});
-appraisalRouter.get('/submissions/:id', appraisalController.getSubmissionById);
+appraisalRouter.get(
+  '/submissions',
+  authenticate,
+  requireRole(UserRole.ADMIN, UserRole.STAFF),
+  validateRequest(listAppraisalsQuerySchema),
+  (req, res, next) => {
+    req.query.tab = 'submissions';
+    appraisalController.listAdminAppraisals(req, res, next);
+  }
+);
+appraisalRouter.get(
+  '/submissions/:id',
+  authenticate,
+  requireRole(UserRole.ADMIN, UserRole.STAFF),
+  appraisalController.getSubmissionById
+);
 
 /**
  * Public Customer Lookup Endpoints

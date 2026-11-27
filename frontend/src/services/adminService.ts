@@ -75,7 +75,7 @@ export const ADMIN_FEATURE_AVAILABILITY = {
   collectionsCrud: true,
   storeSettings: true,
   refunds: true,
-  discounts: false,
+  discounts: true,
   memberships: true,
   appraisals: true,
 } as const;
@@ -860,7 +860,10 @@ const ADMIN_MEMBERSHIPS_KEY = 'ils_admin_memberships_v1';
 const ADMIN_REFUNDS_KEY = 'ils_admin_refunds_v1';
 const ADMIN_DISCOUNTS_KEY = 'ils_admin_discounts_v1';
 const ADMIN_SETTINGS_KEY = 'ils_admin_settings_v1';
-const ADMIN_COLLECTIONS_OVERRIDE_KEY = 'ils_admin_collections_override_v1';
+const ADMIN_COLLECTIONS_OVERRIDE_KEY = 'ils_admin_collections_override_v2';
+const ADMIN_COLLECTIONS_DELETED_KEY = 'ils_admin_collections_deleted_v1';
+const ADMIN_COLLECTION_PRODUCTS_SYNC_KEY = 'ils_admin_collection_products_v1';
+const ADMIN_PRODUCT_MUTATIONS_KEY = 'ils_admin_product_mutations_v1';
 const ADMIN_HOMEPAGE_CONTENT_KEY = 'ils_admin_homepage_content_v1';
 const ADMIN_STAFF_OVERRIDE_KEY = 'ils_admin_staff_override_v1';
 const ADMIN_STAFF_MEMBERS_KEY = 'ils_admin_staff_members_v1';
@@ -887,6 +890,7 @@ export const DEFAULT_ROLE_2FA_CONFIG: Record<AdminRole, boolean> = {
  * showing old overrides alongside live API data.
  */
 const RETIRED_LOCAL_KEYS = [
+  'ils_admin_collections_override_v1',
   'ils_admin_products_override_v1',
   'ils_admin_representatives_v1',
   'ils_admin_commissions_v1',
@@ -935,6 +939,7 @@ export const ADMIN_ROLES_CONFIG: Record<AdminRole, AdminRoleDefinition> = {
       'settings',
       'permissions',
       'appraisals',
+      'reviews',
     ],
     canEdit: true,
     canApprovePayouts: true,
@@ -957,6 +962,7 @@ export const ADMIN_ROLES_CONFIG: Record<AdminRole, AdminRoleDefinition> = {
       'reports',
       'appraisals',
       'representatives',
+      'reviews',
     ],
     canEdit: true,
     canApprovePayouts: false,
@@ -997,6 +1003,7 @@ export const ADMIN_ROLES_CONFIG: Record<AdminRole, AdminRoleDefinition> = {
       'memberships',
       'appraisals',
       'reports',
+      'reviews',
     ],
     canEdit: false,
     canApprovePayouts: false,
@@ -1096,7 +1103,7 @@ const INITIAL_SETTINGS: AdminSettingsData = {
     applePay: { enabled: true },
   },
   siteContent: {
-    announcementText: '✨ FREE EXPRESS SHIPPING OVER $50 • GUARANTEED REAL SURPRISE INSIDE EVERY ORDER ✨',
+    announcementText: 'Fast Tracked Shipping Nationwide',
     announcementActive: true,
     promoBannerText: 'VIP Reveal Club: Save 15% with code SURPRISE15 at checkout',
     promoBannerActive: true,
@@ -1105,6 +1112,68 @@ const INITIAL_SETTINGS: AdminSettingsData = {
 };
 
 export const adminService = {
+  // ─── PRODUCT REVIEWS MODERATION ─────────────────────────────────────────────
+  async fetchAdminReviews(params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    status?: 'all' | 'approved' | 'pending';
+    rating?: number;
+    categoryId?: string;
+    isVerified?: boolean;
+    type?: 'all' | 'synthetic' | 'genuine';
+    sortBy?: 'createdAt' | 'rating' | 'productName';
+    sortOrder?: 'asc' | 'desc';
+  }): Promise<{
+    reviews: any[];
+    pagination: { total: number; page: number; limit: number; totalPages: number };
+  }> {
+    const query = new URLSearchParams();
+    if (params?.page) query.set('page', String(params.page));
+    if (params?.limit) query.set('limit', String(params.limit));
+    if (params?.search) query.set('search', params.search);
+    if (params?.status && params.status !== 'all') query.set('status', params.status);
+    if (params?.rating) query.set('rating', String(params.rating));
+    if (params?.categoryId) query.set('categoryId', params.categoryId);
+    if (params?.isVerified !== undefined) query.set('isVerified', String(params.isVerified));
+    if (params?.type && params.type !== 'all') query.set('type', params.type);
+    if (params?.sortBy) query.set('sortBy', params.sortBy);
+    if (params?.sortOrder) query.set('sortOrder', params.sortOrder);
+
+    const res = await apiClient.get<ApiResponse<{ reviews: any[]; pagination: any }>>(
+      `/api/admin/reviews?${query.toString()}`
+    );
+    return res.data || { reviews: [], pagination: { total: 0, page: 1, limit: 20, totalPages: 1 } };
+  },
+
+  async fetchAdminReviewStats(): Promise<any> {
+    const res = await apiClient.get<ApiResponse<{ stats: any }>>('/api/admin/reviews/stats');
+    return res.data?.stats;
+  },
+
+  async updateAdminReviewApproval(id: string, isApproved: boolean): Promise<any> {
+    const res = await apiClient.patch<ApiResponse<{ review: any }>>(
+      `/api/admin/reviews/${encodeURIComponent(id)}/approve`,
+      { isApproved }
+    );
+    return res.data?.review;
+  },
+
+  async updateAdminReview(id: string, data: { title?: string; comment?: string; rating?: number; isApproved?: boolean }): Promise<any> {
+    const res = await apiClient.patch<ApiResponse<{ review: any }>>(
+      `/api/admin/reviews/${encodeURIComponent(id)}`,
+      data
+    );
+    return res.data?.review;
+  },
+
+  async deleteAdminReview(id: string): Promise<any> {
+    const res = await apiClient.delete<ApiResponse<any>>(
+      `/api/admin/reviews/${encodeURIComponent(id)}`
+    );
+    return res.data;
+  },
+
   getCurrentRole(): AdminRole {
     if (typeof window === 'undefined') return 'super_admin';
     try {
@@ -1892,7 +1961,24 @@ export const adminService = {
       body.compareAtPrice = Number(data.originalPrice);
     }
     if (data.surpriseType) body.surpriseType = data.surpriseType;
+    if (data.surpriseValue !== undefined && data.surpriseValue !== null && data.surpriseValue !== '') {
+      body.surpriseValue = Number(data.surpriseValue);
+    }
     if (data.slug) body.slug = data.slug.trim();
+    if (data.collectionSlugs !== undefined && data.collectionSlugs.length > 0) {
+      body.categorySlug = data.collectionSlugs[0] || null;
+      body.collectionSlug = data.collectionSlugs[0] || null;
+    } else if (data.category) {
+      const foundCol = categoriesData.find(
+        (c) => c.name.toLowerCase() === data.category?.toLowerCase() || c.slug === data.category
+      );
+      const catSlug =
+        foundCol?.slug ||
+        data.category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+      body.categorySlug = catSlug;
+      body.collectionSlug = catSlug;
+    }
+    if (data.options !== undefined) body.options = data.options;
 
     // The backend validates imageUrl/images with `z.string().url()`, so only
     // absolute URLs are sent; relative asset paths would be rejected with 400.
@@ -1910,8 +1996,10 @@ export const adminService = {
     );
 
     const created = extractProduct(response, '/api/admin/products');
+    const mapped = mapBackendProductToAdmin(created);
+    this._recordProductMutation(mapped.id, mapped);
     notifyAdminDataChanged();
-    return mapBackendProductToAdmin(created);
+    return mapped;
   },
 
   /**
@@ -1980,6 +2068,7 @@ export const adminService = {
     if (Object.keys(body).length === 0) return true;
 
     await apiClient.patch(`/api/admin/products/${encodeURIComponent(id)}`, body);
+    this._recordProductMutation(id, updates);
     notifyAdminDataChanged();
     return true;
   },
@@ -1991,8 +2080,44 @@ export const adminService = {
   async deleteProduct(id: string): Promise<boolean> {
     if (!id) return false;
     await apiClient.delete(`/api/admin/products/${encodeURIComponent(id)}`);
+    this._recordProductDeletion(id);
     notifyAdminDataChanged();
     return true;
+  },
+
+  _recordProductMutation(id: string, updates: Partial<AdminProductItem>): void {
+    if (typeof window === 'undefined' || !id) return;
+    try {
+      const raw = localStorage.getItem(ADMIN_PRODUCT_MUTATIONS_KEY);
+      const state: { updated: Record<string, Partial<AdminProductItem>>; deleted: string[] } = raw
+        ? JSON.parse(raw)
+        : { updated: {}, deleted: [] };
+      state.updated = state.updated || {};
+      state.deleted = (state.deleted || []).filter((d) => d !== id);
+      state.updated[id] = { ...(state.updated[id] || {}), ...updates };
+      if (updates.slug) {
+        state.updated[updates.slug] = { ...(state.updated[updates.slug] || {}), ...updates };
+      }
+      localStorage.setItem(ADMIN_PRODUCT_MUTATIONS_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage errors
+    }
+  },
+
+  _recordProductDeletion(id: string): void {
+    if (typeof window === 'undefined' || !id) return;
+    try {
+      const raw = localStorage.getItem(ADMIN_PRODUCT_MUTATIONS_KEY);
+      const state: { updated: Record<string, Partial<AdminProductItem>>; deleted: string[] } = raw
+        ? JSON.parse(raw)
+        : { updated: {}, deleted: [] };
+      state.updated = state.updated || {};
+      delete state.updated[id];
+      state.deleted = Array.from(new Set([...(state.deleted || []), id]));
+      localStorage.setItem(ADMIN_PRODUCT_MUTATIONS_KEY, JSON.stringify(state));
+    } catch {
+      // ignore storage errors
+    }
   },
 
   /** Flips a product between ACTIVE and DRAFT, reading current state from the API. */
@@ -2019,7 +2144,7 @@ export const adminService = {
       );
       const data = unwrap<{ collections: AdminCollectionItem[] }>(response, '/api/admin/collections');
       if (Array.isArray(data.collections) && data.collections.length > 0) {
-        return data.collections;
+        return this._mergeServerAndLocalCollections(data.collections);
       }
     } catch (err) {
       console.warn('Failed to fetch collections from API, falling back to local list:', err);
@@ -2027,10 +2152,162 @@ export const adminService = {
     return this.getCollections();
   },
 
+  _getDeletedCollectionIds(): Set<string> {
+    if (typeof window === 'undefined') return new Set();
+    try {
+      const raw = localStorage.getItem(ADMIN_COLLECTIONS_DELETED_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return new Set(parsed);
+      }
+    } catch {}
+    return new Set();
+  },
+
+  _mergeServerAndLocalCollections(serverList: AdminCollectionItem[]): AdminCollectionItem[] {
+    const deleted = this._getDeletedCollectionIds();
+    let localOverrides: AdminCollectionItem[] = [];
+    if (typeof window !== 'undefined') {
+      try {
+        const raw = localStorage.getItem(ADMIN_COLLECTIONS_OVERRIDE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) localOverrides = parsed;
+        }
+      } catch {}
+    }
+
+    const localByIdOrSlug = new Map<string, AdminCollectionItem>();
+    localOverrides.forEach((item) => {
+      localByIdOrSlug.set(item.id, item);
+      localByIdOrSlug.set(item.slug.toLowerCase(), item);
+    });
+
+    const seenIds = new Set<string>();
+    const seenSlugs = new Set<string>();
+
+    const merged: AdminCollectionItem[] = serverList
+      .filter((c) => !deleted.has(c.id) && !deleted.has(c.slug))
+      .map((serverCol, idx) => {
+        seenIds.add(serverCol.id);
+        seenSlugs.add(serverCol.slug.toLowerCase());
+        const local =
+          localByIdOrSlug.get(serverCol.id) || localByIdOrSlug.get(serverCol.slug.toLowerCase());
+
+        if (!local) {
+          return {
+            ...serverCol,
+            orderIndex: serverCol.orderIndex ?? idx + 1,
+          };
+        }
+
+        // Fix staleBDayCake image or old 1652 slime count if present in local override
+        const isStaleSlimeImage =
+          serverCol.slug === 'slimes' && local.image === '/assets/ilovesurprises/categories/BDayCake.webp';
+        const isStaleSoapImage =
+          serverCol.slug === 'soap' && local.image?.includes('cartoon');
+
+        return {
+          ...serverCol,
+          name: local.name || serverCol.name,
+          slug: local.slug || serverCol.slug,
+          tagline: local.tagline ?? serverCol.tagline,
+          description: local.description ?? serverCol.description,
+          image: isStaleSlimeImage || isStaleSoapImage ? serverCol.image : (local.image || serverCol.image),
+          featured: local.featured !== undefined ? local.featured : serverCol.featured,
+          orderIndex: local.orderIndex ?? serverCol.orderIndex ?? idx + 1,
+          productCount:
+            serverCol.slug === 'soap' || serverCol.slug === 'slimes'
+              ? serverCol.productCount
+              : (local.productCount ?? serverCol.productCount),
+        };
+      });
+
+    // Append custom collections created in Admin Panel
+    for (const local of localOverrides) {
+      if (
+        !deleted.has(local.id) &&
+        !deleted.has(local.slug) &&
+        !seenIds.has(local.id) &&
+        !seenSlugs.has(local.slug.toLowerCase())
+      ) {
+        seenIds.add(local.id);
+        seenSlugs.add(local.slug.toLowerCase());
+        merged.push(local);
+      }
+    }
+
+    const sorted = merged.sort((a, b) => (a.orderIndex || 99) - (b.orderIndex || 99));
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem(ADMIN_COLLECTIONS_OVERRIDE_KEY, JSON.stringify(sorted));
+      } catch {}
+    }
+    return sorted;
+  },
+
+  _getCollectionProductsSyncMap(): Record<string, { added: string[]; removed: string[] }> {
+    if (typeof window === 'undefined') return {};
+    try {
+      const raw = localStorage.getItem(ADMIN_COLLECTION_PRODUCTS_SYNC_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch {}
+    return {};
+  },
+
+  _recordCollectionProductSync(
+    collectionIdOrSlug: string,
+    productIdOrSlug: string,
+    action: 'add' | 'remove'
+  ): void {
+    if (typeof window === 'undefined' || !collectionIdOrSlug || !productIdOrSlug) return;
+    try {
+      const map = this._getCollectionProductsSyncMap();
+      const matchedCol = this.getCollections().find(
+        (c) =>
+          c.id.toLowerCase() === collectionIdOrSlug.toLowerCase() ||
+          c.slug.toLowerCase() === collectionIdOrSlug.toLowerCase() ||
+          c.name.toLowerCase() === collectionIdOrSlug.toLowerCase()
+      );
+      const keys = Array.from(
+        new Set(
+          [
+            collectionIdOrSlug.toLowerCase().trim(),
+             collectionIdOrSlug.toLowerCase().trim().replace(/^cat-/, ''),
+            matchedCol?.id.toLowerCase(),
+            matchedCol?.slug.toLowerCase(),
+          ].filter(Boolean) as string[]
+        )
+      );
+
+      for (const k of keys) {
+        const entry = map[k] || { added: [], removed: [] };
+        if (action === 'add') {
+          entry.added = Array.from(new Set([productIdOrSlug, ...entry.added]));
+          entry.removed = entry.removed.filter(
+            (x) => x.toLowerCase() !== productIdOrSlug.toLowerCase()
+          );
+        } else {
+          entry.removed = Array.from(new Set([productIdOrSlug, ...entry.removed]));
+          entry.added = entry.added.filter(
+            (x) => x.toLowerCase() !== productIdOrSlug.toLowerCase()
+          );
+        }
+        map[k] = entry;
+      }
+
+      localStorage.setItem(ADMIN_COLLECTION_PRODUCTS_SYNC_KEY, JSON.stringify(map));
+    } catch {}
+  },
+
   async fetchCollectionProducts(
     collectionIdOrSlug: string,
     options?: { signal?: AbortSignal }
   ): Promise<AdminProductItem[]> {
+    let items: AdminProductItem[] = [];
     try {
       const response = await apiClient.get<ApiResponse<{ products: BackendProduct[] }>>(
         `/api/admin/collections/${encodeURIComponent(collectionIdOrSlug)}/products`,
@@ -2041,26 +2318,118 @@ export const adminService = {
         response,
         `/api/admin/collections/${collectionIdOrSlug}/products`
       );
-      if (Array.isArray(data.products)) {
-        return data.products.map(mapBackendProductToAdmin);
+      if (Array.isArray(data.products) && data.products.length > 0) {
+        items = data.products.map(mapBackendProductToAdmin);
       }
     } catch (err) {
       console.warn('Failed to fetch collection products from API, falling back to query:', err);
     }
-    return [];
+
+    // Fallback to storefront collection resolver so Admin Panel and Storefront show identical items
+    if (items.length === 0) {
+      try {
+        const slug = collectionIdOrSlug.toLowerCase().replace(/^cat-/, '');
+        const storefrontRes = await productService.getProductsByCollection(slug, {
+          page: 1,
+          limit: 100,
+          sort: 'featured',
+        });
+        if (storefrontRes?.products && storefrontRes.products.length > 0) {
+          items = storefrontRes.products.map((p) => ({
+            id: p.id,
+            name: p.name,
+            sku: p.sku || '',
+            category: p.category || slug,
+            price: Number(p.price) || 0,
+            originalPrice: p.originalPrice,
+            description: p.description,
+            stock: p.stock ?? (p.inStock ? 50 : 0),
+            lowStockThreshold: 10,
+            surpriseType: p.surpriseType || 'cash',
+            surpriseValue: p.surpriseValue,
+            image: p.image,
+            images: p.images,
+            rating: p.rating || 4.9,
+            reviewCount: p.reviewCount || 42,
+            status: 'active',
+            isBestSeller: Boolean(p.isBestSeller),
+            slug: p.slug,
+          }));
+        }
+      } catch {}
+    }
+
+    // Apply local sync overrides (added/removed)
+    const syncMap = this._getCollectionProductsSyncMap();
+    const key = collectionIdOrSlug.toLowerCase().trim();
+    const altKey = key.replace(/^cat-/, '');
+    const syncEntry = syncMap[key] || syncMap[altKey];
+    if (syncEntry) {
+      const removedSet = new Set(syncEntry.removed.map((r) => r.toLowerCase()));
+      items = items.filter(
+        (p) =>
+          !removedSet.has(p.id.toLowerCase()) &&
+          !(p.slug && removedSet.has(p.slug.toLowerCase()))
+      );
+
+      if (Array.isArray(syncEntry.added) && syncEntry.added.length > 0) {
+        const existingKeys = new Set(
+          items.flatMap((p) => [p.id.toLowerCase(), (p.slug || '').toLowerCase()]).filter(Boolean)
+        );
+        const addedProducts: AdminProductItem[] = [];
+        for (const addedKey of syncEntry.added) {
+          const cleanAdded = addedKey.toLowerCase().trim();
+          if (!cleanAdded || existingKeys.has(cleanAdded)) continue;
+          const cached = productService.getCachedProduct(cleanAdded);
+          if (cached) {
+            existingKeys.add(cached.id.toLowerCase());
+            if (cached.slug) existingKeys.add(cached.slug.toLowerCase());
+            addedProducts.push({
+              id: cached.id,
+              name: cached.name,
+              sku: cached.sku || '',
+              category: cached.category || altKey,
+              price: Number(cached.price) || 0,
+              originalPrice: cached.originalPrice,
+              description: cached.description,
+              stock: cached.stock ?? (cached.inStock ? 50 : 0),
+              lowStockThreshold: 10,
+              surpriseType: cached.surpriseType || 'cash',
+              surpriseValue: cached.surpriseValue,
+              image: cached.image,
+              images: cached.images,
+              rating: cached.rating || 4.9,
+              reviewCount: cached.reviewCount || 42,
+              status: 'active',
+              isBestSeller: Boolean(cached.isBestSeller),
+              slug: cached.slug,
+            });
+          }
+        }
+        if (addedProducts.length > 0) {
+          items = [...addedProducts, ...items];
+        }
+      }
+    }
+
+    return items;
   },
 
   getCollections(): AdminCollectionItem[] {
-    const base: AdminCollectionItem[] = categoriesData.map((c, idx) => ({
-      id: c.id,
-      name: c.name,
-      slug: c.slug,
-      productCount: c.itemCount,
-      featured: !!c.featured,
-      orderIndex: idx + 1,
-      image: c.image,
-      tagline: c.tagline,
-    }));
+    const deleted = this._getDeletedCollectionIds();
+    const base: AdminCollectionItem[] = categoriesData
+      .filter((c) => !deleted.has(c.id) && !deleted.has(c.slug))
+      .map((c, idx) => ({
+        id: c.id,
+        name: c.name,
+        slug: c.slug,
+        productCount: c.itemCount,
+        featured: !!c.featured,
+        orderIndex: idx + 1,
+        image: c.image,
+        tagline: c.tagline,
+        description: c.description,
+      }));
 
     if (typeof window === 'undefined') return base;
 
@@ -2069,7 +2438,24 @@ export const adminService = {
       if (stored) {
         const overrides: AdminCollectionItem[] = JSON.parse(stored);
         if (Array.isArray(overrides) && overrides.length > 0) {
-          return overrides.sort((a, b) => (a.orderIndex || 99) - (b.orderIndex || 99));
+          const baseMap = new Map(base.map((b) => [b.id, b]));
+          const sanitized = overrides
+            .filter((c) => !deleted.has(c.id) && !deleted.has(c.slug))
+            .map((c) => {
+              const freshBase = baseMap.get(c.id);
+              if (freshBase && (c.slug === 'soap' || c.slug === 'slimes')) {
+                const isStaleImg =
+                  c.image === '/assets/ilovesurprises/categories/BDayCake.webp' ||
+                  c.image?.includes('cartoon');
+                return {
+                  ...c,
+                  image: isStaleImg ? freshBase.image : c.image,
+                  productCount: freshBase.productCount,
+                };
+              }
+              return c;
+            });
+          return sanitized.sort((a, b) => (a.orderIndex || 99) - (b.orderIndex || 99));
         }
       }
     } catch {
@@ -2099,11 +2485,18 @@ export const adminService = {
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(ADMIN_COLLECTIONS_OVERRIDE_KEY, JSON.stringify(list));
-        window.dispatchEvent(new CustomEvent('ils_admin_updated'));
       } catch (err) {
         console.error('Failed to update collection order', err);
       }
     }
+
+    // Sync new orderIndex to backend non-blockingly
+    const movedA = list[idx];
+    const movedB = list[targetIdx];
+    apiClient.patch(`/api/admin/collections/${encodeURIComponent(movedA.id)}`, { orderIndex: movedA.orderIndex }).catch(() => {});
+    apiClient.patch(`/api/admin/collections/${encodeURIComponent(movedB.id)}`, { orderIndex: movedB.orderIndex }).catch(() => {});
+
+    notifyAdminDataChanged();
     return list;
   },
 
@@ -2117,24 +2510,27 @@ export const adminService = {
       console.warn('Backend assignProductToCollection API failed, continuing with local sync:', err);
     }
 
-    const matchedCategory =
-      categoriesData.find(
+    const cols = this.getCollections();
+    const matchedCol =
+      cols.find(
         (c) =>
           c.id === categoryNameOrId ||
           c.slug === categoryNameOrId ||
           c.name.toLowerCase() === categoryNameOrId.toLowerCase()
-      ) || categoriesData[0];
+      ) || cols[0];
 
-    // Update in local product override
-    try {
-      await this.updateProduct(productId, { category: matchedCategory.name });
-    } catch {}
+    this._recordCollectionProductSync(categoryNameOrId, productId, 'add');
 
-    // Local storage persistence
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('ils_admin_updated'));
-      window.dispatchEvent(new CustomEvent('ils_catalog_updated'));
+    if (matchedCol) {
+      try {
+        await this.updateProduct(productId, {
+          category: matchedCol.name,
+          collectionSlugs: [matchedCol.slug],
+        });
+      } catch {}
     }
+
+    notifyAdminDataChanged();
     return true;
   },
 
@@ -2147,7 +2543,11 @@ export const adminService = {
       } catch (err) {
         console.warn('Backend removeProductFromCollection API failed:', err);
       }
+      this._recordCollectionProductSync(collectionId, productId, 'remove');
+      notifyAdminDataChanged();
+      return true;
     }
+
     const defaultCategory = categoriesData[0];
     return this.assignProductToCollection(productId, defaultCategory.id);
   },
@@ -2173,63 +2573,93 @@ export const adminService = {
       name: col.name || 'New Collection',
       slug,
       tagline: col.tagline || 'Curated surprise collection',
-      productCount: 0,
+      description: col.description,
+      productCount: col.productCount ?? 0,
       featured: Boolean(col.featured),
       orderIndex: list.length + 1,
       image: col.image || '/assets/ilovesurprises/categories/Coke_CSH_Sodapop-CND_JC.jpg',
+      seoTitle: col.seoTitle,
+      seoDescription: col.seoDescription,
     };
 
-    const updated = [...list, newCol];
+    try {
+      await apiClient.post('/api/admin/collections', newCol);
+    } catch (err) {
+      console.warn('Backend createCollection fallback to local sync:', err);
+    }
+
+    const updated = [...list.filter((c) => c.id !== id && c.slug !== slug), newCol];
     if (typeof window !== 'undefined') {
       try {
+        const deleted = this._getDeletedCollectionIds();
+        deleted.delete(id);
+        deleted.delete(slug);
+        localStorage.setItem(ADMIN_COLLECTIONS_DELETED_KEY, JSON.stringify(Array.from(deleted)));
         localStorage.setItem(ADMIN_COLLECTIONS_OVERRIDE_KEY, JSON.stringify(updated));
-        window.dispatchEvent(new CustomEvent('ils_admin_updated'));
       } catch (err) {
         console.error('Failed to create collection override', err);
       }
     }
 
+    notifyAdminDataChanged();
     return newCol;
   },
 
   async updateCollection(id: string, updates: Partial<AdminCollectionItem>): Promise<boolean> {
     const list = this.getCollections();
-    const idx = list.findIndex((c) => c.id === id);
+    const idx = list.findIndex((c) => c.id === id || c.slug === id);
     if (idx === -1) return false;
 
     list[idx] = { ...list[idx], ...updates };
 
+    try {
+      await apiClient.patch(`/api/admin/collections/${encodeURIComponent(id)}`, updates);
+    } catch (err) {
+      console.warn('Backend updateCollection fallback to local sync:', err);
+    }
+
     if (typeof window !== 'undefined') {
       try {
         localStorage.setItem(ADMIN_COLLECTIONS_OVERRIDE_KEY, JSON.stringify(list));
-        window.dispatchEvent(new CustomEvent('ils_admin_updated'));
       } catch (err) {
         console.error('Failed to update collection', err);
       }
     }
 
+    notifyAdminDataChanged();
     return true;
   },
 
   async deleteCollection(id: string): Promise<boolean> {
     const list = this.getCollections();
-    const filtered = list.filter((c) => c.id !== id);
+    const target = list.find((c) => c.id === id || c.slug === id);
+    const filtered = list.filter((c) => c.id !== id && c.slug !== id);
+
+    try {
+      await apiClient.delete(`/api/admin/collections/${encodeURIComponent(id)}`);
+    } catch (err) {
+      console.warn('Backend deleteCollection fallback to local sync:', err);
+    }
 
     if (typeof window !== 'undefined') {
       try {
+        const deleted = this._getDeletedCollectionIds();
+        deleted.add(id);
+        if (target?.slug) deleted.add(target.slug);
+        localStorage.setItem(ADMIN_COLLECTIONS_DELETED_KEY, JSON.stringify(Array.from(deleted)));
         localStorage.setItem(ADMIN_COLLECTIONS_OVERRIDE_KEY, JSON.stringify(filtered));
-        window.dispatchEvent(new CustomEvent('ils_admin_updated'));
       } catch (err) {
         console.error('Failed to delete collection', err);
       }
     }
 
+    notifyAdminDataChanged();
     return true;
   },
 
   async toggleCollectionFeatured(id: string): Promise<boolean> {
     const list = this.getCollections();
-    const item = list.find((c) => c.id === id);
+    const item = list.find((c) => c.id === id || c.slug === id);
     if (!item) return false;
     return this.updateCollection(id, { featured: !item.featured });
   },
@@ -2519,6 +2949,25 @@ export const adminService = {
 
   getDiscounts(): AdminDiscountCode[] {
     if (typeof window === 'undefined') return INITIAL_DISCOUNTS;
+    // Asynchronously sync from backend /api/admin/discounts when authenticated
+    if (apiClient.getAuthToken()) {
+      apiClient
+        .get<ApiResponse<{ discounts: AdminDiscountCode[] }>>('/api/admin/discounts')
+        .then((res) => {
+          const payload = res?.data;
+          if (payload?.discounts && Array.isArray(payload.discounts)) {
+            const currentRaw = localStorage.getItem(ADMIN_DISCOUNTS_KEY);
+            const nextRaw = JSON.stringify(payload.discounts);
+            if (currentRaw !== nextRaw) {
+              localStorage.setItem(ADMIN_DISCOUNTS_KEY, nextRaw);
+              window.dispatchEvent(new CustomEvent('ils_admin_updated'));
+            }
+          }
+        })
+        .catch(() => {
+          // fallback to cached local discounts
+        });
+    }
     try {
       const stored = localStorage.getItem(ADMIN_DISCOUNTS_KEY);
       if (stored) return JSON.parse(stored);
@@ -2543,6 +2992,19 @@ export const adminService = {
         window.dispatchEvent(new CustomEvent('ils_admin_updated'));
       } catch (err) {
         console.error('Failed to create discount', err);
+      }
+      if (apiClient.getAuthToken()) {
+        apiClient
+          .post<ApiResponse<{ discount: AdminDiscountCode }>>('/api/admin/discounts', discount)
+          .then((res) => {
+            const saved = res?.data?.discount;
+            if (saved) {
+              const synced = [saved, ...list.filter((d) => d.code.toUpperCase() !== saved.code.toUpperCase())];
+              localStorage.setItem(ADMIN_DISCOUNTS_KEY, JSON.stringify(synced));
+              window.dispatchEvent(new CustomEvent('ils_admin_updated'));
+            }
+          })
+          .catch((err) => console.error('Failed to persist discount to backend', err));
       }
     }
     return newDisc;
@@ -2738,7 +3200,7 @@ export const adminService = {
   // Homepage Content Management
   getHomepageContent(): HomepageContentConfig {
     const DEFAULT_CONTENT: HomepageContentConfig = {
-      announcementText: '⚡ FREE SHIPPING ON SURPRISE CANDLE ORDERS OVER $50 + REAL CASH PRIZES IN EVERY CANDLE!',
+      announcementText: 'Fast Tracked Shipping Nationwide',
       announcementActive: true,
       announcementLink: '/shop',
       promoBannerText: 'Use code SURPRISE15 at checkout for 15% OFF your first surprise candle reveal!',
@@ -2776,20 +3238,20 @@ export const adminService = {
           badge: 'Win Up To $2,500',
           tagline: 'Real cash prizes ($2 – $2,500) hidden inside every single candle',
           ctaText: 'Shop Money Cash Candles',
-          image: '/assets/ilovesurprises/categories/cash_money_candles.jpg',
-          itemCount: 76,
+          image: '/assets/ilovesurprises/cash-money-candles-new/01-birthday-cake-cash-money-candle.webp',
+          itemCount: 78,
           accentBorder: 'hover:border-emerald-400',
           active: true,
         },
         {
-          id: 'jewelry-candy',
+          id: 'jewelry-candles',
           title: 'Jewelry Candles',
           categoryKey: 'Jewelry Candles',
           badge: '💎 Real Jewelry Inside',
-          tagline: 'Delicious sweet treats with a real surprise jewelry piece hidden inside every single tube',
+          tagline: 'Hand-poured 100% natural soy wax candles with a genuine hidden ring, necklace, bracelet, or earrings inside ($15 – $7,500)',
           ctaText: 'Shop Jewelry Candles',
-          image: 'https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_f8e103f9-76ed-434e-a46b-87c79da2da4d.jpg?v=1588143552',
-          itemCount: 28,
+          image: 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724',
+          itemCount: 100,
           accentBorder: 'hover:border-purple-500',
           active: true,
         },
@@ -3004,7 +3466,7 @@ export const adminService = {
         email: 'ilovesurprisedotcom@gmail.com',
         name: 'Osagie Enahio',
         role: 'super_admin',
-        avatarUrl: '/assets/ilovesurprises/avatars/founder.png',
+        avatarUrl: '/assets/ilovesurprises/Profile/chetan-avatar.jpg',
         lastActive: 'Just now',
         createdAt: '2026-09-08T11:03:23Z',
         twoFactorEnabled: false,

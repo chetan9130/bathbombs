@@ -201,7 +201,7 @@ export const StorefrontPreviewModal: React.FC<StorefrontPreviewModalProps> = ({
           {content.announcementActive && (
             <div className="bg-[#D30915] text-white py-1.5 px-3 text-center text-xs font-bold flex items-center justify-center gap-2">
               <Zap className="w-3.5 h-3.5 fill-white" />
-              <span>{content.announcementText || 'Free Shipping on orders $75+ • Real Cash or Jewelry inside every item!'}</span>
+              <span>{content.announcementText || 'Flat Rate Shipping • Real Cash or Jewelry inside every item!'}</span>
             </div>
           )}
 
@@ -313,7 +313,7 @@ export const StorefrontPreviewModal: React.FC<StorefrontPreviewModalProps> = ({
                   <strong className="block text-xs sm:text-sm font-black text-emerald-600">
                     {about.realCashStat}
                   </strong>
-                  <span className="text-[10px] text-[#716d77]">Guaranteed Win</span>
+                  <span className="text-[10px] text-[#716d77]">Guaranteed Surprise</span>
                 </div>
               </div>
             </div>

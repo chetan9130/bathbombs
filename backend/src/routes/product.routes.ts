@@ -67,6 +67,7 @@ export const productRouter = Router();
  *         description: Paginated product list.
  */
 productRouter.get('/', validateRequest(listProductsSchema), (req, res, next) => {
+  res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
   productController.listProducts(req, res, next);
 });
 
@@ -80,6 +81,12 @@ productRouter.post('/batch', (req, res, next) => {
 
 productRouter.get('/reviews', (req, res, next) => {
   productController.getRecentReviews(req, res, next);
+});
+
+// Public: collection metadata (name, description) + linked products straight from the database
+productRouter.get('/collection/:slug', (req, res, next) => {
+  res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
+  productController.getCollectionWithProducts(req, res, next);
 });
 
 /**

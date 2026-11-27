@@ -1755,7 +1755,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                       {formSeoTitle || formName || 'Product Title | Handcrafted Surprise Candles'}
                     </div>
                     <p className="text-xs text-[#4d5156] leading-relaxed line-clamp-2 m-0">
-                      {formMetaDescription || (formDescription ? formDescription.slice(0, 155) + '...' : 'Discover handcrafted clean soy candles with guaranteed authentic surprise reveal inside. Hand-poured in the USA with 100% win guarantee.')}
+                      {formMetaDescription || (formDescription ? formDescription.slice(0, 155) + '...' : 'Discover handcrafted clean soy candles with guaranteed authentic surprise reveal inside. Hand-poured in the USA.')}
                     </p>
                   </div>
                 </div>

@@ -21,8 +21,7 @@ export function useProducts(params: GetProductsParams = {}) {
       }
       return result;
     },
-    placeholderData: (previousData) =>
-      previousData ?? productService.getProductsPlaceholder(params), // Render local catalog results while the server refreshes.
+    // A different query must wait for its own results; never show guessed products.
     staleTime: 10 * 60 * 1000, // 10 minutes fresh
     initialData: () => {
       const cached = productService.getCachedProducts(params);
@@ -117,8 +116,7 @@ export function useProductsByCollection(
       return result;
     },
     enabled: Boolean(cleanHandle),
-    placeholderData: (previousData) =>
-      previousData ?? productService.getCollectionPlaceholder(cleanHandle, params),
+    // Cold pages use skeletons; only an exact cached query can render immediately.
     staleTime: 15 * 60 * 1000, // 15 minutes fresh
     initialData: () => {
       if (!cleanHandle) return undefined;

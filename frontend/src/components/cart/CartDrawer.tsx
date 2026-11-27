@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
-import { ShoppingBag, X, Plus, Minus, ArrowRight, ShieldCheck, Truck, Trash2, Tag, Check, Lock } from 'lucide-react';
+import { ShoppingBag, X, Plus, Minus, ArrowRight, ShieldCheck, Truck, Trash2, Tag, Lock } from 'lucide-react';
 import type { CartItem } from '../../types';
 import { representativeService, type PublicRepresentative } from '../../services/representativeService';
 import { resolveProductImage } from '../../services/productService';
@@ -57,11 +57,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
   const discountAmount = appliedPromo ? (rawSubtotal * appliedPromo.discountPercent) / 100 : 0;
   const finalSubtotal = Math.max(0, rawSubtotal - discountAmount);
-
-  const freeShippingThreshold = 50;
-  const isFreeShipping = finalSubtotal >= freeShippingThreshold;
-  const freeShippingProgress = Math.min(100, (finalSubtotal / freeShippingThreshold) * 100);
-  const amountToFreeShipping = Math.max(0, freeShippingThreshold - finalSubtotal);
+  const trackedShippingFee = 4.99;
 
   const handleTriggerClose = () => {
     setIsClosing(true);
@@ -137,43 +133,18 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </div>
           </div>
 
-          {/* 2. Dynamic Free Shipping & Prize Guarantee Progress Banner */}
+          {/* 2. Tracked Shipping & Prize Guarantee Banner */}
           <div className="px-3.5 sm:px-5 py-2.5 bg-gradient-to-r from-[#fff5f5] via-[#fff8fb] to-[#fbf6ff] border-b border-[#f5e6ee]">
-            <div className="flex items-center justify-between text-[11px] font-bold mb-1.5">
+            <div className="flex items-center justify-between text-[11px] font-bold">
               <div className="flex items-center gap-1.5 truncate">
-                {isFreeShipping ? (
-                  <>
-                    <div className="w-4 h-4 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                      <Check className="w-2.5 h-2.5 stroke-[3]" />
-                    </div>
-                    <span className="text-emerald-800 font-black truncate">
-                      FREE Tracked Shipping Unlocked!
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Truck className="w-3.5 h-3.5 text-[#D30915] shrink-0" />
-                    <span className="text-[#141219] truncate">
-                      Add <strong className="text-[#D30915]">${amountToFreeShipping.toFixed(2)}</strong> for Free Shipping
-                    </span>
-                  </>
-                )}
+                <Truck className="w-3.5 h-3.5 text-[#D30915] shrink-0" />
+                <span className="text-[#141219] truncate">
+                  Fast Tracked Delivery • Insured Carrier Shipping
+                </span>
               </div>
-
               <span className="text-[10px] font-black text-[#D30915] bg-white px-2 py-0.5 rounded-full border border-[#fecdd3] shrink-0 ml-1.5">
-                {Math.round(freeShippingProgress)}%
+                $4.99
               </span>
-            </div>
-
-            {/* Progress Bar Track */}
-            <div className="w-full h-1.5 bg-[#f0dce6] rounded-full overflow-hidden">
-              <div
-                className={`h-full transition-all duration-400 rounded-full ${isFreeShipping
-                    ? 'bg-gradient-to-r from-emerald-500 to-emerald-600'
-                    : 'bg-gradient-to-r from-[#D30915] to-[#E51D29]'
-                  }`}
-                style={{ width: `${freeShippingProgress}%` }}
-              />
             </div>
           </div>
 
@@ -312,7 +283,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                         </span>
                         <span className="text-[10px] text-[#eedbe6] shrink-0">•</span>
                         <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200 truncate">
-                          100% Win Guarantee
+                          Guaranteed Surprise Inside
                         </span>
                       </div>
                     </div>
@@ -422,15 +393,15 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
                 <div className="flex items-center justify-between">
                   <span>Tracked Shipping</span>
-                  <span className={`font-bold ${isFreeShipping ? 'text-emerald-700 font-black' : 'text-[#141219]'}`}>
-                    {isFreeShipping ? 'FREE' : '$4.99'}
+                  <span className="font-bold text-[#141219]">
+                    ${trackedShippingFee.toFixed(2)}
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between pt-1 border-t border-[#f2e6ee] text-sm sm:text-base font-black text-[#141219]">
                   <span>Total Amount</span>
                   <span className="text-base sm:text-lg text-[#D30915]">
-                    ${(finalSubtotal + (isFreeShipping ? 0 : 4.99)).toFixed(2)}
+                    ${(finalSubtotal + trackedShippingFee).toFixed(2)}
                   </span>
                 </div>
               </div>
@@ -442,7 +413,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 className="w-full h-[46px] sm:h-[48px] rounded-[14px] bg-[#D30915] hover:bg-[#B60711] text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_22px_rgba(211, 9, 21,0.3)] hover:shadow-[0_12px_28px_rgba(211, 9, 21,0.42)] active:scale-97 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D30915]/50 focus-visible:ring-offset-2"
               >
                 <Lock className="w-4 h-4" />
-                <span>Secure Checkout • ${(finalSubtotal + (isFreeShipping ? 0 : 4.99)).toFixed(2)}</span>
+                <span>Secure Checkout • ${(finalSubtotal + trackedShippingFee).toFixed(2)}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -450,7 +421,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               <div className="flex items-center justify-between text-[10px] text-[#716d77] pt-1 px-1 font-semibold">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>100% Win Guarantee</span>
+                  <span>Guaranteed Surprise Inside</span>
                 </span>
                 <span className="flex items-center gap-1">
                   <Lock className="w-3 h-3 text-[#D30915]" />

@@ -79,8 +79,7 @@ describe('Products & PDP API (Screenshots 3 & 4)', () => {
       // Trust Badges (Screenshot 3)
       expect(product.trustBadges).toEqual(
         expect.arrayContaining([
-          '100% Win Guarantee',
-          'Free Shipping $50+',
+          'Fast Tracked Shipping',
           '30-Day Returns',
           'Made in USA',
         ])
@@ -91,7 +90,7 @@ describe('Products & PDP API (Screenshots 3 & 4)', () => {
       expect(product.reviewsSummary.overallRating).toBe(4.8);
       expect(product.reviewsSummary.maxRating).toBe(5.0);
       expect(product.reviewsSummary.appraisedValueRange).toBe('$10 - $7,500');
-      expect(product.reviewsSummary.guaranteeBadge).toContain('100% Win Guarantee Verified');
+      expect(product.reviewsSummary.guaranteeBadge).toContain('Guaranteed Surprise Inside');
 
       // Check star percentage breakdown
       const breakdown = product.reviewsSummary.breakdown;

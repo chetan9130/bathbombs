@@ -767,7 +767,7 @@ describe('cmsService (storefront content)', () => {
     banners: {
       topStickyAnnouncementBar: {
         isActive: true,
-        announcementCopy: 'Free shipping over $50',
+        announcementCopy: 'Tracked delivery nationwide',
       },
       promotionalDiscountAlertBar: {
         isActive: true,
