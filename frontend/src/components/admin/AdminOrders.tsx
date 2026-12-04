@@ -12,6 +12,7 @@ import {
   ExternalLink,
   CreditCard,
   Banknote,
+  Trash2,
 } from 'lucide-react';
 import type { AdminOrderItem, AdminRefundRecord } from '../../types/admin';
 import { adminService } from '../../services/adminService';
@@ -37,6 +38,8 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
     Record<string, { status?: AdminOrderItem['status']; tracking?: string; paymentStatus?: string; paymentMethod?: string }>
   >({});
   const [updatingPaymentOrderId, setUpdatingPaymentOrderId] = useState<string | null>(null);
+  const [deletedOrderIds, setDeletedOrderIds] = useState<string[]>([]);
+  const [deletingOrderId, setDeletingOrderId] = useState<string | null>(null);
 
   // Refund Drawer State
   const [isRefunding, setIsRefunding] = useState(false);
@@ -49,24 +52,52 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
 
   // Filtered Orders
   const filteredOrders = useMemo(() => {
-    return orders.map((o) => {
-      const override = orderOverrides[o.id];
-      return override ? { ...o, ...override } : o;
-    }).filter((o) => {
-      const q = searchQuery.toLowerCase().trim();
-      const matchesSearch =
-        !q ||
-        o.orderNumber.toLowerCase().includes(q) ||
-        o.customerName.toLowerCase().includes(q) ||
-        o.customerEmail.toLowerCase().includes(q) ||
-        (o.itemsSummary && o.itemsSummary.toLowerCase().includes(q));
+    return orders
+      .filter((o) => !deletedOrderIds.includes(o.id) && !deletedOrderIds.includes(o.orderNumber))
+      .map((o) => {
+        const override = orderOverrides[o.id];
+        return override ? { ...o, ...override } : o;
+      })
+      .filter((o) => {
+        const q = searchQuery.toLowerCase().trim();
+        const matchesSearch =
+          !q ||
+          o.orderNumber.toLowerCase().includes(q) ||
+          o.customerName.toLowerCase().includes(q) ||
+          o.customerEmail.toLowerCase().includes(q) ||
+          (o.itemsSummary && o.itemsSummary.toLowerCase().includes(q));
 
-      const matchesStatus = statusFilter === 'all' || o.status === statusFilter;
-      const matchesPayment = paymentFilter === 'all' || o.paymentStatus === paymentFilter;
+        const matchesStatus = statusFilter === 'all' || o.status === statusFilter;
+        const matchesPayment = paymentFilter === 'all' || o.paymentStatus === paymentFilter;
 
-      return matchesSearch && matchesStatus && matchesPayment;
-    });
-  }, [orders, searchQuery, statusFilter, paymentFilter, orderOverrides]);
+        return matchesSearch && matchesStatus && matchesPayment;
+      });
+  }, [orders, deletedOrderIds, searchQuery, statusFilter, paymentFilter, orderOverrides]);
+
+  const handleDeleteOrder = async (order: AdminOrderItem) => {
+    if (
+      !window.confirm(
+        `Permanently delete Order #${order.orderNumber} (${order.customerName})? This cannot be undone.`
+      )
+    ) {
+      return;
+    }
+    setDeletingOrderId(order.id);
+    try {
+      await adminService.deleteOrder(order.id);
+      setDeletedOrderIds((prev) => [...prev, order.id, order.orderNumber]);
+      if (selectedOrder && (selectedOrder.id === order.id || selectedOrder.orderNumber === order.orderNumber)) {
+        setSelectedOrder(null);
+      }
+      onShowToast(`Order #${order.orderNumber} deleted permanently.`, { type: 'success' });
+    } catch (err: any) {
+      onShowToast(err?.message || `Failed to delete Order #${order.orderNumber}.`, {
+        type: 'info',
+      });
+    } finally {
+      setDeletingOrderId(null);
+    }
+  };
 
   const handleOpenOrder = async (o: AdminOrderItem) => {
     setSelectedOrder(o);
@@ -587,14 +618,26 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
                     <td className="py-3 px-3">{getStatusBadge(o.status)}</td>
 
                     <td className="py-3 px-4 text-right">
-                      <button
-                        type="button"
-                        onClick={() => handleOpenOrder(o)}
-                        className="px-3 py-1 rounded-xl bg-[#faf7f9] border border-[#eedbe6] text-[#141219] hover:text-[#D30915] hover:border-[#D30915] text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        <Eye className="w-3.5 h-3.5" />
-                        <span>Details</span>
-                      </button>
+                      <div className="inline-flex items-center gap-1.5 justify-end">
+                        <button
+                          type="button"
+                          onClick={() => handleOpenOrder(o)}
+                          className="px-3 py-1 rounded-xl bg-[#faf7f9] border border-[#eedbe6] text-[#141219] hover:text-[#D30915] hover:border-[#D30915] text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Details</span>
+                        </button>
+                        <button
+                          type="button"
+                          disabled={deletingOrderId === o.id}
+                          onClick={() => void handleDeleteOrder(o)}
+                          title={`Delete Order #${o.orderNumber}`}
+                          className="px-2.5 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 hover:border-rose-300 text-xs font-bold transition-all inline-flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          <span>{deletingOrderId === o.id ? '...' : 'Delete'}</span>
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -906,6 +949,15 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
                       <span>Issue Refund</span>
                     </button>
                   )}
+                  <button
+                    type="button"
+                    disabled={deletingOrderId === selectedOrder.id}
+                    onClick={() => void handleDeleteOrder(selectedOrder)}
+                    className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>{deletingOrderId === selectedOrder.id ? 'Deleting...' : 'Delete Order'}</span>
+                  </button>
                 </div>
 
                 {/* Refund Form Drawer */}

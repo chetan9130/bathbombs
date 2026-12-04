@@ -168,6 +168,24 @@ export const cancelCustomerOrder = async (
   }
 };
 
+export const deleteOrder = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const id = String(req.params.id);
+    const deleted = await orderService.deleteOrder(id);
+    res.status(200).json({
+      status: 'success',
+      message: `Order #${deleted.orderNumber} deleted successfully`,
+      data: { id: deleted.id, orderNumber: deleted.orderNumber },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const orderController = {
   listOrders,
   getOrderById,
@@ -175,6 +193,7 @@ export const orderController = {
   createOrUpdateFulfillment,
   addOrderNote,
   processOrderRefund,
+  deleteOrder,
   getCustomerOrders,
   getCustomerOrderById,
   cancelCustomerOrder,

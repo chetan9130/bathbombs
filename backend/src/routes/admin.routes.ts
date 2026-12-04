@@ -1,6 +1,7 @@
 import { adminReviewController } from '../controllers/admin-review.controller';
 import { Router } from 'express';
 import { adminController } from '../controllers/admin.controller';
+import { orderController } from '../controllers/order.controller';
 import { authenticate } from '../middlewares/auth.middleware';
 import { requireRole } from '../middlewares/role.middleware';
 import { validateRequest } from '../middlewares/validate.middleware';
@@ -93,7 +94,7 @@ adminRouter.use((req, res, next) => {
       /^\/orders\/[^/]+\/refund(\/|$)/.test(req.path));
   const isDestructiveDelete =
     req.method === 'DELETE' &&
-    (/^\/(representatives|affiliates|appraisals)(\/|$)/.test(req.path));
+    (/^\/(representatives|affiliates|appraisals|orders)(\/|$)/.test(req.path));
 
   if (isAdminOnlyPath || isSensitiveMutation || isDestructiveDelete) {
     return requireRole(UserRole.ADMIN)(req, res, next);
@@ -947,6 +948,14 @@ adminRouter.post(
   validateRequest(processOrderRefundSchema),
   (req, res, next) => {
     adminController.processOrderRefund(req, res, next);
+  }
+);
+
+adminRouter.delete(
+  '/orders/:id',
+  validateRequest(orderIdParamSchema),
+  (req, res, next) => {
+    orderController.deleteOrder(req, res, next);
   }
 );
 

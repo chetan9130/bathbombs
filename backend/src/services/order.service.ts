@@ -864,6 +864,31 @@ export const cancelCustomerOrder = async (
   return getCustomerOrderById(order.id, userId);
 };
 
+export const deleteOrder = async (idOrNumber: string): Promise<{ id: string; orderNumber: string }> => {
+  const order = await prisma.orders.findFirst({
+    where: { OR: [{ id: idOrNumber }, { orderNumber: idOrNumber }] },
+    select: { id: true, orderNumber: true },
+  });
+
+  if (!order) {
+    throw new OrderServiceError(`Order '${idOrNumber}' not found`, 404);
+  }
+
+  await prisma.$transaction(async (tx) => {
+    await tx.coupon_usages.deleteMany({ where: { orderId: order.id } });
+    await tx.refund_records.deleteMany({ where: { orderId: order.id } });
+    await tx.payment_transactions.deleteMany({ where: { orderId: order.id } });
+    await tx.order_notes.deleteMany({ where: { orderId: order.id } });
+    await tx.order_fulfillments.deleteMany({ where: { orderId: order.id } });
+    await tx.commission_ledger.deleteMany({ where: { orderId: order.id } });
+    await tx.order_items.deleteMany({ where: { orderId: order.id } });
+    await tx.orders.delete({ where: { id: order.id } });
+  });
+
+  invalidateAnalyticsCache();
+  return order;
+};
+
 export const orderService = {
   listOrders,
   getOrderById,
@@ -871,6 +896,7 @@ export const orderService = {
   createOrUpdateFulfillment,
   addOrderNote,
   processOrderRefund,
+  deleteOrder,
   getCustomerOrders,
   getCustomerOrderById,
   cancelCustomerOrder,

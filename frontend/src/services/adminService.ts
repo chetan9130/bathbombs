@@ -2895,6 +2895,13 @@ export const adminService = {
     };
   },
 
+  async deleteOrder(id: string): Promise<void> {
+    await apiClient.delete(`/api/admin/orders/${encodeURIComponent(id)}`);
+    this._cachedOrders = this._cachedOrders.filter(
+      (o) => o.id !== id && o.orderNumber !== id
+    );
+  },
+
   /** Synchronous placeholder; customers come from the backend. */
   getCustomers(): AdminCustomerItem[] {
     return [];
