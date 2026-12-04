@@ -145,25 +145,71 @@ export const Checkout: React.FC<CheckoutProps> = ({
   const [marketingConsent, setMarketingConsent] = useState(false);
 
   // Saved addresses for logged-in / local state
-  const savedAddresses = useMemo(() => accountService.getSavedAddresses(), []);
+  const [savedAddresses, setSavedAddresses] = useState(() => accountService.getSavedAddresses());
+  const defaultSavedAddress = useMemo(
+    () => savedAddresses.find((a) => a.isDefault) || savedAddresses[0] || null,
+    [savedAddresses]
+  );
 
-  // Default to clean address entry form (no default saved address pre-selected)
-  const [isAddingNewAddress, setIsAddingNewAddress] = useState<boolean>(true);
+  // Pre-select default/most-recent saved address when available instead of forcing re-entry every order
+  const [isAddingNewAddress, setIsAddingNewAddress] = useState<boolean>(() => savedAddresses.length === 0);
 
-  const [selectedSavedId, setSelectedSavedId] = useState<string>('');
+  const [selectedSavedId, setSelectedSavedId] = useState<string>(() => defaultSavedAddress?.id || '');
 
-  // Shipping Form State with automatic user profile pre-population (no default saved address pre-fill)
+  // Shipping Form State pre-populated from default/recent saved address or user profile
   const [shippingForm, setShippingForm] = useState<ShippingAddress>(() => ({
-    fullName: user?.name || '',
+    fullName: defaultSavedAddress?.fullName || user?.name || '',
     email: user?.email || '',
-    phone: user?.mobile || user?.phone || '',
-    addressLine1: user?.addressLine1 || user?.address || '',
-    addressLine2: user?.addressLine2 || '',
-    city: user?.city || '',
-    state: user?.state || '',
-    zipCode: user?.zipCode || '',
-    country: user?.country || 'United States',
+    phone: defaultSavedAddress?.phone || user?.mobile || user?.phone || '',
+    addressLine1: defaultSavedAddress?.addressLine1 || user?.addressLine1 || user?.address || '',
+    addressLine2: defaultSavedAddress?.addressLine2 || user?.addressLine2 || '',
+    city: defaultSavedAddress?.city || user?.city || '',
+    state: defaultSavedAddress?.state || user?.state || '',
+    zipCode: defaultSavedAddress?.zipCode || user?.zipCode || '',
+    country: defaultSavedAddress?.country || user?.country || 'United States',
   }));
+
+  // If no local saved address exists for a signed-in user, pre-fill from their most recent order in PostgreSQL
+  useEffect(() => {
+    if (!user?.id || savedAddresses.length > 0) return;
+    let cancelled = false;
+    import('../services/orderService')
+      .then(({ orderService }) => orderService.fetchOrders())
+      .then((orders) => {
+        if (cancelled || !orders?.length) return;
+        const lastAddr = orders[0]?.shippingAddress;
+        if (!lastAddr?.addressLine1) return;
+        const recorded = accountService.recordOrderShippingAddress({
+          fullName: lastAddr.fullName || user.name || '',
+          phone: lastAddr.phone || '',
+          addressLine1: lastAddr.addressLine1,
+          addressLine2: lastAddr.addressLine2,
+          city: lastAddr.city || '',
+          state: lastAddr.state || '',
+          zipCode: lastAddr.zipCode || '',
+          country: lastAddr.country || 'United States',
+        });
+        setSavedAddresses(accountService.getSavedAddresses());
+        setSelectedSavedId(recorded.id);
+        setIsAddingNewAddress(false);
+        setShippingForm((prev) => ({
+          ...prev,
+          fullName: prev.fullName || recorded.fullName,
+          email: prev.email || user.email || '',
+          phone: prev.phone || recorded.phone,
+          addressLine1: prev.addressLine1 || recorded.addressLine1,
+          addressLine2: prev.addressLine2 || recorded.addressLine2 || '',
+          city: prev.city || recorded.city,
+          state: prev.state || recorded.state,
+          zipCode: prev.zipCode || recorded.zipCode,
+          country: prev.country || recorded.country || 'United States',
+        }));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, user?.name, user?.email, savedAddresses.length]);
 
   // Reactively auto-fill shipping fields if user authenticates or updates profile (no default saved address fallback)
   useEffect(() => {
