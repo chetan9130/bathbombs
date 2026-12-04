@@ -560,17 +560,23 @@ export async function exportCsvData(type: 'sales' | 'ledger' | 'affiliates'): Pr
       'Available At',
     ];
 
+    const csvCell = (raw: unknown): string => {
+      const str = String(raw ?? '');
+      const neutralized = /^[\s]*[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+      return `"${neutralized.replace(/"/g, '""')}"`;
+    };
+
     const rows = ledgers.map((l) => [
-      l.id,
-      `"${l.affiliate_profiles.username || l.affiliate_profiles.referralCode}"`,
-      `"${l.affiliate_profiles.users?.email || ''}"`,
-      `"${l.orders?.orderNumber || l.orderId}"`,
-      `"${l.orders?.users?.email || ''}"`,
+      csvCell(l.id),
+      csvCell(l.affiliate_profiles.username || l.affiliate_profiles.referralCode),
+      csvCell(l.affiliate_profiles.users?.email || ''),
+      csvCell(l.orders?.orderNumber || l.orderId),
+      csvCell(l.orders?.users?.email || ''),
       l.level,
       l.rate,
       l.commissionableBaseUsd,
       l.amountUsd,
-      l.status,
+      csvCell(l.status),
       l.createdAt.toISOString(),
       l.availableAt.toISOString(),
     ]);
@@ -597,15 +603,21 @@ export async function exportCsvData(type: 'sales' | 'ledger' | 'affiliates'): Pr
     'Created At',
   ];
 
+  const csvCell = (raw: unknown): string => {
+    const str = String(raw ?? '');
+    const neutralized = /^[\s]*[=+\-@\t\r]/.test(str) ? `'${str}` : str;
+    return `"${neutralized.replace(/"/g, '""')}"`;
+  };
+
   const rows = orders.map((o) => [
-    o.id,
-    `"${o.orderNumber}"`,
-    `"${o.users?.email || ''}"`,
+    csvCell(o.id),
+    csvCell(o.orderNumber),
+    csvCell(o.users?.email || ''),
     o.subtotal,
     o.discountAmount,
     o.totalAmount,
-    o.currency,
-    o.paymentStatus,
+    csvCell(o.currency),
+    csvCell(o.paymentStatus),
     o.createdAt.toISOString(),
   ]);
 

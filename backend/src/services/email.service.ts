@@ -184,8 +184,8 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
     const itemsRowsHtml = order.order_items
       .map((item) => {
         const options = [
-          item.selectedRingSize ? `Size: ${item.selectedRingSize}` : '',
-          item.customNote ? `Surprise Note: ${item.customNote}` : '',
+          item.selectedRingSize ? `Size: ${escapeHtml(item.selectedRingSize)}` : '',
+          item.customNote ? `Surprise Note: ${escapeHtml(item.customNote)}` : '',
         ]
           .filter(Boolean)
           .join(' • ');
@@ -193,7 +193,7 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
         return `
           <tr style="border-bottom: 1px solid #f1e4ec;">
             <td style="padding: 12px 8px; font-size: 13px; color: #141219;">
-              <strong>${item.productName}</strong>
+              <strong>${escapeHtml(item.productName)}</strong>
               ${options ? `<div style="font-size: 11px; color: #716d77; margin-top: 3px;">${options}</div>` : ''}
             </td>
             <td style="padding: 12px 8px; font-size: 13px; color: #141219; text-align: center;">${item.quantity}</td>
@@ -206,10 +206,10 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
       .join('');
 
     const formattedAddress = [
-      shipping.addressLine1,
-      shipping.addressLine2,
-      shipping.city ? `${shipping.city}, ${shipping.state || ''} ${shipping.zipCode || ''}` : '',
-      shipping.country || 'USA',
+      shipping.addressLine1 ? escapeHtml(shipping.addressLine1) : '',
+      shipping.addressLine2 ? escapeHtml(shipping.addressLine2) : '',
+      shipping.city ? `${escapeHtml(shipping.city)}, ${escapeHtml(shipping.state || '')} ${escapeHtml(shipping.zipCode || '')}` : '',
+      escapeHtml(shipping.country || 'USA'),
     ]
       .filter(Boolean)
       .join('<br />');
@@ -243,7 +243,7 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
               <div style="background-color: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;">
                 <h2 style="color: #D30915; margin: 0; font-size: 18px; font-weight: 800;">✨ Order Confirmed!</h2>
                 <p style="margin: 4px 0 0 0; font-size: 13px; color: #716d77;">
-                  Thank you for shopping with us, <strong>${customerName}</strong>! We've received your order and our candle makers are preparing your surprise package.
+                  Thank you for shopping with us, <strong>${escapeHtml(customerName)}</strong>! We've received your order and our candle makers are preparing your surprise package.
                 </p>
               </div>
 
@@ -309,7 +309,7 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
               <div style="background-color: #faf7f9; border: 1px solid #eddde7; border-radius: 12px; padding: 14px 18px; margin-bottom: 24px;">
                 <h4 style="margin: 0 0 6px 0; font-size: 12px; text-transform: uppercase; color: #716d77; letter-spacing: 0.5px;">Shipping Address</h4>
                 <div style="font-size: 13px; line-height: 1.5; color: #141219;">
-                  <strong>${customerName}</strong><br />
+                  <strong>${escapeHtml(customerName)}</strong><br />
                   ${formattedAddress}
                 </div>
               </div>
@@ -408,9 +408,9 @@ export const sendAdminNewOrderAlertEmail = async (orderId: string): Promise<bool
     const itemsRowsHtml = order.order_items
       .map((item) => {
         const details = [
-          item.sku ? `SKU: ${item.sku}` : '',
-          item.selectedRingSize ? `Size: ${item.selectedRingSize}` : '',
-          item.customNote ? `Note: ${item.customNote}` : '',
+          item.sku ? `SKU: ${escapeHtml(item.sku)}` : '',
+          item.selectedRingSize ? `Size: ${escapeHtml(item.selectedRingSize)}` : '',
+          item.customNote ? `Note: ${escapeHtml(item.customNote)}` : '',
         ]
           .filter(Boolean)
           .join(' • ');
@@ -418,7 +418,7 @@ export const sendAdminNewOrderAlertEmail = async (orderId: string): Promise<bool
         return `
           <tr style="border-bottom: 1px solid #f1e4ec;">
             <td style="padding: 10px 8px; font-size: 13px; color: #141219;">
-              <strong>${item.productName}</strong>
+              <strong>${escapeHtml(item.productName)}</strong>
               ${details ? `<div style="font-size: 11px; color: #716d77; margin-top: 2px;">${details}</div>` : ''}
             </td>
             <td style="padding: 10px 8px; font-size: 13px; color: #141219; text-align: center;">${item.quantity}</td>
@@ -431,10 +431,10 @@ export const sendAdminNewOrderAlertEmail = async (orderId: string): Promise<bool
       .join('');
 
     const formattedAddress = [
-      shipping.addressLine1,
-      shipping.addressLine2,
-      shipping.city ? `${shipping.city}, ${shipping.state || ''} ${shipping.zipCode || ''}` : '',
-      shipping.country || 'USA',
+      shipping.addressLine1 ? escapeHtml(shipping.addressLine1) : '',
+      shipping.addressLine2 ? escapeHtml(shipping.addressLine2) : '',
+      shipping.city ? `${escapeHtml(shipping.city)}, ${escapeHtml(shipping.state || '')} ${escapeHtml(shipping.zipCode || '')}` : '',
+      escapeHtml(shipping.country || 'USA'),
     ]
       .filter(Boolean)
       .join(', ');
@@ -496,11 +496,11 @@ export const sendAdminNewOrderAlertEmail = async (orderId: string): Promise<bool
             <td style="padding: 24px;">
               <h3 style="margin: 0 0 12px 0; font-size: 13px; text-transform: uppercase; color: #64748b; font-weight: 800; letter-spacing: 0.5px;">Customer & Shipping Details</h3>
               <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; font-size: 13px; line-height: 1.6; color: #1e293b;">
-                <div><strong>Customer Name:</strong> ${customerName}</div>
-                <div><strong>Email:</strong> <a href="mailto:${customerEmail}" style="color: #2563eb; text-decoration: none;">${customerEmail}</a></div>
-                ${shipping.phone ? `<div><strong>Phone:</strong> ${shipping.phone}</div>` : ''}
+                <div><strong>Customer Name:</strong> ${escapeHtml(customerName)}</div>
+                <div><strong>Email:</strong> <a href="mailto:${encodeURIComponent(customerEmail)}" style="color: #2563eb; text-decoration: none;">${escapeHtml(customerEmail)}</a></div>
+                ${shipping.phone ? `<div><strong>Phone:</strong> ${escapeHtml(shipping.phone)}</div>` : ''}
                 <div><strong>Shipping Address:</strong> ${formattedAddress || 'Domestic USA Shipping'}</div>
-                ${order.customerNote ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1;"><strong>Customer Instructions:</strong> <em>${order.customerNote}</em></div>` : ''}
+                ${order.customerNote ? `<div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #cbd5e1;"><strong>Customer Instructions:</strong> <em>${escapeHtml(order.customerNote)}</em></div>` : ''}
               </div>
 
               <!-- Item Manifest -->

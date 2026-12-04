@@ -418,17 +418,23 @@ export const markOrderPaid = async (session: Stripe.Checkout.Session): Promise<v
 
     for (const item of order.order_items) {
       if (!item.productId) continue;
-      const product = await tx.products.update({
-        where: { id: item.productId },
+      const updated = await tx.products.updateMany({
+        where: { id: item.productId, stock: { gte: item.quantity } },
         data: { stock: { decrement: item.quantity } },
       });
+      if (updated.count === 0) {
+        console.warn(`[payments] Insufficient stock on Stripe order ${order.orderNumber} for product ${item.productId}; clamping stock to 0.`);
+        await tx.products.update({ where: { id: item.productId }, data: { stock: 0 } });
+      }
+      const product = await tx.products.findUnique({ where: { id: item.productId }, select: { stock: true } });
+      const newStock = product?.stock ?? 0;
       await tx.inventory_logs.create({
         data: {
           id: crypto.randomUUID(),
           productId: item.productId,
           changeQty: -item.quantity,
-          previousQty: product.stock + item.quantity,
-          newQty: product.stock,
+          previousQty: newStock + item.quantity,
+          newQty: newStock,
           reason: `Order ${order.orderNumber} paid`,
         },
       });

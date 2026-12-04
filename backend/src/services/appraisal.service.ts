@@ -756,7 +756,7 @@ export async function submitCustomerAppraisal(data: SubmitCustomerAppraisalDTO):
           const savedPath = await saveBase64Image(img);
           images.push(savedPath);
         } catch {
-          images.push(img);
+          // Reject invalid/oversized base64 images rather than storing raw payloads in DB
         }
       } else {
         images.push(img.trim());

@@ -322,13 +322,15 @@ export const subscribe = async (req: Request, res: Response, next: NextFunction)
     const { planId, sessionId } = req.body;
     let isVerifiedPayment = userRole === 'ADMIN';
 
+    let redeemedSessionKey: string | null = null;
     if (!isVerifiedPayment && typeof sessionId === 'string' && sessionId.trim().length > 0) {
+      const cleanSessionId = sessionId.trim();
       try {
         const Stripe = (await import('stripe')).default;
         const { config } = await import('../config/env');
         if (config.stripeSecretKey) {
           const stripe = new Stripe(config.stripeSecretKey);
-          const session = await stripe.checkout.sessions.retrieve(sessionId.trim());
+          const session = await stripe.checkout.sessions.retrieve(cleanSessionId);
           if (
             session &&
             session.payment_status === 'paid' &&
@@ -336,7 +338,32 @@ export const subscribe = async (req: Request, res: Response, next: NextFunction)
             session.metadata?.type === 'membership' &&
             session.metadata?.planId === planId
           ) {
-            isVerifiedPayment = true;
+            const { prisma } = await import('../lib/prisma');
+            const crypto = await import('crypto');
+            const key = `redeemed-membership-session-${cleanSessionId}`;
+            try {
+              await prisma.cms_pages.create({
+                data: {
+                  id: crypto.randomUUID(),
+                  slug: key,
+                  title: 'Redeemed Membership Session',
+                  content: JSON.stringify({ userId, planId, redeemedAt: new Date().toISOString() }),
+                  isPublished: false,
+                  updatedAt: new Date(),
+                },
+              });
+              redeemedSessionKey = key;
+              isVerifiedPayment = true;
+            } catch (dupErr: any) {
+              if (dupErr?.code === 'P2002') {
+                res.status(409).json({
+                  status: 'error',
+                  message: 'This payment session has already been redeemed.',
+                });
+                return;
+              }
+              throw dupErr;
+            }
           }
         }
       } catch {
@@ -352,12 +379,20 @@ export const subscribe = async (req: Request, res: Response, next: NextFunction)
       return;
     }
 
-    const membership = await membershipService.assignMembership(userId, planId, 'ACTIVE');
-    res.status(200).json({
-      status: 'success',
-      message: 'Subscribed to membership plan successfully',
-      data: { membership },
-    });
+    try {
+      const membership = await membershipService.assignMembership(userId, planId, 'ACTIVE');
+      res.status(200).json({
+        status: 'success',
+        message: 'Subscribed to membership plan successfully',
+        data: { membership },
+      });
+    } catch (assignErr) {
+      if (redeemedSessionKey) {
+        const { prisma } = await import('../lib/prisma');
+        await prisma.cms_pages.deleteMany({ where: { slug: redeemedSessionKey } }).catch(() => {});
+      }
+      throw assignErr;
+    }
   } catch (error) {
     next(error);
   }

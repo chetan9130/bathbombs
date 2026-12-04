@@ -89,7 +89,7 @@ adminRouter.use((req, res, next) => {
   const isAdminOnlyPath = /^\/(settings|store-settings|system-settings|staff)(\/|$)/.test(req.path);
   const isSensitiveMutation =
     req.method !== 'GET' &&
-    (/^\/(users|commission|memberships\/pricing|storefront\/reset|appraisals\/clear|appraisals\/reset)(\/|$)/.test(req.path) ||
+    (/^\/(users|commission|memberships|representatives|discounts|storefront\/reset|appraisals\/clear|appraisals\/reset)(\/|$)/.test(req.path) ||
       /^\/orders\/[^/]+\/refund(\/|$)/.test(req.path));
   const isDestructiveDelete =
     req.method === 'DELETE' &&

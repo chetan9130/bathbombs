@@ -12,17 +12,39 @@ import {
   listAppraisalsQuerySchema,
 } from '../validation/appraisal.validation';
 
+import fs from 'fs';
+import { hasValidImageMagicBytes } from '../middlewares/upload.middleware';
+
 const handleMulterUpload = (req: any, res: any, next: any) => {
   if (req.is('multipart/form-data')) {
-    uploadImageMiddleware.any()(req, res, (err) => {
+    uploadImageMiddleware.any()(req, res, async (err) => {
       if (err) return next(err);
       if (req.files && Array.isArray(req.files) && req.files.length > 0) {
-        const uploadedUrls = req.files.map((f: any) => `/uploads/${f.filename}`);
+        const validUrls: string[] = [];
+        for (const f of req.files as Express.Multer.File[]) {
+          try {
+            const fd = await fs.promises.open(f.path, 'r');
+            const header = Buffer.alloc(12);
+            await fd.read(header, 0, 12, 0);
+            await fd.close();
+            if (!hasValidImageMagicBytes(header)) {
+              await fs.promises.unlink(f.path).catch(() => {});
+              return res.status(400).json({
+                status: 'error',
+                message: 'Uploaded file content does not match a valid JPG, PNG, WebP, or GIF image.',
+              });
+            }
+            validUrls.push(`/uploads/${f.filename}`);
+          } catch {
+            await fs.promises.unlink(f.path).catch(() => {});
+            return res.status(400).json({ status: 'error', message: 'Invalid uploaded image file.' });
+          }
+        }
         if (!req.body.images) req.body.images = [];
         if (Array.isArray(req.body.images)) {
-          req.body.images.push(...uploadedUrls);
+          req.body.images.push(...validUrls);
         } else {
-          req.body.images = [req.body.images, ...uploadedUrls];
+          req.body.images = [req.body.images, ...validUrls];
         }
         if (!req.body.photoPreviews) req.body.photoPreviews = req.body.images;
       }
@@ -66,5 +88,5 @@ appraisalRouter.get('/:code', appraisalLookupLimiter, validateRequest(lookupAppr
 /**
  * Customer Appraisal Submission from Storefront (/appraise-your-jewelry)
  */
-appraisalRouter.post('/submit', handleMulterUpload, validateRequest(submitCustomerAppraisalSchema), appraisalController.submitCustomerAppraisal);
-appraisalRouter.post('/', handleMulterUpload, validateRequest(submitCustomerAppraisalSchema), appraisalController.submitCustomerAppraisal);
+appraisalRouter.post('/submit', appraisalLookupLimiter, handleMulterUpload, validateRequest(submitCustomerAppraisalSchema), appraisalController.submitCustomerAppraisal);
+appraisalRouter.post('/', appraisalLookupLimiter, handleMulterUpload, validateRequest(submitCustomerAppraisalSchema), appraisalController.submitCustomerAppraisal);

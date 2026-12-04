@@ -7,8 +7,20 @@ import {
   UpdateCartItemDTO,
 } from '../types/cart.types';
 
-// Module-level closure state for guest carts
+// Bounded module-level store for guest carts (oldest-entry eviction prevents heap exhaustion)
+const MAX_GUEST_CARTS = 2000;
 const guestCarts = new Map<string, CartItemDTO[]>();
+const setGuestCart = (cartId: string, items: CartItemDTO[]) => {
+  if (items.length === 0) {
+    guestCarts.delete(cartId);
+    return;
+  }
+  if (!guestCarts.has(cartId) && guestCarts.size >= MAX_GUEST_CARTS) {
+    const oldestKey = guestCarts.keys().next().value;
+    if (oldestKey !== undefined) guestCarts.delete(oldestKey);
+  }
+  guestCarts.set(cartId, items);
+};
 
 export const calculateCartSummary = (
   cartId: string,
@@ -207,7 +219,7 @@ export const addToCart = async (
     items.push(newItem);
   }
 
-  guestCarts.set(cartId, items);
+  setGuestCart(cartId, items);
   return calculateCartSummary(cartId, null, items);
 };
 
@@ -263,7 +275,7 @@ export const updateCartItem = async (
     });
   }
 
-  guestCarts.set(cartId, items);
+  setGuestCart(cartId, items);
   return calculateCartSummary(cartId, null, items);
 };
 
@@ -286,7 +298,7 @@ export const removeCartItem = async (
 
   const cartId = guestCartId || 'guest-session';
   const items = (guestCarts.get(cartId) || []).filter((i) => i.id !== itemId);
-  guestCarts.set(cartId, items);
+  setGuestCart(cartId, items);
   return calculateCartSummary(cartId, null, items);
 };
 
@@ -304,7 +316,7 @@ export const clearCart = async (userId?: string, guestCartId?: string): Promise<
   }
 
   const cartId = guestCartId || 'guest-session';
-  guestCarts.set(cartId, []);
+  guestCarts.delete(cartId);
   return calculateCartSummary(cartId, null, []);
 };
 
