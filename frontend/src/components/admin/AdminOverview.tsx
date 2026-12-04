@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   DollarSign,
   ShoppingBag,
@@ -89,12 +89,16 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
     [collections]
   );
 
-  const liveOrderRevenue = useMemo(
-    () => orders.reduce((acc, o) => acc + (o.total || 0), 0),
+  const activeOrders = useMemo(
+    () => orders.filter((o) => String(o.status || '').toLowerCase() !== 'cancelled'),
     [orders]
   );
+  const liveOrderRevenue = useMemo(
+    () => activeOrders.reduce((acc, o) => acc + (o.total || 0), 0),
+    [activeOrders]
+  );
   const totalOrders = orders.length > 0 ? orders.length : kpis.totalOrders;
-  const grossRevenue = orders.length > 0 && liveOrderRevenue > 0 ? liveOrderRevenue : kpis.grossRevenue;
+  const grossRevenue = orders.length > 0 ? liveOrderRevenue : kpis.grossRevenue;
   const processingOrders = useMemo(
     () => orders.filter((o) => o.status === 'processing').length,
     [orders]
@@ -140,27 +144,173 @@ export const AdminOverview: React.FC<AdminOverviewProps> = ({
         : kpis.activeMemberships,
     [memberships, kpis.activeMemberships]
   );
-  const mrr = activeMemberships > 0 ? activeMemberships * 14.99 : kpis.monthlyRecurringRevenue;
+  const mrr = activeMemberships > 0 ? activeMemberships * 19.99 : kpis.monthlyRecurringRevenue;
 
-  const appraisalSubmissions = appraisalService.getAllSubmissions();
-  const pendingAppraisals = appraisalSubmissions.filter((s) => s.status === 'pending').length;
-  const totalCertificates = appraisalService.getAllAppraisals().length;
+  const [appraisalCounts, setAppraisalCounts] = useState(() => {
+    const subs = appraisalService.getAllSubmissions();
+    return {
+      totalCertificates: appraisalService.getAllAppraisals().length,
+      totalSubmissions: subs.length,
+      pendingAppraisals: subs.filter((s) => s.status === 'pending').length,
+    };
+  });
 
-  const hasSales = grossRevenue > 0 && totalOrders > 0;
+  useEffect(() => {
+    let active = true;
+    Promise.allSettled([
+      appraisalService.fetchAdminAppraisals({ limit: 50 }),
+      appraisalService.fetchAdminSubmissions({ limit: 50 }),
+    ]).then(([certsRes, subsRes]) => {
+      if (!active) return;
+      const certs = certsRes.status === 'fulfilled' ? certsRes.value.appraisals : appraisalService.getAllAppraisals();
+      const subs = subsRes.status === 'fulfilled'
+        ? subsRes.value
+        : (certsRes.status === 'fulfilled' ? certsRes.value.submissions : appraisalService.getAllSubmissions());
+      setAppraisalCounts({
+        totalCertificates: certs.length,
+        totalSubmissions: subs.length,
+        pendingAppraisals: subs.filter((s) => s.status === 'pending').length,
+      });
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
-  const chartData = useMemo(() => {
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    if (!hasSales) {
-      return days.map((day) => ({ day, sales: 0, orders: 0, height: '4px' }));
+  const { totalCertificates, totalSubmissions, pendingAppraisals } = appraisalCounts;
+
+  const { chartData, peakLabel, hasPeriodSales } = useMemo(() => {
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    if (activeChartPeriod === '7d') {
+      const buckets: Array<{ key: string; label: string; sales: number; orders: number }> = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(startOfToday);
+        d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+        const label = d.toLocaleDateString('en-US', { weekday: 'short' });
+        buckets.push({ key, label, sales: 0, orders: 0 });
+      }
+      const map = new Map(buckets.map((b) => [b.key, b]));
+      for (const o of activeOrders) {
+        if (!o.createdAt) continue;
+        const od = new Date(o.createdAt);
+        if (isNaN(od.getTime())) continue;
+        const key = `${od.getFullYear()}-${od.getMonth()}-${od.getDate()}`;
+        const b = map.get(key);
+        if (b) {
+          b.sales += Number(o.total || 0);
+          b.orders += 1;
+        }
+      }
+      const maxSales = Math.max(...buckets.map((b) => b.sales), 0);
+      const peak = buckets.reduce((best, cur) => (cur.sales > best.sales ? cur : best), buckets[0]);
+      return {
+        hasPeriodSales: maxSales > 0,
+        peakLabel: maxSales > 0 ? `Peak day: ${peak.label} ($${peak.sales.toFixed(2)})` : 'No sales in last 7 days',
+        chartData: buckets.map((b) => ({
+          day: b.label,
+          sales: b.sales,
+          orders: b.orders,
+          height: maxSales > 0 && b.sales > 0 ? `${Math.max(12, Math.round((b.sales / maxSales) * 100))}%` : '4px',
+        })),
+      };
     }
-    const avgDaily = grossRevenue / 7;
-    return days.map((day) => ({
-      day,
-      sales: avgDaily,
-      orders: Math.max(1, Math.round(totalOrders / 7)),
-      height: '50%',
-    }));
-  }, [hasSales, grossRevenue, totalOrders]);
+
+    // 30d: 6 buckets of 5 days each
+    const buckets: Array<{ start: number; end: number; label: string; sales: number; orders: number }> = [];
+    for (let i = 5; i >= 0; i--) {
+      const end = new Date(startOfToday);
+      end.setDate(end.getDate() - i * 5 + 1);
+      const start = new Date(end);
+      start.setDate(start.getDate() - 5);
+      const label = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      buckets.push({ start: start.getTime(), end: end.getTime(), label, sales: 0, orders: 0 });
+    }
+    for (const o of activeOrders) {
+      if (!o.createdAt) continue;
+      const ts = new Date(o.createdAt).getTime();
+      if (isNaN(ts)) continue;
+      const b = buckets.find((bk) => ts >= bk.start && ts < bk.end);
+      if (b) {
+        b.sales += Number(o.total || 0);
+        b.orders += 1;
+      }
+    }
+    const maxSales = Math.max(...buckets.map((b) => b.sales), 0);
+    const peak = buckets.reduce((best, cur) => (cur.sales > best.sales ? cur : best), buckets[0]);
+    return {
+      hasPeriodSales: maxSales > 0,
+      peakLabel: maxSales > 0 ? `Peak window: ${peak.label} ($${peak.sales.toFixed(2)})` : 'No sales in last 30 days',
+      chartData: buckets.map((b) => ({
+        day: b.label,
+        sales: b.sales,
+        orders: b.orders,
+        height: maxSales > 0 && b.sales > 0 ? `${Math.max(12, Math.round((b.sales / maxSales) * 100))}%` : '4px',
+      })),
+    };
+  }, [activeOrders, activeChartPeriod]);
+
+  // Synthesize live audit activity from real orders, representatives, and commissions when no explicit feed is provided
+  const liveActivities = useMemo<AdminActivityItem[]>(() => {
+    if (activities.length > 0) return activities;
+    const derived: Array<AdminActivityItem & { sortTime: number }> = [];
+
+    for (const o of orders.slice(0, 8)) {
+      const ts = o.createdAt ? new Date(o.createdAt).getTime() : 0;
+      const orderNum = 'orderNumber' in o && o.orderNumber ? o.orderNumber : o.id.slice(0, 8);
+      const customer =
+        'customerName' in o && o.customerName
+          ? o.customerName
+          : 'shippingAddress' in o && o.shippingAddress?.fullName
+          ? o.shippingAddress.fullName
+          : 'Customer';
+      derived.push({
+        id: `ord-${o.id}`,
+        type: 'order',
+        badge: String(o.status || 'order').toUpperCase(),
+        badgeColor: o.status === 'delivered' ? 'bg-emerald-50 text-emerald-700' : o.status === 'cancelled' ? 'bg-rose-50 text-rose-700' : 'bg-blue-50 text-blue-700',
+        title: `Order #${orderNum} — $${Number(o.total || 0).toFixed(2)}`,
+        description: `${customer} · Status: ${o.status}`,
+        timestamp: ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : 'Recent',
+        sortTime: ts,
+      });
+    }
+
+    for (const r of representatives.slice(0, 5)) {
+      const ts = r.joinDate ? new Date(r.joinDate).getTime() : 0;
+      derived.push({
+        id: `rep-${r.id}`,
+        type: 'rep_signup',
+        badge: r.approvalStatus === 'pending' ? 'PENDING REP' : 'AFFILIATE',
+        badgeColor: r.approvalStatus === 'pending' ? 'bg-amber-50 text-amber-700' : 'bg-purple-50 text-purple-700',
+        title: `Representative @${r.repUsername || r.name}`,
+        description: `${r.email} · ${r.approvalStatus}`,
+        timestamp: ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Recent',
+        sortTime: ts,
+      });
+    }
+
+    for (const c of commissions.slice(0, 5)) {
+      const ts = c.date ? new Date(c.date).getTime() : 0;
+      derived.push({
+        id: `com-${c.id}`,
+        type: 'commission_payout',
+        badge: 'COMMISSION',
+        badgeColor: 'bg-rose-50 text-rose-700',
+        title: `$${Number(c.commissionAmount || 0).toFixed(2)} Commission (${c.status})`,
+        description: `${c.repName || c.repUsername || 'Rep'} · Order #${c.orderId}`,
+        timestamp: ts ? new Date(ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : 'Recent',
+        sortTime: ts,
+      });
+    }
+
+    return derived
+      .sort((a, b) => b.sortTime - a.sortTime)
+      .slice(0, 10)
+      .map(({ sortTime: _t, ...item }) => item);
+  }, [activities, orders, representatives, commissions]);
 
 function downloadSummaryCsv(filename: string, rows: (string | number)[][], headers: string[]) {
   const escapeCell = (val: string | number) => {
@@ -374,7 +524,7 @@ function downloadSummaryCsv(filename: string, rows: (string | number)[][], heade
             <div className="truncate">
               <span className="text-xs font-bold text-[#716d77] block truncate">Appraisals</span>
               <span className="text-lg sm:text-xl font-black text-[#141219] group-hover:text-[#D30915] leading-tight block">
-                {totalCertificates + appraisalSubmissions.length}
+                {totalCertificates + totalSubmissions}
               </span>
               <span className="text-[11px] text-indigo-700 font-bold block truncate mt-0.5">
                 {pendingAppraisals > 0 ? `${pendingAppraisals} Review` : `${totalCertificates} Verified`}
@@ -529,8 +679,8 @@ function downloadSummaryCsv(filename: string, rows: (string | number)[][], heade
             <div className="h-56 flex items-end justify-between gap-2 sm:gap-4 px-2 pb-2 border-b border-gray-100">
               {chartData.map((item) => (
                 <div key={item.day} className="flex-1 flex flex-col items-center gap-2 h-full justify-end group">
-                  <span className="text-[10px] font-bold text-[#716d77] opacity-0 group-hover:opacity-100 transition-opacity">
-                    ${(item.sales / 1000).toFixed(1)}k
+                  <span className="text-[10px] font-bold text-[#716d77] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                    ${item.sales.toFixed(0)} ({item.orders})
                   </span>
                   <div className="w-full max-w-[42px] bg-[#fff1f2] group-hover:bg-[#D30915]/20 rounded-t-lg relative flex items-end transition-all h-full">
                     <div
@@ -550,7 +700,7 @@ function downloadSummaryCsv(filename: string, rows: (string | number)[][], heade
               <span>Completed Orders</span>
             </div>
             <span className="font-bold text-[#141219]">
-              {hasSales ? 'Peak day: Saturday' : 'No sales recorded yet'}
+              {hasPeriodSales ? peakLabel : peakLabel}
             </span>
           </div>
         </div>
@@ -570,12 +720,12 @@ function downloadSummaryCsv(filename: string, rows: (string | number)[][], heade
           </div>
 
           <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
-            {activities.length === 0 ? (
+            {liveActivities.length === 0 ? (
               <div className="py-8 text-center text-xs text-[#8a858f] font-medium">
                 No recent activity yet
               </div>
             ) : (
-              activities.map((act) => (
+              liveActivities.map((act) => (
                 <div
                   key={act.id}
                   className="p-3 rounded-xl bg-[#faf7f9] border border-[#f2e6ee] hover:bg-white hover:border-[#eedbe6] transition-all space-y-1 text-xs"
