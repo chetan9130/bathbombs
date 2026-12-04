@@ -60,11 +60,26 @@ interface SendMailOptions {
  * 2. Falls back to Nodemailer SMTP if SMTP host/user/pass are configured.
  * 3. Falls back to safe simulation logging if no credentials are configured.
  */
+const maskEmailForLogs = (email: string): string => {
+  const [local, domain] = String(email || '').split('@');
+  if (!domain) return '***';
+  return `${local.slice(0, 2)}***@${domain}`;
+};
+
+export const escapeHtml = (value: unknown): string =>
+  String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+
 export const dispatchMail = async (
   options: SendMailOptions
 ): Promise<{ success: boolean; provider: string; messageId?: string }> => {
   const fromAddress = config.smtp.from || 'support@ilovesurprises.com';
   const fromFormatted = `"I Love Surprises" <${fromAddress}>`;
+  const maskedTo = maskEmailForLogs(options.to);
 
   // 1. Prioritize Resend API
   const resend = getResendClient();
@@ -81,7 +96,7 @@ export const dispatchMail = async (
       if (response.error) {
         console.error('[email:resend] API error response:', response.error);
       } else {
-        console.log(`[email:resend] Successfully sent email to ${options.to} (ID: ${response.data?.id})`);
+        console.log(`[email:resend] Successfully sent email to ${maskedTo} (ID: ${response.data?.id})`);
         return { success: true, provider: 'resend', messageId: response.data?.id };
       }
     } catch (err: any) {
@@ -100,7 +115,7 @@ export const dispatchMail = async (
         html: options.html,
         text: options.text,
       });
-      console.log(`[email:smtp] Successfully delivered email to ${options.to} (ID: ${info.messageId})`);
+      console.log(`[email:smtp] Successfully delivered email to ${maskedTo} (ID: ${info.messageId})`);
       return { success: true, provider: 'smtp', messageId: info.messageId };
     } catch (err: any) {
       console.error('[email:smtp] Send failure:', err?.message);
@@ -108,7 +123,7 @@ export const dispatchMail = async (
   }
 
   // 3. Fallback: Log simulation in development or unconfigured environment
-  console.log(`[email:simulation] Dispatch to: ${options.to} | Subject: "${options.subject}"`);
+  console.log(`[email:simulation] Dispatch to: ${maskedTo} | Subject: "${options.subject}"`);
   return { success: true, provider: 'simulation' };
 };
 

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef } from 'react';
+import { sanitizeHtml } from '../../utils/sanitizeHtml';
 import {
   Search,
   Plus,
@@ -1266,9 +1267,11 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                           <div
                             className="prose prose-xs max-w-none [&_h3]:font-bold [&_h3]:text-sm [&_ul]:list-disc [&_ul]:pl-4"
                             dangerouslySetInnerHTML={{
-                              __html: isDescriptionDirty
-                                ? descriptionTextToHtml(formDescription)
-                                : originalDescription,
+                              __html: sanitizeHtml(
+                                isDescriptionDirty
+                                  ? descriptionTextToHtml(formDescription)
+                                  : originalDescription
+                              ),
                             }}
                           />
                         ) : (

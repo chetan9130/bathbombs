@@ -23,13 +23,17 @@ export const createApp = (): Application => {
       const allowedOrigins = [
         'https://ilovesurprises.com',
         'https://www.ilovesurprises.com',
-        'http://177.7.41.135',
         'https://177.7.41.135',
-        'http://localhost:5173',
-        'http://localhost:3000',
-        'http://localhost:4173',
-        'http://127.0.0.1:5173',
-        'http://127.0.0.1:3000',
+        ...(process.env.NODE_ENV !== 'production'
+          ? [
+              'http://177.7.41.135',
+              'http://localhost:5173',
+              'http://localhost:3000',
+              'http://localhost:4173',
+              'http://127.0.0.1:5173',
+              'http://127.0.0.1:3000',
+            ]
+          : []),
       ];
       const isExactAllowed = allowedOrigins.includes(origin);
       const isLocalDevLoopback =

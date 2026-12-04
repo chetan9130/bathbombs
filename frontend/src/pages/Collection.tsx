@@ -8,6 +8,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 import { useProductsByCollection } from '../hooks/useProducts';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import { deduplicateProducts } from '../utils/productUtils';
 import { getCategoryDefaultImage } from '../services/productService';
 import { ProductCard } from '../components/products/ProductCard';
@@ -267,7 +268,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
                   className={`text-xs sm:text-sm text-[#55505a] leading-relaxed transition-all duration-300 font-medium ${
                     !isDescriptionExpanded && hasLongDescription ? 'max-h-[85px] overflow-hidden' : ''
                   }`}
-                  dangerouslySetInnerHTML={{ __html: collection.bodyHtml }}
+                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(collection.bodyHtml) }}
                 />
 
                 {hasLongDescription && (

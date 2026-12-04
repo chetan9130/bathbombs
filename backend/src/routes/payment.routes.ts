@@ -11,6 +11,7 @@ export const paymentRouter = Router();
 
 paymentRouter.post(
   '/validate-coupon',
+  checkoutLimiter,
   optionalAuthenticate,
   validateRequest(validateCouponSchema),
   paymentController.validateCoupon

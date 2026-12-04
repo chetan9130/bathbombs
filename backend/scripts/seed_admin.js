@@ -4,10 +4,15 @@ const { PrismaClient } = require('@prisma/client');
 
 const prisma = new PrismaClient();
 
-const ADMIN_EMAIL = 'ilovesurprisedotcom@gmail.com';
-const ADMIN_PASSWORD = 'Dreambig1979$!';
-const PRIMARY_ADMIN_FIRST_NAME = 'Osagie';
-const PRIMARY_ADMIN_LAST_NAME = 'Enahio';
+const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL || process.env.ADMIN_EMAIL;
+const ADMIN_PASSWORD = process.env.SEED_ADMIN_PASSWORD;
+const PRIMARY_ADMIN_FIRST_NAME = process.env.SEED_ADMIN_FIRST_NAME || 'Admin';
+const PRIMARY_ADMIN_LAST_NAME = process.env.SEED_ADMIN_LAST_NAME || 'User';
+
+if (!ADMIN_EMAIL || !ADMIN_PASSWORD) {
+  console.error('ERROR: Set SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD environment variables before running seed_admin.js');
+  process.exit(1);
+}
 
 async function seedAdmin() {
   console.log(`Starting admin seed for: ${ADMIN_EMAIL}`);

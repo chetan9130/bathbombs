@@ -219,11 +219,14 @@ export const updateCartItem = async (
 ): Promise<CartSummaryDTO> => {
   if (userId) {
     try {
+      const dbCart = await prisma.carts.findUnique({ where: { userId } });
+      if (!dbCart) return getCart(userId);
+
       if (data.quantity !== undefined && data.quantity <= 0) {
-        await prisma.cart_items.delete({ where: { id: itemId } });
+        await prisma.cart_items.deleteMany({ where: { id: itemId, cartId: dbCart.id } });
       } else {
-        await prisma.cart_items.update({
-          where: { id: itemId },
+        await prisma.cart_items.updateMany({
+          where: { id: itemId, cartId: dbCart.id },
           data: {
             ...(data.quantity !== undefined && { quantity: data.quantity }),
             ...(data.selectedRingSize !== undefined && { selectedRingSize: data.selectedRingSize }),
@@ -271,7 +274,10 @@ export const removeCartItem = async (
 ): Promise<CartSummaryDTO> => {
   if (userId) {
     try {
-      await prisma.cart_items.delete({ where: { id: itemId } });
+      const dbCart = await prisma.carts.findUnique({ where: { userId } });
+      if (dbCart) {
+        await prisma.cart_items.deleteMany({ where: { id: itemId, cartId: dbCart.id } });
+      }
       return getCart(userId);
     } catch (err: any) {
       console.warn('DB removeCartItem failed, trying memory:', err.message);

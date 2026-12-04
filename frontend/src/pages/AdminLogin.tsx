@@ -354,7 +354,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="ilovesurprisedotcom@gmail.com"
+                  placeholder="admin@company.com"
                   disabled={isLoading}
                   className="w-full pl-10 pr-3.5 py-3 bg-[#faf7f9] border border-[#eedbe6] rounded-xl text-xs sm:text-sm font-semibold text-[#141219] placeholder-[#9c93a4] focus:bg-white focus:outline-none focus:border-[#D30915] focus:ring-4 focus:ring-[#D30915]/10 shadow-2xs transition-all disabled:opacity-50"
                 />
@@ -547,7 +547,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
                     type="email"
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
-                    placeholder="ilovesurprisedotcom@gmail.com"
+                    placeholder="admin@company.com"
                     disabled={isForgotLoading}
                     required
                     className="w-full pl-10 pr-4 py-3 bg-[#faf7f9] border border-[#eedbe6] rounded-xl text-sm font-semibold text-[#141219] placeholder-[#9c93a4] focus:bg-white focus:outline-none focus:border-[#D30915] focus:ring-4 focus:ring-[#D30915]/10 transition-all"

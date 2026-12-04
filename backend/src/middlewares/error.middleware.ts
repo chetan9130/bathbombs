@@ -15,10 +15,14 @@ export const errorHandler = (
   res: Response,
   _next: NextFunction
 ) => {
-  console.error('Unhandled error:', err);
-
   const statusCode = err.statusCode || err.status || 500;
   const message = err.message || 'Internal Server Error';
+
+  if (process.env.NODE_ENV === 'production') {
+    console.error('[error]', { name: err?.name || 'Error', statusCode, message });
+  } else {
+    console.error('Unhandled error:', err);
+  }
 
   res.status(statusCode).json({
     status: 'error',

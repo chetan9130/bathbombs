@@ -2,13 +2,21 @@ import dotenv from 'dotenv';
 
 if (process.env.NODE_ENV !== 'test') dotenv.config();
 
+const rawJwtSecret = process.env.JWT_SECRET || '';
+if (
+  process.env.NODE_ENV === 'production' &&
+  (!rawJwtSecret || rawJwtSecret === 'supersecretkeychangeinproduction' || rawJwtSecret.length < 32)
+) {
+  throw new Error('FATAL: JWT_SECRET must be set to a strong secret (at least 32 characters) in production.');
+}
+
 export const config = {
   port: parseInt(process.env.PORT || '3000', 10),
   nodeEnv: process.env.NODE_ENV || 'development',
   databaseUrl: process.env.DATABASE_URL || '',
   directUrl: process.env.DIRECT_URL || '',
   isProduction: process.env.NODE_ENV === 'production',
-  jwtSecret: process.env.JWT_SECRET || 'supersecretkeychangeinproduction',
+  jwtSecret: rawJwtSecret || 'dev-only-jwt-secret-not-for-production',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
   stripeSecretKey: process.env.STRIPE_SECRET_KEY || '',

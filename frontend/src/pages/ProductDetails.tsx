@@ -1,5 +1,6 @@
 import { reviewService } from '../services/reviewService';
 import { productService } from '../services/productService';
+import { sanitizeHtml } from '../utils/sanitizeHtml';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -1773,7 +1774,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
                   {product.description && product.description.includes('<') ? (
                     <div
                       className="space-y-2 [&_p]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1 [&_iframe]:w-full [&_iframe]:max-w-[560px] [&_iframe]:aspect-video [&_iframe]:rounded-xl [&_iframe]:my-3"
-                      dangerouslySetInnerHTML={{ __html: product.description }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }}
                     />
                   ) : (
                     <p className="m-0 leading-relaxed font-medium">
