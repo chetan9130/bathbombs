@@ -80,12 +80,13 @@ describe('Checkout to ledger to refund against isolated PostgreSQL', () => {
     expect(response.status).toBe(201);
     orderId = response.body.data.orderId;
     const order = await prisma.orders.findUniqueOrThrow({ where: { id: orderId } });
-    expect(Number(order.totalAmount)).toBe(100);
+    expect(Number(order.shippingFee)).toBe(4.99);
+    expect(Number(order.totalAmount)).toBe(104.99);
     expect(order.paymentStatus).toBe('PENDING');
     expect(order.attributedAffiliateId).toBe(affiliateId);
     expect(await prisma.commission_ledger.count({ where: { orderId } })).toBe(0);
     paidSession = { id: response.body.data.sessionId, metadata: { orderId },
-      payment_status: 'paid', amount_total: 10000, currency: 'usd', payment_intent: `pi_${prefix}` };
+      payment_status: 'paid', amount_total: 10499, currency: 'usd', payment_intent: `pi_${prefix}` };
   });
 
   it('rejects a bad signature and ignores an amount mismatch', async () => {
@@ -129,18 +130,18 @@ describe('Checkout to ledger to refund against isolated PostgreSQL', () => {
 
   it('reverses a partial refund and deduplicates its later webhook', async () => {
     const response = await request(app).post(`/api/admin/orders/${orderId}/refund`)
-      .set('Authorization', `Bearer ${admin}`).send({ amount: 25, reason: 'Partial return' });
+      .set('Authorization', `Bearer ${admin}`).send({ amount: 26.25, reason: 'Partial return' });
     expect(response.status).toBe(200);
     const record = await prisma.refund_records.findFirstOrThrow({ where: { orderId } });
     expect((await webhook('refund.created', { id: record.stripeRefundId, payment_intent: `pi_${prefix}`,
-      status: 'succeeded', amount: 2500, currency: 'usd' })).status).toBe(200);
+      status: 'succeeded', amount: 2625, currency: 'usd' })).status).toBe(200);
     expect(await prisma.refund_records.count({ where: { orderId } })).toBe(1);
     expect(Number((await prisma.affiliate_profiles.findUniqueOrThrow({ where: { id: affiliateId } })).currentBalance)).toBe(15);
   });
 
   it('refunds the remainder, restores stock once, and cannot resurrect a refunded order', async () => {
     const response = await request(app).post(`/api/admin/orders/${orderId}/refund`)
-      .set('Authorization', `Bearer ${admin}`).send({ amount: 75, reason: 'Final return', restockInventory: true });
+      .set('Authorization', `Bearer ${admin}`).send({ amount: 78.74, reason: 'Final return', restockInventory: true });
     expect(response.status).toBe(200);
     expect((await webhook('checkout.session.completed', paidSession)).status).toBe(200);
     expect((await prisma.orders.findUniqueOrThrow({ where: { id: orderId } })).paymentStatus).toBe('REFUNDED');
@@ -156,10 +157,22 @@ describe('Checkout to ledger to refund against isolated PostgreSQL', () => {
     expect(response.status).toBe(201);
     const personalOrderId = response.body.data.orderId;
     const order = await prisma.orders.findUniqueOrThrow({ where: { id: personalOrderId } });
-    expect(Number(order.totalAmount)).toBe(80);
+    expect(Number(order.totalAmount)).toBe(84.99);
     expect((await webhook('checkout.session.completed', { ...paidSession, id: response.body.data.sessionId,
-      metadata: { orderId: personalOrderId }, amount_total: 8000, payment_intent: `pi_personal_${prefix}` })).status).toBe(200);
+      metadata: { orderId: personalOrderId }, amount_total: 8499, payment_intent: `pi_personal_${prefix}` })).status).toBe(200);
     expect(await prisma.commission_ledger.count({ where: { orderId: personalOrderId } })).toBe(0);
+  });
+
+  it('cancels the pending order when Stripe cannot create the discount', async () => {
+    gateway.coupon.mockRejectedValueOnce(new Error('Private provider diagnostic'));
+    const response = await request(app).post('/api/payments/checkout').set('Authorization', `Bearer ${repToken}`)
+      .send({ paymentMethod: 'card', items: [{ productId, quantity: 1 }], shippingAddress: address, deliveryMethodId: 'standard' });
+    expect(response.status).toBe(400);
+    expect(response.text).not.toContain('Private provider diagnostic');
+    const [{ idempotencyKey }] = gateway.coupon.mock.lastCall!.slice(1);
+    const failedOrder = await prisma.orders.findUniqueOrThrow({ where: { id: idempotencyKey.slice('checkout-coupon-'.length) } });
+    expect(failedOrder.paymentStatus).toBe('FAILED');
+    expect(failedOrder.status).toBe('CANCELLED');
   });
 
   it('does not give a guest representative discounts merely for supplying their email', async () => {

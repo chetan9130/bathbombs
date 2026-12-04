@@ -48,13 +48,14 @@ export function mapBackendUser(
   backendUser: BackendUser,
   previous?: UserProfile | null
 ): UserProfile {
+  const sameUser = previous && previous.id === backendUser.id ? previous : null;
   const fullName = [backendUser.firstName, backendUser.lastName]
     .filter(Boolean)
     .join(' ')
     .trim();
 
   const fallbackName =
-    previous?.name ||
+    sameUser?.name ||
     (backendUser.email ? backendUser.email.split('@')[0] : 'Valued Customer');
 
   return {
@@ -62,14 +63,14 @@ export function mapBackendUser(
     name: fullName || fallbackName,
     email: backendUser.email,
     role: normalizeRole(backendUser.role) as UserProfile['role'],
-    avatar: backendUser.avatar || previous?.avatar || DEFAULT_AVATAR,
+    avatar: backendUser.avatar || sameUser?.avatar || DEFAULT_AVATAR,
     createdAt: backendUser.createdAt
       ? new Date(backendUser.createdAt).toISOString()
-      : previous?.createdAt || new Date().toISOString(),
-    mobile: previous?.mobile,
-    repUsername: backendUser.repUsername || previous?.repUsername,
-    isAffiliate: backendUser.isAffiliate ?? previous?.isAffiliate,
-    affiliateStatus: backendUser.affiliateStatus || previous?.affiliateStatus,
-    sponsorUsername: previous?.sponsorUsername,
+      : sameUser?.createdAt || new Date().toISOString(),
+    mobile: sameUser?.mobile,
+    repUsername: backendUser.repUsername || sameUser?.repUsername,
+    isAffiliate: backendUser.isAffiliate ?? sameUser?.isAffiliate,
+    affiliateStatus: backendUser.affiliateStatus || sameUser?.affiliateStatus,
+    sponsorUsername: sameUser?.sponsorUsername,
   };
 }

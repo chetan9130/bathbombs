@@ -46,7 +46,7 @@ const toMoney = (cents: number) => new Prisma.Decimal(cents).div(100);
 const toCents = (value: Prisma.Decimal | number) => Math.round(Number(value) * 100);
 
 /** Resolves an active, in-date coupon and the discount it gives on a subtotal. */
-const resolveCouponDiscount = async (code: string, subtotalCents: number) => {
+const resolveCouponDiscount = async (code: string, subtotalCents: number, userId?: string) => {
   const coupon = await prisma.discount_coupons.findFirst({
     where: { code: { equals: code.trim(), mode: 'insensitive' }, isActive: true },
   });
@@ -58,7 +58,21 @@ const resolveCouponDiscount = async (code: string, subtotalCents: number) => {
     (coupon.maxUses !== null && coupon.currentUses >= coupon.maxUses) ||
     (coupon.minOrderAmount && subtotalCents < toCents(coupon.minOrderAmount))
   ) {
+    if (coupon && coupon.minOrderAmount && subtotalCents < toCents(coupon.minOrderAmount)) {
+      throw new PaymentError(
+        `Promo code '${coupon.code}' requires a minimum order of $${Number(coupon.minOrderAmount).toFixed(2)}.`
+      );
+    }
     throw new PaymentError(`Promo code '${code}' is not valid for this order.`);
+  }
+
+  if (userId && coupon.maxUsesPerUser !== null && coupon.maxUsesPerUser > 0) {
+    const userUses = await prisma.coupon_usages.count({
+      where: { couponId: coupon.id, userId },
+    });
+    if (userUses >= coupon.maxUsesPerUser) {
+      throw new PaymentError(`You have already used promo code '${coupon.code}' the maximum number of times.`);
+    }
   }
 
   let discountCents = /percent/i.test(coupon.discountType)
@@ -66,6 +80,21 @@ const resolveCouponDiscount = async (code: string, subtotalCents: number) => {
     : toCents(coupon.discountValue);
   if (coupon.maxDiscountAmount) discountCents = Math.min(discountCents, toCents(coupon.maxDiscountAmount));
   return { coupon, discountCents: Math.min(discountCents, subtotalCents) };
+};
+
+export const validateCoupon = async (code: string, subtotalDollars: number, userId?: string) => {
+  const subtotalCents = toCents(Math.max(0, subtotalDollars));
+  const { coupon, discountCents } = await resolveCouponDiscount(code, subtotalCents, userId);
+  const isPercentage = /percent/i.test(coupon.discountType);
+  return {
+    valid: true,
+    code: coupon.code,
+    discountType: isPercentage ? 'percentage' : 'fixed',
+    discountValue: Number(coupon.discountValue),
+    discountAmount: Number(toMoney(discountCents)),
+    minOrderAmount: coupon.minOrderAmount ? Number(coupon.minOrderAmount) : null,
+    description: coupon.description || undefined,
+  };
 };
 
 const generateOrderNumber = () =>
@@ -79,9 +108,13 @@ const generateOrderNumber = () =>
 const ALLOWED_RETURN_ORIGINS = [
   'https://ilovesurprises.com',
   'https://www.ilovesurprises.com',
+  'https://177.7.41.135',
+  'http://177.7.41.135',
   'http://localhost:5173',
   'http://localhost:4173',
+  'http://localhost:3000',
   'http://127.0.0.1:5173',
+  'http://127.0.0.1:3000',
 ];
 
 // The customer returns to the site they checked out from, but only if it is on
@@ -100,8 +133,15 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
   if (!isCod) getStripe(); // fail fast before writing an order
 
   const productIds = [...new Set(input.items.map((i) => i.productId))];
-  const products = await prisma.products.findMany({ where: { id: { in: productIds } } });
+  const variantIds = [...new Set(input.items.map((i) => i.variantId).filter((v): v is string => Boolean(v)))];
+  const [products, variants] = await Promise.all([
+    prisma.products.findMany({ where: { id: { in: productIds } } }),
+    variantIds.length > 0
+      ? prisma.product_variants.findMany({ where: { id: { in: variantIds } } })
+      : Promise.resolve([]),
+  ]);
   const productMap = new Map(products.map((p) => [p.id, p]));
+  const variantMap = new Map(variants.map((v) => [v.id, v]));
 
   const lines = input.items.map((item) => {
     const product = productMap.get(item.productId);
@@ -111,8 +151,12 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
     if (product.stock < item.quantity) {
       throw new PaymentError(`'${product.name}' only has ${product.stock} left in stock.`);
     }
-    const unitCents = toCents(product.price);
-    return { item, product, unitCents, lineCents: unitCents * item.quantity };
+    const variant = item.variantId ? variantMap.get(item.variantId) : undefined;
+    const effectivePrice = variant && variant.productId === product.id && variant.price != null
+      ? variant.price
+      : product.price;
+    const unitCents = toCents(effectivePrice);
+    return { item, product, variant, unitCents, lineCents: unitCents * item.quantity };
   });
 
   const subtotalCents = lines.reduce((sum, l) => sum + l.lineCents, 0);
@@ -125,7 +169,7 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
   if (repProfile?.isActive) {
     discountCents = Math.round((subtotalCents * REP_PERSONAL_DISCOUNT_PERCENT) / 100);
   } else if (input.promoCode) {
-    const resolved = await resolveCouponDiscount(input.promoCode, subtotalCents);
+    const resolved = await resolveCouponDiscount(input.promoCode, subtotalCents, authenticatedBuyer ? userId : undefined);
     coupon = resolved.coupon;
     discountCents = resolved.discountCents;
   }
@@ -178,15 +222,18 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
       } as Prisma.InputJsonValue,
       updatedAt: now,
       order_items: {
-        create: lines.map(({ item, product, unitCents, lineCents }) => ({
+        create: lines.map(({ item, product, variant, unitCents, lineCents }) => ({
           id: crypto.randomUUID(),
           productId: product.id,
+          variantId: variant && variant.productId === product.id ? variant.id : undefined,
+          variantTitle: variant?.title || item.variantTitle,
           productName: product.name,
-          sku: product.sku,
+          sku: variant?.sku || product.sku,
           unitPrice: toMoney(unitCents),
           quantity: item.quantity,
           lineTotal: toMoney(lineCents),
           selectedRingSize: item.selectedRingSize,
+          selectedScent: item.selectedScent,
           customNote: item.selectedSurpriseOption,
           imageUrl: product.imageUrl,
           isCommissionEligible: product.isCommissionEligible,
@@ -199,11 +246,26 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
   if (isCod) {
     await prisma.$transaction(async (tx) => {
       for (const { item, product } of lines) {
-        await tx.products.update({
-          where: { id: product.id },
+        const updated = await tx.products.updateMany({
+          where: { id: product.id, stock: { gte: item.quantity } },
           data: {
             stock: { decrement: item.quantity },
             updatedAt: new Date(),
+          },
+        });
+        if (updated.count === 0) {
+          throw new PaymentError(`'${product.name}' no longer has enough stock available.`, 409);
+        }
+        const freshProd = await tx.products.findUnique({ where: { id: product.id }, select: { stock: true } });
+        const newStock = freshProd?.stock ?? Math.max(0, product.stock - item.quantity);
+        await tx.inventory_logs.create({
+          data: {
+            id: crypto.randomUUID(),
+            productId: product.id,
+            changeQty: -item.quantity,
+            previousQty: newStock + item.quantity,
+            newQty: newStock,
+            reason: `COD Order ${order.orderNumber} placed`,
           },
         });
       }
@@ -211,6 +273,15 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
         await tx.discount_coupons.update({
           where: { id: coupon.id },
           data: { currentUses: { increment: 1 }, updatedAt: new Date() },
+        });
+        await tx.coupon_usages.create({
+          data: {
+            id: crypto.randomUUID(),
+            couponId: coupon.id,
+            userId: order.userId,
+            orderId: order.id,
+            discountApplied: order.discountAmount,
+          },
         });
       }
       await tx.orders.update({
@@ -233,19 +304,18 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
 
   const stripe = getStripe();
   let stripeCouponId: string | undefined;
-  if (discountCents > 0) {
-    const stripeCoupon = await stripe.coupons.create({
-      amount_off: discountCents,
-      currency: 'usd',
-      duration: 'once',
-      max_redemptions: 1,
-      name: repProfile?.isActive ? 'Rep personal discount' : `Promo ${coupon?.code}`,
-    });
-    stripeCouponId = stripeCoupon.id;
-  }
-
   let session: Stripe.Checkout.Session;
   try {
+    if (discountCents > 0) {
+      const stripeCoupon = await stripe.coupons.create({
+        amount_off: discountCents,
+        currency: 'usd',
+        duration: 'once',
+        max_redemptions: 1,
+        name: repProfile?.isActive ? 'Rep personal discount' : `Promo ${coupon?.code}`,
+      }, { idempotencyKey: `checkout-coupon-${order.id}` });
+      stripeCouponId = stripeCoupon.id;
+    }
     session = await stripe.checkout.sessions.create(
       {
         mode: 'payment',
@@ -280,14 +350,14 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
       { idempotencyKey: `checkout-${order.id}` }
     );
   } catch (stripeErr: any) {
-    console.error('[payments] Stripe session creation failed:', stripeErr);
-    await markOrderFailed(order.id, stripeErr?.message || 'stripe.checkout.session.create_failed').catch((err) =>
+    console.error('[payments] Stripe Checkout initialization failed', {
+      orderId: order.id, type: stripeErr?.type, code: stripeErr?.code, requestId: stripeErr?.requestId,
+    });
+    await markOrderFailed(order.id, 'stripe.checkout.initialization_failed').catch((err) =>
       console.error(`[payments] Failed to mark order ${order.orderNumber} failed after Stripe error:`, err?.message)
     );
     throw new PaymentError(
-      stripeErr?.message?.includes('API Key')
-        ? 'Card payments are temporarily unavailable because Stripe API keys are not valid on the server. Please select Cash on Delivery or contact support.'
-        : stripeErr?.message || 'Unable to initialize card payment session. Please try Cash on Delivery or try again later.'
+      'Unable to initialize card payment session. Please try Cash on Delivery or try again later.'
     );
   }
 
@@ -451,9 +521,21 @@ export const handleWebhook = async (rawBody: Buffer, signature: string | undefin
       await recordStripeRefund(event.data.object);
       break;
     case 'checkout.session.completed':
-    case 'checkout.session.async_payment_succeeded':
-      await markOrderPaid(event.data.object);
+    case 'checkout.session.async_payment_succeeded': {
+      const session = event.data.object;
+      if (session.metadata?.type === 'membership' && session.metadata?.userId && session.metadata?.planId && session.payment_status === 'paid') {
+        const { assignMembership } = await import('./membership.service');
+        await assignMembership(session.metadata.userId, session.metadata.planId, 'ACTIVE');
+      } else {
+        await markOrderPaid(session);
+      }
       break;
+    }
+    case 'payment_intent.payment_failed': {
+      const orderId = event.data.object.metadata?.orderId;
+      if (orderId) await markOrderFailed(orderId, event.type);
+      break;
+    }
     case 'checkout.session.expired':
     case 'checkout.session.async_payment_failed': {
       const orderId = event.data.object.metadata?.orderId;
@@ -513,7 +595,7 @@ export const getOrderForUser = async (orderId: string, userId: string) => {
     deliveryMethod: {
       id: deliveryMethodId,
       name: deliveryMethodId === 'express' ? 'Priority Express Dispatch' : 'Standard Tracked Delivery',
-      subtitle: '',
+      subtitle: deliveryMethodId === 'express' ? '1-2 Business Days' : '3-5 Business Days',
       price: Number(order.shippingFee),
       estimatedDeliveryDate: eta,
       carrierInfo: '',
@@ -584,6 +666,7 @@ export const getPaymentStatus = async (orderId: string, userId?: string, checkou
 
 export const paymentService = {
   createCheckout,
+  validateCoupon,
   handleWebhook,
   getPaymentStatus,
   getOrderForUser,

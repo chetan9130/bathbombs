@@ -600,3 +600,15 @@ export const sendOrderReceivedAndConfirmationEmails = async (orderId: string): P
 
   return { customerSent, adminSent };
 };
+
+export const sendPasswordResetEmail = async (email: string, resetToken: string): Promise<boolean> => {
+  const baseUrl = config.frontendUrl.replace(/\/+$/, '');
+  const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(resetToken)}`;
+  const result = await dispatchMail({
+    to: email,
+    subject: 'Reset your I Love Surprises password',
+    html: `<p>We received a request to reset your password.</p><p><a href="${resetUrl}">Click here to reset your password</a></p><p>This link expires in 1 hour. If you did not request this, you can safely ignore this email.</p>`,
+    text: `We received a request to reset your password. Open this link within 1 hour: ${resetUrl}`,
+  });
+  return result.success;
+};

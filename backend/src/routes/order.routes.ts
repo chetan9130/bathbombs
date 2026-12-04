@@ -59,3 +59,4 @@ orderRouter.get('/', orderController.getCustomerOrders);
  *         description: Order not found.
  */
 orderRouter.get('/:id', validateRequest(orderIdParamSchema), orderController.getCustomerOrderById);
+orderRouter.post('/:id/cancel', validateRequest(orderIdParamSchema), orderController.cancelCustomerOrder);

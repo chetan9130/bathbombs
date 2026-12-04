@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   ShieldCheck,
   AlertTriangle,
@@ -10,6 +10,7 @@ import {
   AlertCircle,
   ChevronRight,
 } from 'lucide-react';
+import { membershipService } from '../../services/membershipService';
 
 export type MembershipState = 'active' | 'pending' | 'past_due' | 'suspended' | 'reactivation';
 
@@ -35,32 +36,53 @@ export const RepresentativeMembershipCard: React.FC<RepresentativeMembershipCard
     return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   }, []);
 
-  const handleRetryPayment = () => {
+  useEffect(() => {
+    let active = true;
+    membershipService
+      .getMyMembership()
+      .then((res) => {
+        if (!active || !res) return;
+        const raw = String(
+          (res as any).membership?.status || (res.hasActiveMembership ? 'active' : 'pending')
+        ).toLowerCase();
+        if (raw === 'active' || raw === 'pending' || raw === 'past_due' || raw === 'suspended') {
+          setMembershipState(raw as MembershipState);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const startStripeMembershipCheckout = async (planId: string) => {
     setIsProcessing(true);
-    setTimeout(() => {
-      setIsProcessing(false);
-      setMembershipState('active');
-      if (onShowToast) {
-        onShowToast('Payment of $19.99 verified! Your storefront and commissions are fully active.', {
-          title: 'Membership Active',
-          type: 'success',
-        });
+    try {
+      const checkout = await membershipService.createCheckout(planId);
+      if (checkout?.checkoutUrl) {
+        window.location.href = checkout.checkoutUrl;
+        return;
       }
-    }, 900);
+      onShowToast?.('Unable to open Stripe Checkout. Please try again.', {
+        title: 'Payment Error',
+        type: 'info',
+      });
+    } catch (err: any) {
+      onShowToast?.(err?.message || 'Unable to start membership payment.', {
+        title: 'Payment Error',
+        type: 'info',
+      });
+    } finally {
+      setIsProcessing(false);
+    }
+  };
+
+  const handleRetryPayment = () => {
+    void startStripeMembershipCheckout(billingCycle);
   };
 
   const handleReactivate = () => {
-    setIsProcessing(true);
-    setTimeout(() => {
-      setIsProcessing(false);
-      setMembershipState('active');
-      if (onShowToast) {
-        onShowToast('Storefront successfully reactivated! Your URL and team tree have been restored.', {
-          title: 'Reactivation Complete',
-          type: 'success',
-        });
-      }
-    }, 900);
+    void startStripeMembershipCheckout(billingCycle);
   };
 
   return (
@@ -97,26 +119,15 @@ export const RepresentativeMembershipCard: React.FC<RepresentativeMembershipCard
           </p>
         </div>
 
-        {/* State Preview Switcher for Development / Verification */}
-        <div className="flex items-center gap-1 bg-[#f7f0f4] p-1 rounded-xl border border-[#ebdbe5] text-[10px] font-bold">
-          <span className="text-[#8a858f] px-1.5 hidden md:inline">Preview:</span>
-          {(['active', 'pending', 'past_due', 'suspended', 'reactivation'] as MembershipState[]).map(
-            (st) => (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setMembershipState(st)}
-                className={`px-2 py-1 rounded-lg capitalize transition-all cursor-pointer ${
-                  membershipState === st
-                    ? 'bg-white text-[#D30915] shadow-xs font-black'
-                    : 'text-[#645c68] hover:text-[#141219]'
-                }`}
-              >
-                {st.replace('_', ' ')}
-              </button>
-            )
-          )}
-        </div>
+        <button
+          type="button"
+          disabled={isProcessing}
+          onClick={() => void startStripeMembershipCheckout(billingCycle)}
+          className="px-3.5 py-2 rounded-xl bg-[#D30915] hover:bg-[#b80712] text-white text-xs font-black transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+        >
+          <span>{isProcessing ? 'Redirecting to Stripe...' : 'Pay / Upgrade via Stripe'}</span>
+          <ChevronRight className="w-3.5 h-3.5" />
+        </button>
       </div>
 
       {/* STATE 1: ACTIVE */}

@@ -253,8 +253,11 @@ export const paymentService = {
         paymentMethod: params.paymentMethod,
         items: params.items.map((item) => ({
           productId: item.product.id,
+          variantId: (item as any).variantId || undefined,
+          variantTitle: item.selectedSize || undefined,
           quantity: item.quantity,
           selectedRingSize: item.selectedRingSize != null ? String(item.selectedRingSize) : undefined,
+          selectedScent: (item as any).selectedScent || item.selectedSize || undefined,
           selectedSurpriseOption: item.selectedSurpriseOption,
         })),
         shippingAddress: params.shippingAddress,

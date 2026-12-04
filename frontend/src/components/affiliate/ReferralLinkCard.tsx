@@ -50,20 +50,23 @@ export const ReferralLinkCard: React.FC<ReferralLinkCardProps> = ({
    */
   const handleSaveUsername = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newUsername.trim()) return;
+    const cleaned = newUsername.trim().toLowerCase();
+    if (!cleaned) return;
 
     try {
-      await affiliateService.updateRepUsername();
-      // Unreachable while the endpoint is missing; kept so this works
-      // unchanged once the backend supports it.
+      await affiliateService.updateRepUsername(cleaned);
       onUpdateStats(await affiliateService.fetchStats());
       setIsEditingUsername(false);
+      onShowToast(`Your storefront handle is now @${cleaned}!`, {
+        title: 'Handle Updated',
+        type: 'success',
+      });
     } catch (err: any) {
       setNewUsername(stats.repUsername);
       setIsEditingUsername(false);
       onShowToast(
         err?.message ||
-          'Your referral handle cannot be changed yet. Please contact support.',
+          'Unable to update your referral handle. Please try another handle.',
         { title: 'Handle not changed', type: 'info' }
       );
     }

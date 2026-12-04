@@ -3,11 +3,18 @@ import { paymentController } from '../controllers/payment.controller';
 import { authenticate, optionalAuthenticate } from '../middlewares/auth.middleware';
 import { validateRequest } from '../middlewares/validate.middleware';
 import { checkoutLimiter } from '../middlewares/rateLimit.middleware';
-import { createCheckoutSchema, orderIdParamSchema } from '../validation/payment.validation';
+import { createCheckoutSchema, orderIdParamSchema, validateCouponSchema } from '../validation/payment.validation';
 
 // The webhook route is mounted separately in app.ts, before express.json(),
 // because Stripe signature verification needs the raw body.
 export const paymentRouter = Router();
+
+paymentRouter.post(
+  '/validate-coupon',
+  optionalAuthenticate,
+  validateRequest(validateCouponSchema),
+  paymentController.validateCoupon
+);
 
 /**
  * @openapi

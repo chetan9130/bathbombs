@@ -154,6 +154,11 @@ export const forgotPassword = async (
     { expiresIn: '1h' }
   );
 
+  const { sendPasswordResetEmail } = await import('./email.service');
+  await sendPasswordResetEmail(user.email, resetToken).catch((err) => {
+    console.error('[auth] Failed to dispatch password reset email:', err?.message);
+  });
+
   return {
     message: 'If the email exists, a password reset link has been sent.',
     resetToken: process.env.NODE_ENV !== 'production' ? resetToken : undefined,

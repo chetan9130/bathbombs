@@ -52,7 +52,15 @@ export const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({
     setErrors({});
 
     try {
-      const res = await authService.resetPassword(newPassword);
+      const searchParams = new URLSearchParams(window.location.search);
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const token =
+        searchParams.get('token') ||
+        searchParams.get('reset_token') ||
+        hashParams.get('token') ||
+        hashParams.get('access_token') ||
+        undefined;
+      const res = await authService.resetPassword(newPassword, token);
       if (res.success) {
         setSuccessMessage(res.message || 'Your password has been successfully updated! You can now log in.');
       } else {

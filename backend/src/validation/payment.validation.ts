@@ -21,8 +21,11 @@ export const createCheckoutSchema = z.object({
       .array(
         z.object({
           productId: z.string().min(1),
+          variantId: z.string().trim().max(100).optional(),
+          variantTitle: z.string().trim().max(200).optional(),
           quantity: z.number().int().positive().max(99),
           selectedRingSize: z.string().trim().max(20).optional(),
+          selectedScent: z.string().trim().max(200).optional(),
           selectedSurpriseOption: z.string().trim().max(200).optional(),
         })
       )
@@ -44,4 +47,11 @@ export const orderIdParamSchema = z.object({
       sessionId: z.string().trim().min(1).optional(),
     })
     .optional(),
+});
+
+export const validateCouponSchema = z.object({
+  body: z.object({
+    code: z.string().trim().min(1, { message: 'Promo code is required' }).max(50),
+    subtotal: z.number().min(0).default(0),
+  }),
 });

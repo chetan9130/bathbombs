@@ -259,22 +259,34 @@ export const Checkout: React.FC<CheckoutProps> = ({
   // Promo code state
   const [promoInput, setPromoInput] = useState('');
   const [promoError, setPromoError] = useState('');
-  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discountPercent: number } | null>(() => {
-    if (initialPromo === 'WIN20' || initialPromo === 'REP20') {
-      return { code: initialPromo, discountPercent: 20 };
-    }
-    if (initialPromo) {
-      return { code: initialPromo, discountPercent: 15 };
-    }
-    return null;
-  });
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discountPercent: number; discountAmount?: number } | null>(null);
+
+  useEffect(() => {
+    if (!initialPromo || isRepPurchaser) return;
+    let cancelled = false;
+    couponService.validateCoupon(initialPromo, rawSubtotal).then((res) => {
+      if (cancelled) return;
+      if (res.valid) {
+        setAppliedPromo({
+          code: res.coupon?.code || initialPromo.toUpperCase(),
+          discountPercent: res.discountPercent ?? 0,
+          discountAmount: res.discountAmount,
+        });
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [initialPromo, isRepPurchaser, rawSubtotal]);
 
   // Rule 1: Every registered Representative/Rep gets a 20% discount on their own personal orders.
   // This discount applies only to the Rep's own eligible personal purchases.
   // Do NOT apply this discount to normal customer orders.
   // Do NOT treat the 20% discount as commission or income.
   const repPersonalDiscount = isRepPurchaser ? parseFloat(((rawSubtotal * 20) / 100).toFixed(2)) : 0;
-  const promoDiscountAmount = appliedPromo ? (rawSubtotal * appliedPromo.discountPercent) / 100 : 0;
+  const promoDiscountAmount = appliedPromo
+    ? appliedPromo.discountAmount !== undefined
+      ? Math.min(rawSubtotal, appliedPromo.discountAmount)
+      : (rawSubtotal * appliedPromo.discountPercent) / 100
+    : 0;
   const discountAmount = isRepPurchaser ? repPersonalDiscount : promoDiscountAmount;
   const discountedSubtotal = Math.max(0, rawSubtotal - discountAmount);
 
@@ -336,21 +348,17 @@ export const Checkout: React.FC<CheckoutProps> = ({
     try {
       const res = await couponService.validateCoupon(code, rawSubtotal);
       if (res.valid) {
-        setAppliedPromo({ code, discountPercent: res.discountPercent || 15 });
+        setAppliedPromo({
+          code: res.coupon?.code || code,
+          discountPercent: res.discountPercent ?? 0,
+          discountAmount: res.discountAmount,
+        });
         setPromoInput('');
         return;
       }
-      setPromoError(res.message || 'Invalid promo code. Try "VIP15" or "SURPRISE15"!');
+      setPromoError(res.message || 'Invalid or expired promo code.');
     } catch {
-      if (code === 'VIP15' || code === 'SURPRISE15' || code === 'SPARKLE') {
-        setAppliedPromo({ code, discountPercent: 15 });
-        setPromoInput('');
-      } else if (code === 'WIN20' || code === 'REP20') {
-        setAppliedPromo({ code, discountPercent: 20 });
-        setPromoInput('');
-      } else {
-        setPromoError('Invalid promo code. Try "VIP15" or "SURPRISE15"!');
-      }
+      setPromoError('Unable to validate promo code right now. Please try again.');
     }
   };
 
@@ -643,6 +651,7 @@ export const Checkout: React.FC<CheckoutProps> = ({
         selectedRingSize: item.selectedRingSize,
         selectedJewelryType: item.selectedJewelryType,
         selectedSize: item.selectedSize,
+        selectedScent: item.selectedScent,
         unitPrice: item.product.price,
         totalPrice: item.product.price * item.quantity,
       }));
@@ -1993,17 +2002,15 @@ export const Checkout: React.FC<CheckoutProps> = ({
                     <span className="text-[9px] font-bold text-amber-700">Google</span>
                   </button>
 
-                  {/* PayPal Option */}
+                  {/* PayPal Option (Disabled until PayPal gateway is enabled) */}
                   <button
                     type="button"
-                    onClick={() => setPaymentMethod('paypal')}
-                    className={`p-2.5 rounded-[12px] border-2 text-center transition-all cursor-pointer flex flex-col items-center justify-center gap-1 active:scale-95 col-span-2 sm:col-span-1 ${paymentMethod === 'paypal'
-                        ? 'bg-[#f0f7ff] border-blue-600 text-blue-900 shadow-xs'
-                        : 'bg-white border-[#e8dfe5] text-[#55505a]'
-                      }`}
+                    disabled
+                    title="PayPal is coming soon. Please use Card, Apple Pay, Google Pay, or Cash on Delivery."
+                    className="p-2.5 rounded-[12px] border-2 text-center transition-all cursor-not-allowed opacity-55 flex flex-col items-center justify-center gap-1 col-span-2 sm:col-span-1 bg-[#faf8fa] border-[#e8dfe5] text-[#8a858f]"
                   >
-                    <span className="text-xs font-black text-blue-700">PayPal</span>
-                    <span className="text-[9px] font-bold">Express</span>
+                    <span className="text-xs font-black text-blue-700/70">PayPal</span>
+                    <span className="text-[9px] font-bold">Coming Soon</span>
                   </button>
                 </div>
 

@@ -16,11 +16,14 @@ const dispatchAddressesUpdated = () => {
 
 const normalizeAddressList = (addresses: SavedAddress[]): SavedAddress[] => {
   const uniqueList: SavedAddress[] = [];
+  let hasDefault = false;
   for (const address of addresses) {
+    const isDefault = Boolean(address.isDefault) && !hasDefault;
+    if (isDefault) hasDefault = true;
     const cleanAddress = {
       ...address,
       addressLine2: address.addressLine2 || '',
-      isDefault: false,
+      isDefault,
     };
     if (!uniqueList.some((existing) => isSameAddress(existing, cleanAddress))) {
       uniqueList.push(cleanAddress);
@@ -200,7 +203,7 @@ export const accountService = {
         sessionStorage.getItem(ADDRESSES_STORAGE_KEY);
       if (stored) {
         const parsed: SavedAddress[] = JSON.parse(stored);
-        const normalized = normalizeAddressList(parsed.filter((a) => !a.isDefault));
+        const normalized = normalizeAddressList(parsed);
         if (JSON.stringify(parsed) !== JSON.stringify(normalized)) {
           persistAddresses(normalized);
         }

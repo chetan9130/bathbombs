@@ -66,20 +66,22 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
     }, 280);
   };
 
-  const handleApplyPromo = (e: React.FormEvent) => {
+  const handleApplyPromo = async (e: React.FormEvent) => {
     e.preventDefault();
     setPromoError('');
     const code = promoCode.trim().toUpperCase();
     if (!code) return;
 
-    if (code === 'VIP15' || code === 'SURPRISE15' || code === 'SPARKLE') {
-      setAppliedPromo({ code, discountPercent: 15 });
-      setPromoCode('');
-    } else if (code === 'WIN20' || code === 'REP20') {
-      setAppliedPromo({ code, discountPercent: 20 });
+    const { couponService } = await import('../../services/couponService');
+    const result = await couponService.validateCoupon(code, rawSubtotal);
+    if (result.valid) {
+      setAppliedPromo({
+        code: result.coupon?.code || code,
+        discountPercent: result.discountPercent ?? 0,
+      });
       setPromoCode('');
     } else {
-      setPromoError('Invalid code. Try "VIP15" for 15% off!');
+      setPromoError(result.message || 'Invalid or expired promo code.');
     }
   };
 

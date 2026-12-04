@@ -679,7 +679,6 @@ class AppraisalService {
           for (const item of data.photos) {
             if (typeof File !== 'undefined' && item instanceof File) {
               formData.append('photos', item);
-              formData.append('images', item);
             }
           }
         }
@@ -715,10 +714,18 @@ class AppraisalService {
         );
       }
 
-      const serverResult = unwrap<CustomerAppraisalSubmission>(
+      const rawResult = unwrap<any>(
         response,
         '/api/appraisals/submit'
       );
+      const serverResult: CustomerAppraisalSubmission | undefined =
+        rawResult?.submission && typeof rawResult.submission === 'object'
+          ? {
+              ...rawResult.submission,
+              id: rawResult.submission.id || rawResult.id,
+              referenceId: rawResult.submission.referenceId || rawResult.referenceId,
+            }
+          : rawResult;
 
       if (serverResult && (serverResult.id || serverResult.referenceId)) {
         const resolvedId = serverResult.id || rawId;

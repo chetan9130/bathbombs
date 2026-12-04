@@ -25,3 +25,17 @@ export const listAffiliateLedgerSchema = z.object({
     status: z.enum(['pending', 'available', 'paid', 'hold', 'void', 'reversed']).optional(),
   }),
 });
+
+export const updateAffiliateHandleSchema = z.object({
+  body: z.object({
+    username: z
+      .string()
+      .trim()
+      .min(3, { message: 'Username must be at least 3 characters' })
+      .max(30, { message: 'Username must be at most 30 characters' })
+      .regex(
+        /^[a-zA-Z0-9_-]+$/,
+        { message: 'Username can only contain alphanumeric characters, underscores, and hyphens' }
+      ),
+  }),
+});

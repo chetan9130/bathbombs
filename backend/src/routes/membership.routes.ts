@@ -16,4 +16,5 @@ membershipRouter.get('/pricing', membershipController.getMembershipPricing);
  * Customer / Representative Self-Service Endpoints
  */
 membershipRouter.get('/me', authenticate, membershipController.getMyMembership);
+membershipRouter.post('/checkout', authenticate, validateRequest(subscribeMembershipSchema), membershipController.createMembershipCheckout);
 membershipRouter.post('/subscribe', authenticate, validateRequest(subscribeMembershipSchema), membershipController.subscribe);

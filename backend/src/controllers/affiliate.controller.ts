@@ -170,10 +170,29 @@ export const uploadAvatar = async (
   }
 };
 
+export const updateMe = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const userId = req.user!.id;
+    const affiliate = await affiliateService.updateAffiliateHandle(userId, req.body.username);
+    res.status(200).json({
+      status: 'success',
+      message: 'Referral handle updated successfully',
+      data: { affiliate },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const affiliateController = {
   resolveAffiliate,
   registerAffiliate,
   getMe,
+  updateMe,
   getMyLedger,
   getMyGenealogy,
   uploadAvatar,

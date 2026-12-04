@@ -5,6 +5,7 @@ import { validateRequest } from '../middlewares/validate.middleware';
 import {
   listAffiliateLedgerSchema,
   registerAffiliateSchema,
+  updateAffiliateHandleSchema,
 } from '../validation/affiliate.validation';
 import { uploadImageMiddleware } from '../middlewares/upload.middleware';
 
@@ -100,6 +101,12 @@ affiliateRouter.post(
  *         description: Affiliate dashboard metrics and recent earnings.
  */
 affiliateRouter.get('/me', authenticate, affiliateController.getMe);
+affiliateRouter.patch(
+  '/me',
+  authenticate,
+  validateRequest(updateAffiliateHandleSchema),
+  affiliateController.updateMe
+);
 
 /**
  * @openapi

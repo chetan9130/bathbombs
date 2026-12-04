@@ -328,9 +328,21 @@ describe('affiliateService', () => {
       );
     });
 
-    it('refuses to fake a handle change', async () => {
-      await expect(affiliateService.updateRepUsername()).rejects.toThrow(
-        /no affiliate profile update endpoint/i
+    it('updates referral handle via PATCH /api/affiliates/me and propagates backend rejection', async () => {
+      fetchMock.mockImplementationOnce(() =>
+        jsonResponse({ status: 'success', data: { affiliate: { username: 'new_handle', referralCode: 'new_handle' } } })
+      );
+      await expect(affiliateService.updateRepUsername('new_handle')).resolves.toEqual({
+        username: 'new_handle',
+        referralCode: 'new_handle',
+      });
+      expect(String(fetchMock.mock.calls[0][0])).toContain('/api/affiliates/me');
+
+      fetchMock.mockImplementationOnce(() =>
+        jsonResponse({ status: 'error', message: 'Handle already taken' }, 409)
+      );
+      await expect(affiliateService.updateRepUsername('taken_handle')).rejects.toThrow(
+        /handle already taken/i
       );
     });
   });

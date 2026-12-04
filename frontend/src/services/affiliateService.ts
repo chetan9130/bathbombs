@@ -521,17 +521,17 @@ export const affiliateService = {
   },
 
   /**
-   * Changing a referral handle.
-   *
-   * BLOCKED: the backend sets the affiliate username at registration and
-   * exposes no update route for it.
+   * Updates the logged-in representative's referral handle via `PATCH /api/affiliates/me`.
    */
-  async updateRepUsername(): Promise<never> {
-    throw new ApiError(
-      'Changing your referral handle is not available yet: the backend has no affiliate profile update endpoint.',
-      501,
-      'http',
-      { endpoint: '/api/affiliates/me', method: 'PATCH' }
+  async updateRepUsername(username: string): Promise<{ username: string; referralCode: string }> {
+    const response = await apiClient.patch<
+      ApiResponse<{ affiliate: { username: string; referralCode: string } }>
+    >('/api/affiliates/me', { username: username.trim().toLowerCase() });
+    const payload = unwrap<{ affiliate: { username: string; referralCode: string } }>(
+      response,
+      '/api/affiliates/me'
     );
+    window.dispatchEvent(new CustomEvent('ils_affiliate_updated'));
+    return payload.affiliate;
   },
 };

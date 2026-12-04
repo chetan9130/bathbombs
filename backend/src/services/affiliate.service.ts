@@ -450,3 +450,59 @@ export async function getGenealogyDownlines(
 
   return fetchLevelDownlines([affiliateId], 1);
 }
+
+const RESERVED_HANDLES = new Set([
+  'admin', 'api', 'shop', 'cart', 'checkout', 'account', 'login', 'register',
+  'affiliate', 'affiliates', 'support', 'help', 'ceo', 'founder', 'billing',
+  'root', 'payouts', 'security', 'mod', 'staff', 'rewards', 'appraise',
+]);
+
+export async function updateAffiliateHandle(userId: string, newUsername: string) {
+  const clean = newUsername.trim().toLowerCase();
+  if (RESERVED_HANDLES.has(clean)) {
+    const err: any = new Error('This handle is reserved. Please choose a different username.');
+    err.statusCode = 400;
+    throw err;
+  }
+
+  const profile = await prisma.affiliate_profiles.findUnique({ where: { userId } });
+  if (!profile) {
+    const err: any = new Error('Affiliate profile not found');
+    err.statusCode = 404;
+    throw err;
+  }
+
+  const conflict = await prisma.affiliate_profiles.findFirst({
+    where: {
+      id: { not: profile.id },
+      OR: [
+        { username: { equals: clean, mode: 'insensitive' } },
+        { slug: { equals: clean, mode: 'insensitive' } },
+        { referralCode: { equals: clean, mode: 'insensitive' } },
+      ],
+    },
+  });
+
+  if (conflict) {
+    const err: any = new Error('That referral handle is already taken. Please choose another.');
+    err.statusCode = 409;
+    throw err;
+  }
+
+  const updated = await prisma.affiliate_profiles.update({
+    where: { id: profile.id },
+    data: {
+      username: clean,
+      slug: clean,
+      referralCode: clean,
+      updatedAt: new Date(),
+    },
+  });
+
+  return {
+    id: updated.id,
+    username: updated.username,
+    slug: updated.slug,
+    referralCode: updated.referralCode,
+  };
+}

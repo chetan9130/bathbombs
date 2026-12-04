@@ -1,4 +1,4 @@
-import { MOCK_COUPONS } from '../data/mockData';
+import { apiClient, ApiError, unwrap, type ApiResponse } from './apiClient';
 
 export interface CouponValidationResult {
   valid: boolean;
@@ -13,9 +13,19 @@ export interface CouponValidationResult {
   };
 }
 
+interface BackendCouponValidationResponse {
+  valid: boolean;
+  code: string;
+  discountType: 'percentage' | 'fixed';
+  discountValue: number;
+  discountAmount: number;
+  minOrderAmount?: number | null;
+  description?: string;
+}
+
 export const couponService = {
   /**
-   * Validates promotional coupon codes locally.
+   * Validates promotional coupon codes against the authoritative backend database.
    */
   async validateCoupon(code: string, orderAmount: number): Promise<CouponValidationResult> {
     const cleanCode = code.trim().toUpperCase();
@@ -27,45 +37,43 @@ export const couponService = {
       };
     }
 
-    const matched = MOCK_COUPONS[cleanCode];
+    try {
+      const response = await apiClient.post<ApiResponse<BackendCouponValidationResponse>>(
+        '/api/payments/validate-coupon',
+        { code: cleanCode, subtotal: orderAmount }
+      );
+      const data = unwrap<BackendCouponValidationResponse>(response, '/api/payments/validate-coupon');
+      const discountAmount = Number(data.discountAmount || 0);
+      const discountPercent =
+        data.discountType === 'percentage'
+          ? Number(data.discountValue || 0)
+          : orderAmount > 0
+            ? Math.round((discountAmount / orderAmount) * 100)
+            : 0;
+      const finalAmount = Math.max(0, Number((orderAmount - discountAmount).toFixed(2)));
 
-    if (!matched) {
+      return {
+        valid: true,
+        discountPercent,
+        discountAmount,
+        finalAmount,
+        coupon: {
+          code: data.code,
+          discountType: data.discountType,
+          discountValue: Number(data.discountValue),
+        },
+      };
+    } catch (error) {
+      if (error instanceof ApiError) {
+        return {
+          valid: false,
+          message: error.message || 'Invalid or expired coupon code.',
+        };
+      }
       return {
         valid: false,
-        message: 'Invalid or expired coupon code.',
+        message: 'Unable to validate coupon code right now. Please try again.',
       };
     }
-
-    if (matched.minOrderAmount && orderAmount < matched.minOrderAmount) {
-      return {
-        valid: false,
-        message: `This coupon requires a minimum purchase of $${matched.minOrderAmount.toFixed(2)}.`,
-      };
-    }
-
-    let discountAmount = 0;
-    let discountPercent = 0;
-
-    if (matched.discountType === 'percentage') {
-      discountPercent = matched.discountValue;
-      discountAmount = Number(((orderAmount * matched.discountValue) / 100).toFixed(2));
-    } else {
-      discountAmount = Math.min(orderAmount, matched.discountValue);
-      discountPercent = orderAmount > 0 ? Math.round((discountAmount / orderAmount) * 100) : 0;
-    }
-
-    const finalAmount = Math.max(0, Number((orderAmount - discountAmount).toFixed(2)));
-
-    return {
-      valid: true,
-      discountPercent,
-      discountAmount,
-      finalAmount,
-      coupon: {
-        code: matched.code,
-        discountType: matched.discountType,
-        discountValue: matched.discountValue,
-      },
-    };
   },
 };

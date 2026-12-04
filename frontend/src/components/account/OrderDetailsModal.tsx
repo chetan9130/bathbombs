@@ -25,14 +25,20 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
 }) => {
   const [copiedTracking, setCopiedTracking] = useState(false);
   const [isCancelling, setIsCancelling] = useState(false);
+  const [cancelError, setCancelError] = useState<string | null>(null);
+  const [cancelledLocally, setCancelledLocally] = useState(false);
 
   const handleCancelOrder = async () => {
     if (!order) return;
     if (!window.confirm('Are you sure you want to cancel this order? Items will be returned to inventory.')) return;
     setIsCancelling(true);
+    setCancelError(null);
     try {
       await orderService.cancelOrder(order.id);
-      order.status = 'cancelled';
+      setCancelledLocally(true);
+      window.dispatchEvent(new CustomEvent('ilovesurprises_orders_updated'));
+    } catch (err: any) {
+      setCancelError(err?.message || 'Unable to cancel this order. Please contact support.');
     } finally {
       setIsCancelling(false);
     }
@@ -398,8 +404,13 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
         </div>
 
         {/* Modal Bottom Actions */}
+        {cancelError && (
+          <div className="mt-3 rounded-[10px] border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">
+            {cancelError}
+          </div>
+        )}
         <div className="pt-3.5 mt-3.5 border-t border-[#f4edf2] flex items-center justify-between gap-2">
-          {order.status === 'processing' && (
+          {!cancelledLocally && order.status === 'processing' && (
             <button
               type="button"
               disabled={isCancelling}
@@ -409,6 +420,9 @@ export const OrderDetailsModal: React.FC<OrderDetailsModalProps> = ({
               <Ban className="w-3.5 h-3.5" />
               <span>{isCancelling ? 'Cancelling...' : 'Cancel Order'}</span>
             </button>
+          )}
+          {cancelledLocally && (
+            <span className="text-xs font-bold text-rose-700">Order cancelled</span>
           )}
 
           <button

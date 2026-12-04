@@ -112,14 +112,9 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
       onShowToast(`Order #${selectedOrder.orderNumber} marked as Shipped (${carrier}: ${track})`, {
         type: 'success',
       });
-    } catch {
-      setOrderOverrides((prev) => ({
-        ...prev,
-        [selectedOrder.id]: { ...prev[selectedOrder.id], status: 'shipped', tracking: `${carrier}: ${track}` },
-      }));
-      setSelectedOrder((prev) => (prev ? { ...prev, status: 'shipped', carrier, trackingNumber: track } : null));
-      onShowToast(`Order #${selectedOrder.orderNumber} marked as Shipped (${carrier}: ${track})`, {
-        type: 'success',
+    } catch (err: any) {
+      onShowToast(err?.message || `Failed to mark Order #${selectedOrder.orderNumber} as Shipped.`, {
+        type: 'info',
       });
     }
   };
@@ -136,14 +131,9 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
       onShowToast(`Order #${selectedOrder.orderNumber} marked as Delivered`, {
         type: 'success',
       });
-    } catch {
-      setOrderOverrides((prev) => ({
-        ...prev,
-        [selectedOrder.id]: { ...prev[selectedOrder.id], status: 'delivered' },
-      }));
-      setSelectedOrder((prev) => (prev ? { ...prev, status: 'delivered' } : null));
-      onShowToast(`Order #${selectedOrder.orderNumber} marked as Delivered`, {
-        type: 'success',
+    } catch (err: any) {
+      onShowToast(err?.message || `Failed to mark Order #${selectedOrder.orderNumber} as Delivered.`, {
+        type: 'info',
       });
     }
   };
@@ -191,26 +181,9 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
       onShowToast(`Order #${order.orderNumber} payment marked as ${label}`, {
         type: 'success',
       });
-    } catch {
-      setOrderOverrides((prev) => ({
-        ...prev,
-        [order.id]: {
-          ...prev[order.id],
-          paymentStatus: newPaymentStatus,
-          paymentMethod: effectiveMethod,
-        },
-      }));
-      setSelectedOrder((prev) =>
-        prev && (prev.id === order.id || prev.orderNumber === order.orderNumber)
-          ? {
-              ...prev,
-              paymentStatus: newPaymentStatus,
-              paymentMethod: effectiveMethod,
-            }
-          : prev
-      );
-      onShowToast(`Order #${order.orderNumber} payment updated to ${label}`, {
-        type: 'success',
+    } catch (err: any) {
+      onShowToast(err?.message || `Failed to update payment status for Order #${order.orderNumber}.`, {
+        type: 'info',
       });
     } finally {
       setUpdatingPaymentOrderId(null);
@@ -253,29 +226,10 @@ export const AdminOrders: React.FC<AdminOrdersProps> = ({
       setIsRefunding(false);
       setSelectedOrder(null);
     } catch (err: any) {
-      if (onProcessRefund) {
-        onProcessRefund({
-          orderId: selectedOrder.orderNumber,
-          customerName: selectedOrder.customerName,
-          customerEmail: selectedOrder.customerEmail,
-          amount: parsedAmount,
-          reason: refundReason,
-          restocked: true,
-          approvedBy: 'Admin Operations',
-        });
-      }
-
-      setOrderOverrides((prev) => ({
-        ...prev,
-        [selectedOrder.id]: { ...prev[selectedOrder.id], paymentStatus: 'refunded' as any },
-      }));
-
       onShowToast(
-        err?.message || `Refund of $${parsedAmount.toFixed(2)} recorded for Order #${selectedOrder.orderNumber}`,
-        { type: err?.message ? 'info' : 'success' }
+        err?.message || `Failed to process refund for Order #${selectedOrder.orderNumber}.`,
+        { type: 'info' }
       );
-      setIsRefunding(false);
-      setSelectedOrder(null);
     }
   };
 

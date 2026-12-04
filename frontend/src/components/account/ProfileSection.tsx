@@ -118,20 +118,12 @@ export const ProfileSection: React.FC<ProfileSectionProps> = ({
         type: 'success',
       });
     } catch (err: any) {
-      console.warn('Profile backend update error, fallback to local storage:', err);
-      const fallback: UserProfile = {
-        ...user,
-        name: name.trim(),
-        mobile: mobile.trim() || undefined,
-        avatar: selectedAvatar,
-      };
-      accountService.updateStoredUser(fallback);
-      onUpdateUser(fallback);
-      setIsEditing(false);
-      setShowAvatarPicker(false);
-      onShowToast(err?.message || 'Profile saved successfully!', {
-        title: 'Profile Updated',
-        type: 'success',
+      setErrors({
+        name: err?.message || 'Unable to save profile changes. Please try again.',
+      });
+      onShowToast(err?.message || 'Could not update your profile. Please try again.', {
+        title: 'Update Failed',
+        type: 'info',
       });
     } finally {
       setIsSaving(false);

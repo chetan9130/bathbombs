@@ -511,11 +511,14 @@ export const createOrUpdateFulfillment = async (
     });
   }
 
-  // Update order status: If marked SHIPPED, update order status to SHIPPED; if DELIVERED, update to DELIVERED
-  const newOrderStatus =
-    targetFulfillmentStatus === FulfillmentStatus.DELIVERED
-      ? OrderStatus.DELIVERED
-      : OrderStatus.SHIPPED;
+  // Update order status based on fulfillment status
+  const statusMap: Partial<Record<FulfillmentStatus, OrderStatus>> = {
+    [FulfillmentStatus.DELIVERED]: OrderStatus.DELIVERED,
+    [FulfillmentStatus.SHIPPED]: OrderStatus.SHIPPED,
+    [FulfillmentStatus.PROCESSING]: OrderStatus.PROCESSING,
+    [FulfillmentStatus.CANCELLED]: OrderStatus.CANCELLED,
+  };
+  const newOrderStatus = statusMap[targetFulfillmentStatus] ?? order.status;
 
   const autoPaidCod =
     newOrderStatus === OrderStatus.DELIVERED &&
@@ -532,11 +535,32 @@ export const createOrUpdateFulfillment = async (
   });
 
   if (autoPaidCod) {
+    const existingTxn = await prisma.payment_transactions.findFirst({ where: { orderId: order.id } });
+    if (existingTxn) {
+      await prisma.payment_transactions.update({
+        where: { id: existingTxn.id },
+        data: { status: PaymentStatus.PAID, updatedAt: now },
+      });
+    } else {
+      await prisma.payment_transactions.create({
+        data: {
+          id: crypto.randomUUID(),
+          orderId: order.id,
+          paymentMethod: 'COD',
+          amount: order.totalAmount,
+          currency: order.currency || 'USD',
+          status: PaymentStatus.PAID,
+          gatewayResponse: { note: 'Collected upon delivery' },
+          updatedAt: now,
+        },
+      });
+    }
     await processOrderCommission(order.id).catch((err) => {
       console.error(`[order.service] Failed to process commission for delivered COD order ${order.id}:`, err?.message || err);
     });
   }
 
+  invalidateAnalyticsCache();
   return getOrderById(order.id);
 };
 
@@ -600,10 +624,9 @@ export const processOrderRefund = async (
   }
 
   const orderTotal = Number(order.totalAmount);
-  const alreadyRefunded = (order.refund_records || []).reduce(
-    (sum, r) => sum + Number(r.amount),
-    0
-  );
+  const alreadyRefunded = (order.refund_records || [])
+    .filter((r) => r.status === 'COMPLETED')
+    .reduce((sum, r) => sum + Number(r.amount), 0);
   const remainingRefundable = Math.max(0, Number((orderTotal - alreadyRefunded).toFixed(2)));
 
   if (!Number.isFinite(input.amount) || input.amount <= 0 || Math.abs(input.amount * 100 - Math.round(input.amount * 100)) > 0.00001) {
@@ -621,8 +644,8 @@ export const processOrderRefund = async (
   const now = new Date();
 
   let stripeRefundId: string | undefined;
+  const payment = order.payment_transactions.find((entry) => entry.stripePaymentIntentId) ?? order.payment_transactions[0];
   if (order.paymentMethod === 'STRIPE') {
-    const payment = order.payment_transactions.find((entry) => entry.stripePaymentIntentId);
     if (!payment?.stripePaymentIntentId) {
       throw new OrderServiceError('The Stripe payment reference is missing; reconcile this payment before refunding.', 409);
     }
@@ -638,6 +661,7 @@ export const processOrderRefund = async (
     data: {
       id: refundRecordId,
       orderId: order.id,
+      paymentTransactionId: payment?.id,
       amount: new Prisma.Decimal(input.amount),
       currency: order.currency || 'USD',
       reason: input.reason || 'Admin processed refund',
@@ -695,6 +719,7 @@ export const processOrderRefund = async (
   return { orderId: order.id, refund };
   }, { timeout: 30000 });
   const { refund } = result;
+  invalidateAnalyticsCache();
   const updatedOrder = await getOrderById(result.orderId);
 
   return {
@@ -774,6 +799,71 @@ export const getCustomerOrderById = async (
   return formatOrderDetail(order);
 };
 
+export const cancelCustomerOrder = async (
+  idOrNumber: string,
+  userId: string
+): Promise<AdminOrderDetailDTO> => {
+  const order = await prisma.orders.findFirst({
+    where: {
+      userId,
+      OR: [{ id: idOrNumber }, { orderNumber: idOrNumber }],
+    },
+    include: { order_items: true },
+  });
+
+  if (!order) {
+    throw new OrderServiceError(`Order '${idOrNumber}' not found`, 404);
+  }
+
+  if (order.status === OrderStatus.CANCELLED) {
+    return getCustomerOrderById(order.id, userId);
+  }
+
+  if (order.status === OrderStatus.SHIPPED || order.status === OrderStatus.DELIVERED) {
+    throw new OrderServiceError('Orders that have already shipped or been delivered cannot be cancelled.', 409);
+  }
+
+  if (order.paymentMethod === 'STRIPE' && order.paymentStatus === PaymentStatus.PAID) {
+    throw new OrderServiceError('Paid card orders require support or admin refund processing to cancel.', 409);
+  }
+
+  const now = new Date();
+  await prisma.$transaction(async (tx) => {
+    await tx.orders.update({
+      where: { id: order.id },
+      data: {
+        status: OrderStatus.CANCELLED,
+        ...(order.inventoryDeducted ? { inventoryDeducted: false } : {}),
+        updatedAt: now,
+      },
+    });
+
+    if (order.inventoryDeducted) {
+      for (const item of order.order_items) {
+        if (item.productId) {
+          const prod = await tx.products.update({
+            where: { id: item.productId },
+            data: { stock: { increment: item.quantity }, updatedAt: now },
+          });
+          await tx.inventory_logs.create({
+            data: {
+              id: crypto.randomUUID(),
+              productId: item.productId,
+              changeQty: item.quantity,
+              previousQty: prod.stock - item.quantity,
+              newQty: prod.stock,
+              reason: `Order #${order.orderNumber} customer cancellation restock`,
+            },
+          });
+        }
+      }
+    }
+  });
+
+  invalidateAnalyticsCache();
+  return getCustomerOrderById(order.id, userId);
+};
+
 export const orderService = {
   listOrders,
   getOrderById,
@@ -783,6 +873,7 @@ export const orderService = {
   processOrderRefund,
   getCustomerOrders,
   getCustomerOrderById,
+  cancelCustomerOrder,
   formatOrderItemSummary,
   formatOrderDetail,
 };

@@ -444,6 +444,13 @@ export function App() {
     }
   }, [user?.id]);
 
+  // Clear React cart state when Stripe order confirmation clears local cart
+  useEffect(() => {
+    const handleCartCleared = () => setCart([]);
+    window.addEventListener('ilovesurprises_cart_cleared', handleCartCleared);
+    return () => window.removeEventListener('ilovesurprises_cart_cleared', handleCartCleared);
+  }, []);
+
   // Admin Authentication & Authorization Guard State
   const [adminAuthState, setAdminAuthState] = useState<{
     isChecking: boolean;
@@ -742,12 +749,14 @@ export function App() {
 
     window.addEventListener('ils_admin_session_changed', handleSessionChange);
     window.addEventListener('ils_user_updated', handleSessionChange);
+    window.addEventListener('ilovesurprises_user_updated', handleSessionChange);
     window.addEventListener('ils_route_change', handleSessionChange);
 
     return () => {
       isMounted = false;
       window.removeEventListener('ils_admin_session_changed', handleSessionChange);
       window.removeEventListener('ils_user_updated', handleSessionChange);
+      window.removeEventListener('ilovesurprises_user_updated', handleSessionChange);
       window.removeEventListener('ils_route_change', handleSessionChange);
     };
   }, [currentView]);
@@ -1283,10 +1292,19 @@ export function App() {
       localStorage.removeItem('ils_consultant_subscribed');
       localStorage.removeItem('ils_consultant_username');
       localStorage.removeItem('ils_consultant_name');
+      localStorage.removeItem('ilovesurprises_cart_v1');
+      localStorage.removeItem('ilovesurprises_wishlist_v1');
+      localStorage.removeItem('ilovesurprises_addresses_v1');
+      localStorage.removeItem('ilovesurprises_settings_v1');
+      localStorage.removeItem('ils_user_membership_v1');
+      sessionStorage.removeItem('ilovesurprises_addresses_v1');
     } catch {
       // ignore
     }
     setUser(null);
+    setCart([]);
+    setWishlistIds([]);
+    import('./services/orderService').then(({ orderService }) => orderService.clearCachedOrders()).catch(() => {});
     accountService.updateStoredUser(null);
     window.dispatchEvent(new CustomEvent('ils_consultant_subscribed', { detail: { subscribed: false } }));
     window.dispatchEvent(new CustomEvent('ilovesurprises_user_updated'));

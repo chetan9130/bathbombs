@@ -57,5 +57,7 @@ export const updateMembershipPlanSchema = z.object({
 export const subscribeMembershipSchema = z.object({
   body: z.object({
     planId: z.string().min(1, 'Plan ID is required'),
+    sessionId: z.string().trim().min(1).optional(),
+    starterKitId: z.enum(['kit-standard', 'kit-pro']).nullable().optional(),
   }),
 });

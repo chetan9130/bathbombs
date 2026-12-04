@@ -42,8 +42,13 @@ export const membershipService = {
     try {
       const response = await apiClient.get<ApiResponse<any>>('/api/memberships/plans');
       const data = unwrap<any>(response, '/api/memberships/plans');
-      if (Array.isArray(data) && data.length > 0) {
-        return data.map((p: any) => ({
+      const planList = Array.isArray(data)
+        ? data
+        : Array.isArray(data?.plans)
+        ? data.plans
+        : [];
+      if (planList.length > 0) {
+        return planList.map((p: any) => ({
           id: p.id,
           name: p.name,
           slug: p.slug,
@@ -142,14 +147,35 @@ export const membershipService = {
   },
 
   /**
-   * Subscribes authenticated user to a plan via `POST /api/memberships/subscribe`.
+   * Starts a Stripe Checkout session for a membership plan (plus optional starter kit) via `POST /api/memberships/checkout`.
    */
-  async subscribe(planId: string): Promise<boolean> {
+  async createCheckout(
+    planId: string,
+    starterKitId?: string | null
+  ): Promise<{ checkoutUrl: string; sessionId: string; planId: string }> {
     const token = apiClient.getAuthToken();
     if (!token) {
       throw new Error('Sign in before choosing a representative plan.');
     }
-    const response = await apiClient.post<ApiResponse<{ membership: { id: string; status: string } }>>('/api/memberships/subscribe', { planId });
+    const response = await apiClient.post<ApiResponse<{ checkoutUrl: string; sessionId: string; planId: string }>>(
+      '/api/memberships/checkout',
+      { planId, ...(starterKitId ? { starterKitId } : {}) }
+    );
+    return unwrap(response, '/api/memberships/checkout');
+  },
+
+  /**
+   * Subscribes authenticated user to a plan via `POST /api/memberships/subscribe`.
+   */
+  async subscribe(planId: string, sessionId?: string): Promise<boolean> {
+    const token = apiClient.getAuthToken();
+    if (!token) {
+      throw new Error('Sign in before choosing a representative plan.');
+    }
+    const response = await apiClient.post<ApiResponse<{ membership: { id: string; status: string } }>>(
+      '/api/memberships/subscribe',
+      { planId, ...(sessionId ? { sessionId } : {}) }
+    );
     const data = unwrap(response, '/api/memberships/subscribe');
     if (!data.membership?.id || data.membership.status.toUpperCase() !== 'ACTIVE') {
       throw new Error('Membership activation has not been confirmed.');

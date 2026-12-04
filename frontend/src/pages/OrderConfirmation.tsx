@@ -73,6 +73,11 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
             if (result.order.id) {
               paymentService.clearPendingOrder(result.order.id);
             }
+            // Clear local & backend cart after confirmed Stripe return so purchased items don't stay in bag
+            import('../services/cartService').then(({ cartService }) => {
+              cartService.saveLocalCart([]);
+              window.dispatchEvent(new CustomEvent('ilovesurprises_cart_cleared'));
+            }).catch(() => {});
           } else if (result.status === 'pending') {
             if (result.order) {
               setVerifiedOrder(result.order);
@@ -425,7 +430,7 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
               </div>
 
               <div className="flex items-center justify-between pt-2 border-t border-[#f5eaf1] text-base font-black text-[#141219]">
-                <span>Total Paid</span>
+                <span>{order.paymentSummary.isPaid ? 'Total Paid' : 'Total Due'}</span>
                 <span className="text-lg text-[#D30915]">${order.total.toFixed(2)}</span>
               </div>
             </div>
@@ -466,7 +471,7 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
                   Method:
                 </span>
                 <span className="font-bold text-[#141219]">
-                  {order.deliveryMethod.name} ({order.deliveryMethod.subtitle})
+                  {order.deliveryMethod.name}{order.deliveryMethod.subtitle ? ` (${order.deliveryMethod.subtitle})` : ''}
                 </span>
               </div>
             </div>
@@ -499,9 +504,13 @@ export const OrderConfirmation: React.FC<OrderConfirmationProps> = ({
                     <span className="text-amber-800 font-black bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 text-[10px]">
                       💵 Pay on Delivery (${order.total.toFixed(2)})
                     </span>
-                  ) : (
+                  ) : order.paymentSummary.isPaid || order.paymentSummary.gatewayStatus === 'succeeded' ? (
                     <span className="text-emerald-700 font-black bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200 text-[10px]">
                       ✓ Paid (${order.total.toFixed(2)})
+                    </span>
+                  ) : (
+                    <span className="text-amber-800 font-black bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200 text-[10px]">
+                      ⏳ Pending Confirmation (${order.total.toFixed(2)})
                     </span>
                   )}
                 </div>

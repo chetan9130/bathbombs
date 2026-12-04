@@ -444,26 +444,30 @@ export const cartService = {
   },
 
   /**
-   * Syncs / merges guest cart line items to the authenticated customer backend cart on login.
+   * Syncs / merges guest cart line items to the authenticated customer backend cart on login
+   * without duplicating items that already exist on the server.
    */
   async syncLocalCartToServer(): Promise<CartItem[]> {
     const local = this.getLocalCart();
-    if (local.length > 0) {
+    const existingServer = await this.getCart();
+
+    if (local.length > 0 && existingServer.items.length === 0) {
       try {
         for (const item of local) {
           await apiClient.post('/api/cart/items', {
             productId: item.product.id || item.product.slug,
             quantity: item.quantity,
             selectedRingSize: item.selectedRingSize ? String(item.selectedRingSize) : undefined,
-            selectedScent: item.selectedSize,
+            selectedScent: item.selectedScent || item.selectedSize,
           }).catch(() => {});
         }
+        const merged = await this.getCart();
+        return merged.items;
       } catch (err: any) {
         console.warn('Cart items sync notice:', err.message);
       }
     }
 
-    const fresh = await this.getCart();
-    return fresh.items;
+    return existingServer.items;
   },
 };

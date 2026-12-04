@@ -67,6 +67,10 @@ export const Account: React.FC<AccountProps> = ({
     }
   }, [initialTab]);
 
+  useEffect(() => {
+    setInternalUser(null);
+  }, [user?.id, user?.role, user?.repUsername]);
+
   const activeTab = internalTab ?? initialTab;
   const currentUser = internalUser ?? user;
 
@@ -161,24 +165,40 @@ export const Account: React.FC<AccountProps> = ({
 
     const handleAffiliateUpdate = () => loadAffiliate();
 
-    // Fetch live backend orders & addresses on account mount
-    if (currentUser) {
-      orderService.fetchOrders().catch(() => {});
-      accountService.fetchAddresses().catch(() => {});
+    // Fetch live backend orders & addresses when authenticated user is present
+    if (currentUser?.id) {
+      orderService.fetchOrders().then((fetched) => {
+        if (controller.signal.aborted) return;
+        setOrders(fetched);
+        if (highlightOrderId) {
+          const matched = fetched.find(
+            (o) => o.id === highlightOrderId || o.paymentSummary.transactionId === highlightOrderId
+          );
+          if (matched) setSelectedOrderDetails(matched);
+        }
+      }).catch(() => {});
+      accountService.fetchAddresses().then((fetched) => {
+        if (!controller.signal.aborted) setAddresses(fetched);
+      }).catch(() => {});
       loadAffiliate();
+    } else {
+      setOrders([]);
+      setAffiliateStats(null);
     }
 
     window.addEventListener('ilovesurprises_orders_updated', handleOrdersUpdate);
     window.addEventListener('ilovesurprises_addresses_updated', handleAddressesUpdate);
     window.addEventListener('ilovesurprises_affiliate_updated', handleAffiliateUpdate);
+    window.addEventListener('ils_affiliate_updated', handleAffiliateUpdate);
 
     return () => {
       controller.abort();
       window.removeEventListener('ilovesurprises_orders_updated', handleOrdersUpdate);
       window.removeEventListener('ilovesurprises_addresses_updated', handleAddressesUpdate);
       window.removeEventListener('ilovesurprises_affiliate_updated', handleAffiliateUpdate);
+      window.removeEventListener('ils_affiliate_updated', handleAffiliateUpdate);
     };
-  }, []);
+  }, [currentUser?.id, highlightOrderId]);
 
   // Sync highlight order when prop changes
   useEffect(() => {

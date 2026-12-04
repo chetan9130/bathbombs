@@ -150,6 +150,24 @@ export const getCustomerOrderById = async (
   }
 };
 
+export const cancelCustomerOrder = async (
+  req: Request,
+  res: Response,
+  next: NextFunction
+): Promise<void> => {
+  try {
+    const userId = (req as any).user.id;
+    const id = String(req.params.id);
+    const order = await orderService.cancelCustomerOrder(id, userId);
+    res.status(200).json({
+      status: 'success',
+      data: { order },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const orderController = {
   listOrders,
   getOrderById,
@@ -159,4 +177,5 @@ export const orderController = {
   processOrderRefund,
   getCustomerOrders,
   getCustomerOrderById,
+  cancelCustomerOrder,
 };

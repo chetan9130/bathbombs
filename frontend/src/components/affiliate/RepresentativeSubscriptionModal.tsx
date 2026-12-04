@@ -31,6 +31,7 @@ import { isRepresentativeUser } from '../../types';
 import { accountService } from '../../services/accountService';
 import { affiliateService } from '../../services/affiliateService';
 import { customerAuthService } from '../../services/customerAuthService';
+import { membershipService } from '../../services/membershipService';
 import { ApiError } from '../../services/apiClient';
 
 export interface RepresentativeSubscriptionModalProps {
@@ -375,11 +376,18 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
         }
       }
 
-      // 2. Submit affiliate application in PENDING status for Admin review
-      await affiliateService.registerAffiliate({
-        username: cleanUsername,
-        avatar: isPhotoCustom ? avatarUrl : undefined,
-      });
+      // 2. Submit affiliate application (if not already registered)
+      try {
+        await affiliateService.registerAffiliate({
+          username: cleanUsername,
+          avatar: isPhotoCustom ? avatarUrl : undefined,
+        });
+      } catch (regErr: any) {
+        // If user already submitted an application earlier (e.g. retrying payment after cancelling Stripe), continue to checkout
+        if (!(regErr instanceof ApiError && regErr.statusCode === 409 && /already/i.test(regErr.displayMessage))) {
+          throw regErr;
+        }
+      }
 
       // Refresh current user data
       const refreshed = await customerAuthService.getCurrentUser();
@@ -391,19 +399,14 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
         window.dispatchEvent(new CustomEvent('ilovesurprises_user_updated'));
       }
 
-      window.dispatchEvent(
-        new CustomEvent('ils_consultant_subscribed', {
-          detail: { username: cleanUsername, fullName },
-        })
-      );
-      window.dispatchEvent(new CustomEvent('ils_affiliate_updated'));
+      // 3. Create Stripe Checkout session for the selected Representative Membership plan + Starter Kit
+      const checkout = await membershipService.createCheckout(selectedPlan, selectedKit);
+      if (checkout?.checkoutUrl) {
+        window.location.href = checkout.checkoutUrl;
+        return;
+      }
 
-      onShowToast?.(
-        `Application submitted for Admin review, ${fullName}! Your storefront URL will be created and activated once approved.`,
-        { title: 'Application Submitted', type: 'success' }
-      );
-
-      setStep('success');
+      throw new Error('Unable to initialize Stripe Checkout for your representative membership. Please try again.');
     } catch (err: any) {
       const message =
         err instanceof ApiError

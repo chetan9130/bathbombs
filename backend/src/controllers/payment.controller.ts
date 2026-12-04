@@ -26,6 +26,13 @@ export const createCheckout = async (req: Request, res: Response, next: NextFunc
         return;
       }
       let guestUser = await prisma.user.findUnique({ where: { email: guestEmail } });
+      if (guestUser && req.body.paymentMethod === 'cod') {
+        res.status(401).json({
+          status: 'error',
+          message: 'An account with this email already exists. Please sign in to place a Cash on Delivery order.',
+        });
+        return;
+      }
       if (!guestUser) {
         const nameParts = (req.body.shippingAddress?.fullName || 'Customer').trim().split(' ');
         const passwordHash = await hashPassword(crypto.randomUUID());
@@ -70,15 +77,35 @@ export const getPaymentStatus = async (req: Request, res: Response, next: NextFu
   }
 };
 
+export const validateCoupon = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const { code, subtotal } = req.body;
+    const result = await paymentService.validateCoupon(code, Number(subtotal || 0), req.user?.id);
+    res.status(200).json({ status: 'success', data: result });
+  } catch (error) {
+    sendPaymentError(error, res, next);
+  }
+};
+
 /** Stripe webhook. Needs the raw request body for signature verification. */
 export const handleWebhook = async (req: Request, res: Response): Promise<void> => {
   try {
     await paymentService.handleWebhook(req.body as Buffer, req.header('stripe-signature'));
     res.status(200).json({ received: true });
   } catch (error: any) {
-    console.error('[payments] Webhook rejected:', error?.message);
-    res.status(400).json({ status: 'error', message: 'Webhook verification failed' });
+    if (error instanceof PaymentError) {
+      console.error('[payments] Webhook rejected:', error.message);
+      res.status(error.statusCode).json({ status: 'error', message: error.message });
+      return;
+    }
+    if (error?.type === 'StripeSignatureVerificationError') {
+      console.error('[payments] Webhook signature verification failed:', error?.message);
+      res.status(400).json({ status: 'error', message: 'Webhook verification failed' });
+      return;
+    }
+    console.error('[payments] Webhook processing error:', error?.message);
+    res.status(500).json({ status: 'error', message: 'Webhook processing failed' });
   }
 };
 
-export const paymentController = { createCheckout, getPaymentStatus, handleWebhook };
+export const paymentController = { createCheckout, getPaymentStatus, validateCoupon, handleWebhook };

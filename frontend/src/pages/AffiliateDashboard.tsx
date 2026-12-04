@@ -261,6 +261,49 @@ export const AffiliateDashboard: React.FC<AffiliateDashboardProps> = ({
     const handleUpdate = () => loadAffiliateData();
     window.addEventListener('ils_affiliate_updated', handleUpdate);
 
+    // Handle Stripe Checkout return for Representative Membership payments
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('membership_session_id');
+      const planId = params.get('plan_id');
+      const cancelled = params.get('membership_cancelled');
+
+      if (sessionId && planId) {
+        import('../services/membershipService')
+          .then(({ membershipService }) => membershipService.subscribe(planId, sessionId))
+          .then(() => {
+            onShowToast('Membership payment verified! Your representative plan is now active.', {
+              title: 'Membership Activated',
+              type: 'success',
+            });
+            window.dispatchEvent(new CustomEvent('ils_affiliate_updated'));
+            loadAffiliateData();
+          })
+          .catch((err: any) => {
+            onShowToast(err?.message || 'We could not verify your membership payment yet. Please refresh shortly.', {
+              title: 'Verification Pending',
+              type: 'info',
+            });
+          })
+          .finally(() => {
+            params.delete('membership_session_id');
+            params.delete('plan_id');
+            const nextSearch = params.toString();
+            const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`;
+            window.history.replaceState({}, '', cleanUrl);
+          });
+      } else if (cancelled) {
+        onShowToast('Membership checkout was cancelled. No payment was taken.', {
+          title: 'Checkout Cancelled',
+          type: 'info',
+        });
+        params.delete('membership_cancelled');
+        const nextSearch = params.toString();
+        const cleanUrl = `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ''}`;
+        window.history.replaceState({}, '', cleanUrl);
+      }
+    }
+
     return () => {
       clearTimeout(watchdog);
       controller.abort();

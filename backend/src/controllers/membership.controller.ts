@@ -148,6 +148,169 @@ export const getMyMembership = async (req: Request, res: Response, next: NextFun
   }
 };
 
+const MEMBERSHIP_ALLOWED_ORIGINS = [
+  'https://ilovesurprises.com',
+  'https://www.ilovesurprises.com',
+  'https://177.7.41.135',
+  'http://177.7.41.135',
+  'http://localhost:5173',
+  'http://localhost:4173',
+  'http://localhost:3000',
+  'http://127.0.0.1:5173',
+  'http://127.0.0.1:3000',
+];
+
+const STARTER_KIT_CATALOG: Record<string, { name: string; priceCents: number; description: string }> = {
+  'kit-standard': {
+    name: 'Essential Launch Starter Kit',
+    priceCents: 4900,
+    description: 'Reveal candle, surprise ring candle, 2 bath bombs, and digital launch guides.',
+  },
+  'kit-pro': {
+    name: 'Pro Ambassador Starter Kit',
+    priceCents: 9900,
+    description: '4 best-selling cash candles, 2 bath bombs, 2 wax melts, scent strips & catalogs.',
+  },
+};
+
+const resolveMembershipCheckoutItem = async (planId: string) => {
+  const plans = await membershipService.listMembershipPlans();
+  const dbPlan = plans.find((p: any) => p.id === planId || p.slug === planId);
+  if (dbPlan) {
+    return {
+      resolvedPlanId: dbPlan.id,
+      name: `${dbPlan.name} Membership`,
+      description: dbPlan.description || 'I Love Surprises Representative Membership',
+      amountCents: Math.round(Number(dbPlan.price) * 100),
+    };
+  }
+
+  const pricing = await membershipService.getMembershipPricingConfig();
+  const monthly = Number(pricing.monthlyPrice || 19.99);
+  const sixDiscount = Number(pricing.sixMonthDiscount ?? 10);
+  const twelveDiscount = Number(pricing.twelveMonthDiscount ?? 15);
+  const findByInterval = (interval: string) =>
+    plans.find((p: any) => String(p.interval || '').toUpperCase() === interval)?.id;
+
+  if (planId === 'six_month' || planId === 'semi_annual') {
+    const total = Number((monthly * 6 * (1 - sixDiscount / 100)).toFixed(2));
+    return {
+      resolvedPlanId: findByInterval('6_MONTH') || plans[0]?.id || planId,
+      name: '6-Month Prepaid Representative Membership',
+      description: `6 months prepaid (${sixDiscount}% savings)`,
+      amountCents: Math.round(total * 100),
+    };
+  }
+  if (planId === 'twelve_month' || planId === 'annual') {
+    const total = Number((monthly * 12 * (1 - twelveDiscount / 100)).toFixed(2));
+    return {
+      resolvedPlanId: findByInterval('ANNUAL') || plans[0]?.id || planId,
+      name: '12-Month Annual VIP Representative Membership',
+      description: `12 months prepaid (${twelveDiscount}% savings)`,
+      amountCents: Math.round(total * 100),
+    };
+  }
+  if (planId === 'monthly') {
+    return {
+      resolvedPlanId: findByInterval('MONTHLY') || plans[0]?.id || planId,
+      name: 'Monthly Representative License',
+      description: 'Representative storefront & 5-level commission license',
+      amountCents: Math.round(monthly * 100),
+    };
+  }
+
+  return null;
+};
+
+export const createMembershipCheckout = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const userId = (req as any).user?.id;
+    const userEmail = (req as any).user?.email;
+    if (!userId) {
+      res.status(401).json({ status: 'error', message: 'Authentication required' });
+      return;
+    }
+    const { planId, starterKitId } = req.body;
+    const resolved = await resolveMembershipCheckoutItem(planId);
+    if (!resolved) {
+      res.status(404).json({ status: 'error', message: 'Membership plan not found' });
+      return;
+    }
+    const { config } = await import('../config/env');
+    if (!config.stripeSecretKey) {
+      res.status(503).json({ status: 'error', message: 'Payment gateway is not configured on the server.' });
+      return;
+    }
+    const Stripe = (await import('stripe')).default;
+    const stripe = new Stripe(config.stripeSecretKey);
+
+    const requestOrigin = req.get('origin')?.replace(/\/+$/, '');
+    const baseUrl =
+      requestOrigin && MEMBERSHIP_ALLOWED_ORIGINS.includes(requestOrigin)
+        ? requestOrigin
+        : config.frontendUrl.replace(/\/+$/, '');
+
+    const lineItems: Array<{
+      quantity: number;
+      price_data: {
+        currency: string;
+        unit_amount: number;
+        product_data: { name: string; description?: string };
+      };
+    }> = [
+      {
+        quantity: 1,
+        price_data: {
+          currency: 'usd',
+          unit_amount: resolved.amountCents,
+          product_data: {
+            name: resolved.name,
+            description: resolved.description,
+          },
+        },
+      },
+    ];
+
+    if (starterKitId && STARTER_KIT_CATALOG[starterKitId]) {
+      const kit = STARTER_KIT_CATALOG[starterKitId];
+      lineItems.push({
+        quantity: 1,
+        price_data: {
+          currency: 'usd',
+          unit_amount: kit.priceCents,
+          product_data: {
+            name: kit.name,
+            description: kit.description,
+          },
+        },
+      });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      client_reference_id: userId,
+      customer_email: userEmail || undefined,
+      line_items: lineItems,
+      metadata: {
+        type: 'membership',
+        planId: resolved.resolvedPlanId,
+        requestedPlan: planId,
+        starterKitId: starterKitId || '',
+        userId,
+      },
+      success_url: `${baseUrl}/affiliate?membership_session_id={CHECKOUT_SESSION_ID}&plan_id=${encodeURIComponent(resolved.resolvedPlanId)}`,
+      cancel_url: `${baseUrl}/affiliate?membership_cancelled=1`,
+    });
+
+    res.status(200).json({
+      status: 'success',
+      data: { checkoutUrl: session.url, sessionId: session.id, planId: resolved.resolvedPlanId },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const subscribe = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const userId = (req as any).user?.id;
@@ -169,7 +332,9 @@ export const subscribe = async (req: Request, res: Response, next: NextFunction)
           if (
             session &&
             session.payment_status === 'paid' &&
-            (!session.client_reference_id || session.client_reference_id === userId)
+            session.client_reference_id === userId &&
+            session.metadata?.type === 'membership' &&
+            session.metadata?.planId === planId
           ) {
             isVerifiedPayment = true;
           }
@@ -180,11 +345,9 @@ export const subscribe = async (req: Request, res: Response, next: NextFunction)
     }
 
     if (!isVerifiedPayment) {
-      const pendingMembership = await membershipService.assignMembership(userId, planId, 'PENDING');
       res.status(402).json({
         status: 'error',
         message: 'Payment verification is required before activating a representative membership plan.',
-        data: { membership: pendingMembership },
       });
       return;
     }
@@ -211,5 +374,6 @@ export const membershipController = {
   assignMembership,
   deleteMembership,
   getMyMembership,
+  createMembershipCheckout,
   subscribe,
 };

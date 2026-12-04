@@ -1,9 +1,12 @@
 import { Router } from 'express';
 import { cartController } from '../controllers/cart.controller';
+import { optionalAuthenticate } from '../middlewares/auth.middleware';
 import { validateRequest } from '../middlewares/validate.middleware';
 import { addToCartSchema, updateCartItemSchema } from '../validation/cart.validation';
 
 export const cartRouter = Router();
+
+cartRouter.use(optionalAuthenticate);
 
 /**
  * @openapi
