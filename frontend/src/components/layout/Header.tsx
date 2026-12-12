@@ -210,6 +210,9 @@ export const Header: React.FC<HeaderProps> = ({
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMegaCategory, setActiveMegaCategory] = useState<string | null>(null);
   const [displayedMegaCategory, setDisplayedMegaCategory] = useState<string | null>(null);
+  const [megaAnchorLeft, setMegaAnchorLeft] = useState<number>(0);
+  const megaTriggerRectRef = useRef<{ left: number; width: number } | null>(null);
+  const megaPanelRef = useRef<HTMLDivElement | null>(null);
   const megaMenuTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const megaMenuCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [expandedMobileCategory, setExpandedMobileCategory] = useState<string | null>(null);
@@ -303,7 +306,24 @@ export const Header: React.FC<HeaderProps> = ({
     return () => clearTimeout(timeout);
   }, [typedPlaceholderText, isTypingDeleting, searchPlaceholderIndex, isDesktopSearchFocused, isMobileSearchFocused, searchQuery]);
 
-  const handleMegaEnter = (catId: string) => {
+  const updateMegaPosition = useCallback(() => {
+    const navEl = desktopNavRef.current;
+    const trigger = megaTriggerRectRef.current;
+    if (!navEl || !trigger) return;
+    const navWidth = navEl.clientWidth;
+    const panelWidth = megaPanelRef.current?.offsetWidth || 560;
+    const desiredLeft = trigger.left;
+    const clampedLeft = Math.max(0, Math.min(desiredLeft, Math.max(0, navWidth - panelWidth)));
+    setMegaAnchorLeft(clampedLeft);
+  }, []);
+
+  useEffect(() => {
+    if (!displayedMegaCategory) return;
+    const raf = requestAnimationFrame(updateMegaPosition);
+    return () => cancelAnimationFrame(raf);
+  }, [displayedMegaCategory, updateMegaPosition]);
+
+  const handleMegaEnter = (catId: string, triggerEl?: HTMLElement | null) => {
     if (megaMenuTimerRef.current) {
       clearTimeout(megaMenuTimerRef.current);
       megaMenuTimerRef.current = null;
@@ -311,6 +331,19 @@ export const Header: React.FC<HeaderProps> = ({
     if (megaMenuCloseTimerRef.current) {
       clearTimeout(megaMenuCloseTimerRef.current);
       megaMenuCloseTimerRef.current = null;
+    }
+    if (triggerEl && desktopNavRef.current) {
+      const navRect = desktopNavRef.current.getBoundingClientRect();
+      const triggerRect = triggerEl.getBoundingClientRect();
+      megaTriggerRectRef.current = {
+        left: triggerRect.left - navRect.left,
+        width: triggerRect.width,
+      };
+      const navWidth = desktopNavRef.current.clientWidth;
+      const estPanelWidth = megaPanelRef.current?.offsetWidth || 560;
+      setMegaAnchorLeft(
+        Math.max(0, Math.min(triggerRect.left - navRect.left, Math.max(0, navWidth - estPanelWidth)))
+      );
     }
     setActiveMegaCategory(catId);
     setDisplayedMegaCategory(catId);
@@ -1812,8 +1845,8 @@ export const Header: React.FC<HeaderProps> = ({
                   <div
                     key={cat.id}
                     className="relative group shrink-0"
-                    onMouseEnter={() => {
-                      if (hasSub) handleMegaEnter(cat.id);
+                    onMouseEnter={(e) => {
+                      if (hasSub) handleMegaEnter(cat.id, e.currentTarget);
                       else handleMegaLeave();
                       // Proactively prefetch on hover for 0ms click transitions
                       productService.getProductsByCollection(cat.slug, { page: 1, limit: 16, sort: 'featured' }).catch(() => {});
@@ -1927,6 +1960,26 @@ export const Header: React.FC<HeaderProps> = ({
                   </a>
                 );
               })}
+
+              {/* Videos Direct Utility Link */}
+              <a
+                href="/videos"
+                onMouseEnter={handleMegaLeave}
+                onClick={(e) => {
+                  if (!isModifiedEvent(e)) {
+                    e.preventDefault();
+                    onNavigate?.('videos');
+                  }
+                }}
+                className={`flex items-center gap-0.5 min-[1220px]:gap-1 xl:gap-1.5 px-1 min-[1200px]:px-1.5 xl:px-2 py-0.5 rounded-full text-[11px] min-[1200px]:text-[11.5px] min-[1360px]:text-[12px] 2xl:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none shrink-0 ${
+                  activeView === 'videos'
+                    ? 'text-[#D30915] bg-[#fff0f3]'
+                    : 'text-[#141219] hover:text-[#D30915] hover:bg-[#fff9fb]'
+                }`}
+              >
+                <Video className="w-3.5 h-3.5 text-[#D30915] shrink-0" />
+                <span>Videos</span>
+              </a>
             </div>
 
             {/* Desktop Mega Menu Dropdown */}
@@ -1937,20 +1990,23 @@ export const Header: React.FC<HeaderProps> = ({
 
               return (
                 <div
-                  className="absolute left-0 right-0 top-full pt-1.5 z-50 pointer-events-none"
+                  className="absolute top-full pt-1.5 z-50 pointer-events-none"
                   style={{
-                    transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
+                    left: `${megaAnchorLeft}px`,
+                    transition: 'left 0.22s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1), transform 0.28s cubic-bezier(0.16, 1, 0.3, 1)',
                     opacity: isMegaOpen ? 1 : 0,
-                    transform: isMegaOpen ? 'translateY(0)' : 'translateY(12px)',
+                    transform: isMegaOpen ? 'translateY(0)' : 'translateY(10px)',
                     pointerEvents: isMegaOpen ? 'auto' : 'none',
                     overflow: 'visible',
-                    width: '100%',
+                    width: 'fit-content',
+                    maxWidth: '100%',
                   }}
                   onMouseEnter={handleMegaMenuPanelEnter}
                   onMouseLeave={handleMegaLeave}
                 >
                   {/* Parent Mega Menu Container */}
                   <div
+                    ref={megaPanelRef}
                     className="bg-white rounded-b-[16px] border border-stone-200 border-t-0 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.1)] relative"
                     style={{
                       width: 'fit-content',
