@@ -19,26 +19,52 @@ export const videoController = {
     }
   },
 
-  async getAdminOverview(_req: Request, res: Response, next: NextFunction) {
+  async getAdminOverview(req: Request, res: Response, next: NextFunction) {
     try {
-      const data = await videoService.getAdminOverview();
+      const page = req.query.page ? Number(req.query.page) : 1;
+      const limit = req.query.limit ? Number(req.query.limit) : 25;
+      const rawFilter = String(req.query.filter || 'all').toLowerCase();
+      const filter =
+        rawFilter === 'videos' || rawFilter === 'shorts' || rawFilter === 'hidden'
+          ? rawFilter
+          : 'all';
+      const search = typeof req.query.search === 'string' ? req.query.search : '';
+
+      const data = await videoService.getAdminOverview({ page, limit, filter, search });
       res.status(200).json({ success: true, data });
     } catch (error) {
       next(error);
     }
   },
 
-  async triggerSync(_req: Request, res: Response, next: NextFunction) {
+  async triggerSync(req: Request, res: Response) {
     try {
-      await videoService.syncNow();
+      const mode = req.body?.mode === 'full' ? 'full' : 'incremental';
+
+      if (mode === 'full') {
+        // Kick off full channel backfill in the background so HTTP never times out
+        videoService.syncNow({ mode: 'full' }).catch((err) => {
+          console.error('YouTube full backfill failed:', err?.message);
+        });
+        // Small pause so syncProgress.isSyncing flips to true before returning
+        await new Promise((r) => setTimeout(r, 150));
+        const data = await videoService.getAdminOverview();
+        return res.status(202).json({
+          success: true,
+          message: 'Full YouTube channel sync started in the background. Progress updates live.',
+          data,
+        });
+      }
+
+      const result = await videoService.syncNow({ mode: 'incremental' });
       const data = await videoService.getAdminOverview();
-      res.status(200).json({
+      return res.status(200).json({
         success: true,
-        message: `Synced ${data.videos.length} videos from YouTube successfully.`,
+        message: `Synced ${result.syncedCount} latest videos (${data.counts.total.toLocaleString()} total in gallery).`,
         data,
       });
     } catch (error: any) {
-      res.status(502).json({
+      return res.status(502).json({
         success: false,
         message: error?.message || 'Failed to sync videos from YouTube',
       });
@@ -51,7 +77,6 @@ export const videoController = {
         channelId,
         autoSyncEnabled,
         syncIntervalMinutes,
-        maxVideos,
         pageTitle,
         pageSubtitle,
         featuredVideoId,
@@ -61,7 +86,6 @@ export const videoController = {
         channelId,
         autoSyncEnabled,
         syncIntervalMinutes,
-        maxVideos,
         pageTitle,
         pageSubtitle,
         featuredVideoId,

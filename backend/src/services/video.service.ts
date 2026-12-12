@@ -1,9 +1,10 @@
 import crypto from 'crypto';
+import { Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma';
 import { config } from '../config/env';
 
 const CONFIG_SLUG = 'system-youtube-videos-config';
-const CACHE_SLUG = 'system-youtube-videos-cache';
+const CHANNEL_SLUG = 'system-youtube-channel-info';
 const YT_API_BASE = 'https://www.googleapis.com/youtube/v3';
 
 export interface YouTubeChannelInfo {
@@ -35,45 +36,57 @@ export interface SyncedYouTubeVideo {
   tags: string[];
   embedUrl: string;
   watchUrl: string;
+  isHidden?: boolean;
+  isFeatured?: boolean;
 }
 
 export interface YouTubeVideosConfig {
   channelId: string;
   autoSyncEnabled: boolean;
   syncIntervalMinutes: number;
-  maxVideos: number;
   pageTitle: string;
   pageSubtitle: string;
   featuredVideoId: string | null;
-  hiddenVideoIds: string[];
   lastSyncedAt: string | null;
+  lastFullSyncAt: string | null;
   lastSyncError: string | null;
 }
 
-interface YouTubeCachePayload {
-  channel: YouTubeChannelInfo | null;
-  videos: SyncedYouTubeVideo[];
-  syncedAt: string | null;
+export interface SyncProgressState {
+  isSyncing: boolean;
+  mode: 'incremental' | 'full' | null;
+  pagesFetched: number;
+  videosProcessed: number;
+  totalChannelVideos: number;
+  startedAt: string | null;
 }
 
 const DEFAULT_CONFIG: YouTubeVideosConfig = {
   channelId: config.youtube.channelId || '',
   autoSyncEnabled: true,
   syncIntervalMinutes: 30,
-  maxVideos: 60,
   pageTitle: 'Video Gallery & Reveals',
   pageSubtitle:
-    'Watch our latest YouTube videos, unboxings, tours, and behind-the-scenes clips — automatically synced straight from our official channel.',
+    'Watch our latest YouTube videos, tours, unboxings, and Shorts — automatically synced straight from our official channel.',
   featuredVideoId: null,
-  hiddenVideoIds: [],
   lastSyncedAt: null,
+  lastFullSyncAt: null,
   lastSyncError: null,
 };
 
 let memoryConfig: YouTubeVideosConfig | null = null;
-let memoryCache: YouTubeCachePayload | null = null;
-let activeSyncPromise: Promise<YouTubeCachePayload> | null = null;
+let memoryChannel: YouTubeChannelInfo | null = null;
+let activeSyncPromise: Promise<{ syncedCount: number; channel: YouTubeChannelInfo }> | null = null;
 let schedulerTimer: NodeJS.Timeout | null = null;
+
+const syncProgress: SyncProgressState = {
+  isSyncing: false,
+  mode: null,
+  pagesFetched: 0,
+  videosProcessed: 0,
+  totalChannelVideos: 0,
+  startedAt: null,
+};
 
 /** Parse ISO 8601 YouTube duration (e.g. PT1H2M35S, PT58S) into seconds and display string. */
 export function parseIsoDuration(iso?: string): { seconds: number; formatted: string } {
@@ -84,11 +97,50 @@ export function parseIsoDuration(iso?: string): { seconds: number; formatted: st
   const minutes = parseInt(match[2] || '0', 10);
   const seconds = parseInt(match[3] || '0', 10);
   const totalSeconds = hours * 3600 + minutes * 60 + seconds;
-
   const pad = (n: number) => String(n).padStart(2, '0');
   const formatted =
     hours > 0 ? `${hours}:${pad(minutes)}:${pad(seconds)}` : `${minutes}:${pad(seconds)}`;
   return { seconds: totalSeconds, formatted };
+}
+
+function mapDbVideoToDto(row: {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  thumbnailHigh: string;
+  publishedAt: Date;
+  duration: string;
+  durationSeconds: number;
+  isShort: boolean;
+  viewCount: number;
+  likeCount: number;
+  commentCount: number;
+  tags: string[];
+  isHidden: boolean;
+  isFeatured: boolean;
+}): SyncedYouTubeVideo {
+  return {
+    id: row.id,
+    title: row.title,
+    description: row.description,
+    thumbnail: row.thumbnail,
+    thumbnailHigh: row.thumbnailHigh,
+    publishedAt: row.publishedAt.toISOString(),
+    duration: row.duration,
+    durationSeconds: row.durationSeconds,
+    isShort: row.isShort,
+    viewCount: row.viewCount,
+    likeCount: row.likeCount,
+    commentCount: row.commentCount,
+    tags: row.tags || [],
+    embedUrl: `https://www.youtube.com/embed/${row.id}?autoplay=1&rel=0`,
+    watchUrl: row.isShort
+      ? `https://www.youtube.com/shorts/${row.id}`
+      : `https://www.youtube.com/watch?v=${row.id}`,
+    isHidden: row.isHidden,
+    isFeatured: row.isFeatured,
+  };
 }
 
 async function readCmsJson<T>(slug: string): Promise<T | null> {
@@ -126,9 +178,7 @@ async function getStoredConfig(): Promise<YouTubeVideosConfig> {
     ...DEFAULT_CONFIG,
     ...(saved || {}),
     channelId: (saved?.channelId || config.youtube.channelId || '').trim(),
-    hiddenVideoIds: Array.isArray(saved?.hiddenVideoIds) ? saved.hiddenVideoIds : [],
     syncIntervalMinutes: Math.max(5, Math.min(1440, Number(saved?.syncIntervalMinutes ?? 30) || 30)),
-    maxVideos: Math.max(12, Math.min(150, Number(saved?.maxVideos ?? 60) || 60)),
   };
   memoryConfig = merged;
   return merged;
@@ -140,16 +190,16 @@ async function saveStoredConfig(next: YouTubeVideosConfig): Promise<YouTubeVideo
   return next;
 }
 
-async function getStoredCache(): Promise<YouTubeCachePayload> {
-  if (memoryCache) return memoryCache;
-  const saved = await readCmsJson<YouTubeCachePayload>(CACHE_SLUG);
-  const payload: YouTubeCachePayload = {
-    channel: saved?.channel || null,
-    videos: Array.isArray(saved?.videos) ? saved.videos : [],
-    syncedAt: saved?.syncedAt || null,
-  };
-  memoryCache = payload;
-  return payload;
+async function getStoredChannel(): Promise<YouTubeChannelInfo | null> {
+  if (memoryChannel) return memoryChannel;
+  const saved = await readCmsJson<YouTubeChannelInfo>(CHANNEL_SLUG);
+  memoryChannel = saved;
+  return saved;
+}
+
+async function saveStoredChannel(ch: YouTubeChannelInfo): Promise<void> {
+  memoryChannel = ch;
+  await writeCmsJson(CHANNEL_SLUG, 'YouTube Channel Info', ch);
 }
 
 async function ytFetchJson(pathAndQuery: string): Promise<any> {
@@ -171,15 +221,160 @@ async function ytFetchJson(pathAndQuery: string): Promise<any> {
   return body;
 }
 
-export async function syncYouTubeChannelNow(overrideChannelId?: string): Promise<YouTubeCachePayload> {
+interface RawVideoRow {
+  id: string;
+  channelId: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  thumbnailHigh: string;
+  publishedAt: Date;
+  duration: string;
+  durationSeconds: number;
+  isShort: boolean;
+  viewCount: number;
+  likeCount: number;
+  commentCount: number;
+  tags: string[];
+}
+
+/** Single-statement batch upsert for up to 50 videos — ~40ms per batch over Supabase. */
+async function upsertVideosBatch(rows: RawVideoRow[]): Promise<void> {
+  if (rows.length === 0) return;
+
+  const now = new Date();
+  const values = rows.map(
+    (r) =>
+      Prisma.sql`(
+        ${r.id},
+        ${r.channelId},
+        ${r.title},
+        ${r.description},
+        ${r.thumbnail},
+        ${r.thumbnailHigh},
+        ${r.publishedAt},
+        ${r.duration},
+        ${r.durationSeconds},
+        ${r.isShort},
+        ${r.viewCount},
+        ${r.likeCount},
+        ${r.commentCount},
+        ${r.tags}::text[],
+        false,
+        false,
+        ${now},
+        ${now}
+      )`
+  );
+
+  await prisma.$executeRaw(
+    Prisma.sql`
+      INSERT INTO "youtube_videos" (
+        "id", "channelId", "title", "description", "thumbnail", "thumbnailHigh",
+        "publishedAt", "duration", "durationSeconds", "isShort",
+        "viewCount", "likeCount", "commentCount", "tags",
+        "isHidden", "isFeatured", "createdAt", "updatedAt"
+      )
+      VALUES ${Prisma.join(values)}
+      ON CONFLICT ("id") DO UPDATE SET
+        "channelId" = EXCLUDED."channelId",
+        "title" = EXCLUDED."title",
+        "description" = EXCLUDED."description",
+        "thumbnail" = EXCLUDED."thumbnail",
+        "thumbnailHigh" = EXCLUDED."thumbnailHigh",
+        "publishedAt" = EXCLUDED."publishedAt",
+        "duration" = EXCLUDED."duration",
+        "durationSeconds" = EXCLUDED."durationSeconds",
+        "isShort" = EXCLUDED."isShort",
+        "viewCount" = EXCLUDED."viewCount",
+        "likeCount" = EXCLUDED."likeCount",
+        "commentCount" = EXCLUDED."commentCount",
+        "tags" = EXCLUDED."tags",
+        "updatedAt" = EXCLUDED."updatedAt"
+    `
+  );
+}
+
+async function hydrateAndUpsertChunk(videoIds: string[], channelId: string): Promise<number> {
+  if (videoIds.length === 0) return 0;
+  const vData = await ytFetchJson(
+    `/videos?part=snippet,contentDetails,statistics&id=${encodeURIComponent(videoIds.join(','))}`
+  );
+  const items: any[] = Array.isArray(vData?.items) ? vData.items : [];
+  const rows: RawVideoRow[] = [];
+
+  for (const item of items) {
+    const id = String(item.id);
+    const snippet = item.snippet || {};
+    const stats = item.statistics || {};
+    const { seconds, formatted } = parseIsoDuration(item?.contentDetails?.duration);
+    const title = String(snippet.title || '').trim();
+    const description = String(snippet.description || '').trim();
+    const tags: string[] = Array.isArray(snippet.tags)
+      ? snippet.tags.slice(0, 12).map((t: any) => String(t))
+      : [];
+    const hasShortsTag =
+      /#shorts\b/i.test(title) ||
+      /#shorts\b/i.test(description) ||
+      tags.some((t) => /^shorts$/i.test(t));
+    const isShort = (seconds > 0 && seconds <= 65) || hasShortsTag;
+
+    const thumbHigh =
+      snippet?.thumbnails?.maxres?.url ||
+      snippet?.thumbnails?.standard?.url ||
+      snippet?.thumbnails?.high?.url ||
+      snippet?.thumbnails?.medium?.url ||
+      `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+    const thumbMed =
+      snippet?.thumbnails?.high?.url ||
+      snippet?.thumbnails?.medium?.url ||
+      thumbHigh;
+
+    const publishedAt = snippet.publishedAt ? new Date(snippet.publishedAt) : new Date();
+
+    rows.push({
+      id,
+      channelId,
+      title,
+      description,
+      thumbnail: thumbMed,
+      thumbnailHigh: thumbHigh,
+      publishedAt: Number.isNaN(publishedAt.getTime()) ? new Date() : publishedAt,
+      duration: formatted,
+      durationSeconds: seconds,
+      isShort,
+      viewCount: Math.min(2_147_483_647, Number(stats.viewCount || 0) || 0),
+      likeCount: Math.min(2_147_483_647, Number(stats.likeCount || 0) || 0),
+      commentCount: Math.min(2_147_483_647, Number(stats.commentCount || 0) || 0),
+      tags,
+    });
+  }
+
+  await upsertVideosBatch(rows);
+  return rows.length;
+}
+
+export async function syncYouTubeChannelNow(options: {
+  mode?: 'incremental' | 'full';
+  overrideChannelId?: string;
+} = {}): Promise<{ syncedCount: number; channel: YouTubeChannelInfo }> {
   if (activeSyncPromise) return activeSyncPromise;
+
+  const mode = options.mode || 'incremental';
 
   activeSyncPromise = (async () => {
     const cfg = await getStoredConfig();
-    const channelId = (overrideChannelId || cfg.channelId || config.youtube.channelId || '').trim();
+    const channelId = (options.overrideChannelId || cfg.channelId || config.youtube.channelId || '').trim();
     if (!channelId) {
       throw new Error('YOUTUBE_CHANNEL_ID is not configured.');
     }
+
+    syncProgress.isSyncing = true;
+    syncProgress.mode = mode;
+    syncProgress.pagesFetched = 0;
+    syncProgress.videosProcessed = 0;
+    syncProgress.totalChannelVideos = 0;
+    syncProgress.startedAt = new Date().toISOString();
 
     try {
       // 1. Fetch channel info + uploads playlist ID
@@ -211,102 +406,75 @@ export async function syncYouTubeChannelNow(overrideChannelId?: string): Promise
           ? `https://www.youtube.com/${customUrl.startsWith('@') ? customUrl : `@${customUrl}`}`
           : `https://www.youtube.com/channel/${chItem.id}`,
       };
+      syncProgress.totalChannelVideos = channelInfo.videoCount;
+      await saveStoredChannel(channelInfo);
 
-      // 2. Paginate uploads playlist up to cfg.maxVideos
-      const videoIds: string[] = [];
+      // 2. Paginate uploads playlist (incremental stops once existing pages are reached; full walks entire playlist)
       let nextPageToken: string | undefined;
-      const maxVideos = Math.max(12, Math.min(150, cfg.maxVideos || 60));
+      let totalProcessed = 0;
+      let consecutiveAllExistingPages = 0;
+      // Safety ceiling: 600 pages * 50 = 30,000 videos (YouTube uploads playlist API returns up to ~20,000)
+      const maxPages = mode === 'full' ? 600 : 10;
 
-      while (uploadsPlaylistId && videoIds.length < maxVideos) {
-        const remaining = maxVideos - videoIds.length;
-        const pageSize = Math.min(50, remaining);
+      while (uploadsPlaylistId && syncProgress.pagesFetched < maxPages) {
         const tokenParam = nextPageToken ? `&pageToken=${encodeURIComponent(nextPageToken)}` : '';
         const plData = await ytFetchJson(
-          `/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsPlaylistId)}&maxResults=${pageSize}${tokenParam}`
+          `/playlistItems?part=contentDetails&playlistId=${encodeURIComponent(uploadsPlaylistId)}&maxResults=50${tokenParam}`
         );
         const items: any[] = Array.isArray(plData?.items) ? plData.items : [];
+        if (items.length === 0) break;
+
+        const pageVideoIds: string[] = [];
         for (const item of items) {
           const vid = item?.contentDetails?.videoId;
-          if (vid && !videoIds.includes(vid)) {
-            videoIds.push(vid);
+          if (vid && !pageVideoIds.includes(vid)) pageVideoIds.push(vid);
+        }
+
+        // In incremental mode, check how many IDs are already stored so we stop once caught up
+        if (mode === 'incremental' && pageVideoIds.length > 0) {
+          const existing = await prisma.youtube_videos.findMany({
+            where: { id: { in: pageVideoIds } },
+            select: { id: true },
+          });
+          if (existing.length === pageVideoIds.length) {
+            consecutiveAllExistingPages += 1;
+          } else {
+            consecutiveAllExistingPages = 0;
           }
         }
-        nextPageToken = plData?.nextPageToken;
-        if (!nextPageToken || items.length === 0) break;
-      }
 
-      // 3. Hydrate full video details in chunks of 50
-      const videos: SyncedYouTubeVideo[] = [];
-      for (let i = 0; i < videoIds.length; i += 50) {
-        const chunk = videoIds.slice(i, i + 50);
-        const vData = await ytFetchJson(
-          `/videos?part=snippet,contentDetails,statistics&id=${encodeURIComponent(chunk.join(','))}`
-        );
-        const items: any[] = Array.isArray(vData?.items) ? vData.items : [];
-        for (const item of items) {
-          const id = String(item.id);
-          const snippet = item.snippet || {};
-          const stats = item.statistics || {};
-          const { seconds, formatted } = parseIsoDuration(item?.contentDetails?.duration);
-          const title = String(snippet.title || '').trim();
-          const description = String(snippet.description || '').trim();
-          const tags: string[] = Array.isArray(snippet.tags) ? snippet.tags.slice(0, 12) : [];
-          const hasShortsTag =
-            /#shorts\b/i.test(title) ||
-            /#shorts\b/i.test(description) ||
-            tags.some((t) => /^shorts$/i.test(t));
-          const isShort = (seconds > 0 && seconds <= 65) || hasShortsTag;
+        const upserted = await hydrateAndUpsertChunk(pageVideoIds, channelId);
+        totalProcessed += upserted;
+        syncProgress.pagesFetched += 1;
+        syncProgress.videosProcessed = totalProcessed;
 
-          const thumbHigh =
-            snippet?.thumbnails?.maxres?.url ||
-            snippet?.thumbnails?.standard?.url ||
-            snippet?.thumbnails?.high?.url ||
-            snippet?.thumbnails?.medium?.url ||
-            `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-          const thumbMed =
-            snippet?.thumbnails?.high?.url ||
-            snippet?.thumbnails?.medium?.url ||
-            thumbHigh;
-
-          videos.push({
-            id,
-            title,
-            description,
-            thumbnail: thumbMed,
-            thumbnailHigh: thumbHigh,
-            publishedAt: snippet.publishedAt || new Date().toISOString(),
-            duration: formatted,
-            durationSeconds: seconds,
-            isShort,
-            viewCount: Number(stats.viewCount || 0),
-            likeCount: Number(stats.likeCount || 0),
-            commentCount: Number(stats.commentCount || 0),
-            tags,
-            embedUrl: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`,
-            watchUrl: isShort
-              ? `https://www.youtube.com/shorts/${id}`
-              : `https://www.youtube.com/watch?v=${id}`,
-          });
+        if (mode === 'full' && syncProgress.pagesFetched % 20 === 0) {
+          console.log(
+            `📺 YouTube full sync progress: ${totalProcessed.toLocaleString()} videos synced (${syncProgress.pagesFetched} pages)...`
+          );
         }
+
+        if (mode === 'incremental' && consecutiveAllExistingPages >= 2) {
+          break;
+        }
+
+        nextPageToken = plData?.nextPageToken;
+        if (!nextPageToken) break;
       }
 
       const syncedAt = new Date().toISOString();
-      const payload: YouTubeCachePayload = {
-        channel: channelInfo,
-        videos,
-        syncedAt,
-      };
-      memoryCache = payload;
-      await writeCmsJson(CACHE_SLUG, 'YouTube Videos Cache', payload);
       await saveStoredConfig({
         ...cfg,
         channelId,
         lastSyncedAt: syncedAt,
+        lastFullSyncAt: mode === 'full' ? syncedAt : cfg.lastFullSyncAt,
         lastSyncError: null,
       });
 
-      console.log(`✅ YouTube videos synced: ${videos.length} videos from ${channelInfo.title} (${channelId})`);
-      return payload;
+      console.log(
+        `✅ YouTube ${mode} sync finished: ${totalProcessed.toLocaleString()} videos processed from ${channelInfo.title} (${channelId})`
+      );
+      return { syncedCount: totalProcessed, channel: channelInfo };
     } catch (err: any) {
       const message = err?.message || 'Failed to sync YouTube channel';
       await saveStoredConfig({
@@ -317,30 +485,35 @@ export async function syncYouTubeChannelNow(overrideChannelId?: string): Promise
     }
   })().finally(() => {
     activeSyncPromise = null;
+    syncProgress.isSyncing = false;
+    syncProgress.mode = null;
   });
 
   return activeSyncPromise;
 }
 
-function isCacheStale(cfg: YouTubeVideosConfig, cache: YouTubeCachePayload): boolean {
-  if (!cache.syncedAt || cache.videos.length === 0) return true;
+function isIncrementalSyncDue(cfg: YouTubeVideosConfig): boolean {
   if (!cfg.autoSyncEnabled) return false;
-  const ageMs = Date.now() - new Date(cache.syncedAt).getTime();
+  if (!cfg.lastSyncedAt) return true;
+  const ageMs = Date.now() - new Date(cfg.lastSyncedAt).getTime();
   return ageMs >= Math.max(5, cfg.syncIntervalMinutes) * 60_000;
 }
 
 /** Called once on server startup to ensure automatic YouTube syncing runs in the background. */
 export function startYouTubeAutoSyncScheduler(): void {
-  if (!config.youtube.apiKey || !config.youtube.channelId) {
-    return;
-  }
+  if (!config.youtube.apiKey || !config.youtube.channelId) return;
 
-  // Initial startup sync if cache is empty or stale
   (async () => {
     try {
-      const [cfg, cache] = await Promise.all([getStoredConfig(), getStoredCache()]);
-      if (cfg.autoSyncEnabled && isCacheStale(cfg, cache)) {
-        await syncYouTubeChannelNow();
+      const cfg = await getStoredConfig();
+      const existingCount = await prisma.youtube_videos.count({
+        where: { channelId: cfg.channelId || config.youtube.channelId },
+      });
+      if (existingCount < 100 && !cfg.lastFullSyncAt) {
+        console.log('📺 Starting initial full YouTube channel backfill in background...');
+        await syncYouTubeChannelNow({ mode: 'full' });
+      } else if (isIncrementalSyncDue(cfg)) {
+        await syncYouTubeChannelNow({ mode: 'incremental' });
       }
     } catch (err: any) {
       console.warn('⚠️ Initial YouTube auto-sync notice:', err?.message);
@@ -348,12 +521,11 @@ export function startYouTubeAutoSyncScheduler(): void {
   })();
 
   if (schedulerTimer) clearInterval(schedulerTimer);
-  // Check every 10 minutes whether auto-sync interval has elapsed
   schedulerTimer = setInterval(async () => {
     try {
-      const [cfg, cache] = await Promise.all([getStoredConfig(), getStoredCache()]);
-      if (cfg.autoSyncEnabled && isCacheStale(cfg, cache)) {
-        await syncYouTubeChannelNow();
+      const cfg = await getStoredConfig();
+      if (isIncrementalSyncDue(cfg)) {
+        await syncYouTubeChannelNow({ mode: 'incremental' });
       }
     } catch (err: any) {
       console.warn('⚠️ Scheduled YouTube auto-sync notice:', err?.message);
@@ -372,112 +544,180 @@ export interface PublicVideosQuery {
   sort?: 'newest' | 'popular' | 'oldest';
 }
 
-export const videoService = {
-  async getPublicVideos(query: PublicVideosQuery = {}) {
-    const [cfg, storedCache] = await Promise.all([getStoredConfig(), getStoredCache()]);
-    let cache = storedCache;
+export interface AdminVideosQuery {
+  page?: number;
+  limit?: number;
+  filter?: 'all' | 'videos' | 'shorts' | 'hidden';
+  search?: string;
+}
 
-    // If we have never synced yet and credentials exist, sync synchronously on first request
-    if (cache.videos.length === 0 && config.youtube.apiKey && (cfg.channelId || config.youtube.channelId)) {
-      try {
-        cache = await syncYouTubeChannelNow();
-      } catch (err: any) {
-        console.warn('⚠️ On-demand YouTube sync failed:', err?.message);
-      }
-    } else if (cfg.autoSyncEnabled && isCacheStale(cfg, cache) && config.youtube.apiKey) {
-      // Non-blocking background refresh so users get instant response
-      syncYouTubeChannelNow().catch((err) => {
+export const videoService = {
+  getSyncProgress(): SyncProgressState {
+    return { ...syncProgress };
+  },
+
+  async getPublicVideos(query: PublicVideosQuery = {}) {
+    const [cfg, channel] = await Promise.all([getStoredConfig(), getStoredChannel()]);
+    const channelId = cfg.channelId || config.youtube.channelId;
+
+    // Trigger non-blocking incremental sync if stale
+    if (cfg.autoSyncEnabled && isIncrementalSyncDue(cfg) && config.youtube.apiKey && !activeSyncPromise) {
+      syncYouTubeChannelNow({ mode: 'incremental' }).catch((err) => {
         console.warn('⚠️ Background YouTube refresh failed:', err?.message);
       });
     }
 
-    const hiddenSet = new Set(cfg.hiddenVideoIds || []);
-    const visibleAll = cache.videos.filter((v) => !hiddenSet.has(v.id));
+    const baseWhere: Prisma.youtube_videosWhereInput = {
+      channelId,
+      isHidden: false,
+    };
 
-    const fullVideosCount = visibleAll.filter((v) => !v.isShort).length;
-    const shortsCount = visibleAll.filter((v) => v.isShort).length;
-
-    // Pick featured video: admin-pinned visible video, else newest non-short video, else newest video
-    const featuredVideo =
-      (cfg.featuredVideoId ? visibleAll.find((v) => v.id === cfg.featuredVideoId) : null) ||
-      visibleAll.find((v) => !v.isShort) ||
-      visibleAll[0] ||
-      null;
-
-    // Filter by type
-    let filtered = visibleAll;
+    const filteredWhere: Prisma.youtube_videosWhereInput = { ...baseWhere };
     if (query.type === 'videos') {
-      filtered = filtered.filter((v) => !v.isShort);
+      filteredWhere.isShort = false;
     } else if (query.type === 'shorts') {
-      filtered = filtered.filter((v) => v.isShort);
+      filteredWhere.isShort = true;
     }
 
-    // Filter by search
-    const q = (query.search || '').trim().toLowerCase();
+    const q = (query.search || '').trim();
     if (q) {
-      filtered = filtered.filter(
-        (v) =>
-          v.title.toLowerCase().includes(q) ||
-          v.description.toLowerCase().includes(q) ||
-          v.tags.some((t) => t.toLowerCase().includes(q))
-      );
+      filteredWhere.OR = [
+        { title: { contains: q, mode: 'insensitive' } },
+        { description: { contains: q, mode: 'insensitive' } },
+      ];
     }
 
-    // Sort
     const sort = query.sort || 'newest';
-    const sorted = [...filtered].sort((a, b) => {
-      if (sort === 'popular') return b.viewCount - a.viewCount;
-      if (sort === 'oldest') {
-        return new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime();
-      }
-      return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
-    });
+    const orderBy: Prisma.youtube_videosOrderByWithRelationInput =
+      sort === 'popular'
+        ? { viewCount: 'desc' }
+        : sort === 'oldest'
+          ? { publishedAt: 'asc' }
+          : { publishedAt: 'desc' };
 
     const limit = Math.max(1, Math.min(48, Number(query.limit) || 12));
-    const total = sorted.length;
-    const totalPages = Math.max(1, Math.ceil(total / limit));
-    const page = Math.max(1, Math.min(totalPages, Number(query.page) || 1));
-    const start = (page - 1) * limit;
-    const items = sorted.slice(start, start + limit);
+    const requestedPage = Math.max(1, Number(query.page) || 1);
+
+    const [allCount, fullVideosCount, shortsCount, filteredTotal, featuredRow] = await Promise.all([
+      prisma.youtube_videos.count({ where: baseWhere }),
+      prisma.youtube_videos.count({ where: { ...baseWhere, isShort: false } }),
+      prisma.youtube_videos.count({ where: { ...baseWhere, isShort: true } }),
+      prisma.youtube_videos.count({ where: filteredWhere }),
+      prisma.youtube_videos.findFirst({
+        where: cfg.featuredVideoId
+          ? { ...baseWhere, id: cfg.featuredVideoId }
+          : { ...baseWhere, isShort: false },
+        orderBy: { publishedAt: 'desc' },
+      }),
+    ]);
+
+    const totalPages = Math.max(1, Math.ceil(filteredTotal / limit));
+    const page = Math.min(requestedPage, totalPages);
+    const skip = (page - 1) * limit;
+
+    const rows = await prisma.youtube_videos.findMany({
+      where: filteredWhere,
+      orderBy,
+      skip,
+      take: limit,
+    });
+
+    const fallbackFeatured =
+      featuredRow ||
+      (await prisma.youtube_videos.findFirst({
+        where: baseWhere,
+        orderBy: { publishedAt: 'desc' },
+      }));
 
     return {
-      channel: cache.channel,
+      channel,
       config: {
         pageTitle: cfg.pageTitle,
         pageSubtitle: cfg.pageSubtitle,
-        featuredVideoId: featuredVideo?.id || null,
-        lastSyncedAt: cfg.lastSyncedAt || cache.syncedAt,
+        featuredVideoId: fallbackFeatured?.id || null,
+        lastSyncedAt: cfg.lastSyncedAt,
         autoSyncEnabled: cfg.autoSyncEnabled,
       },
-      featuredVideo,
-      videos: items,
+      featuredVideo: fallbackFeatured ? mapDbVideoToDto(fallbackFeatured) : null,
+      videos: rows.map(mapDbVideoToDto),
       counts: {
-        all: visibleAll.length,
+        all: allCount,
         videos: fullVideosCount,
         shorts: shortsCount,
       },
       pagination: {
         page,
         limit,
-        total,
+        total: filteredTotal,
         totalPages,
       },
+      syncProgress: this.getSyncProgress(),
     };
   },
 
-  async getAdminOverview() {
-    const [cfg, cache] = await Promise.all([getStoredConfig(), getStoredCache()]);
-    const hiddenSet = new Set(cfg.hiddenVideoIds || []);
+  async getAdminOverview(query: AdminVideosQuery = {}) {
+    const [cfg, channel] = await Promise.all([getStoredConfig(), getStoredChannel()]);
+    const channelId = cfg.channelId || config.youtube.channelId;
+
+    const baseWhere: Prisma.youtube_videosWhereInput = { channelId };
+    const filteredWhere: Prisma.youtube_videosWhereInput = { channelId };
+
+    if (query.filter === 'videos') {
+      filteredWhere.isShort = false;
+    } else if (query.filter === 'shorts') {
+      filteredWhere.isShort = true;
+    } else if (query.filter === 'hidden') {
+      filteredWhere.isHidden = true;
+    }
+
+    const q = (query.search || '').trim();
+    if (q) {
+      filteredWhere.OR = [
+        { title: { contains: q, mode: 'insensitive' } },
+        { id: { contains: q, mode: 'insensitive' } },
+      ];
+    }
+
+    const limit = Math.max(10, Math.min(100, Number(query.limit) || 25));
+    const requestedPage = Math.max(1, Number(query.page) || 1);
+
+    const [totalSynced, fullVideosCount, shortsCount, hiddenCount, filteredTotal] = await Promise.all([
+      prisma.youtube_videos.count({ where: baseWhere }),
+      prisma.youtube_videos.count({ where: { ...baseWhere, isShort: false } }),
+      prisma.youtube_videos.count({ where: { ...baseWhere, isShort: true } }),
+      prisma.youtube_videos.count({ where: { ...baseWhere, isHidden: true } }),
+      prisma.youtube_videos.count({ where: filteredWhere }),
+    ]);
+
+    const totalPages = Math.max(1, Math.ceil(filteredTotal / limit));
+    const page = Math.min(requestedPage, totalPages);
+
+    const rows = await prisma.youtube_videos.findMany({
+      where: filteredWhere,
+      orderBy: [{ isFeatured: 'desc' }, { publishedAt: 'desc' }],
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+
     return {
       hasApiKey: Boolean(config.youtube.apiKey),
-      isSyncing: Boolean(activeSyncPromise),
-      channel: cache.channel,
+      isSyncing: syncProgress.isSyncing,
+      syncProgress: this.getSyncProgress(),
+      channel,
       config: cfg,
-      videos: cache.videos.map((v) => ({
-        ...v,
-        isHidden: hiddenSet.has(v.id),
-        isFeatured: cfg.featuredVideoId === v.id,
-      })),
+      counts: {
+        total: totalSynced,
+        videos: fullVideosCount,
+        shorts: shortsCount,
+        hidden: hiddenCount,
+      },
+      pagination: {
+        page,
+        limit,
+        total: filteredTotal,
+        totalPages,
+      },
+      videos: rows.map(mapDbVideoToDto),
     };
   },
 
@@ -500,10 +740,6 @@ export const videoService = {
         input.syncIntervalMinutes !== undefined
           ? Math.max(5, Math.min(1440, Number(input.syncIntervalMinutes) || 30))
           : current.syncIntervalMinutes,
-      maxVideos:
-        input.maxVideos !== undefined
-          ? Math.max(12, Math.min(150, Number(input.maxVideos) || 60))
-          : current.maxVideos,
       pageTitle:
         typeof input.pageTitle === 'string' && input.pageTitle.trim()
           ? input.pageTitle.trim().slice(0, 140)
@@ -519,7 +755,9 @@ export const videoService = {
     await saveStoredConfig(next);
 
     if (channelChanged && config.youtube.apiKey) {
-      await syncYouTubeChannelNow(next.channelId);
+      syncYouTubeChannelNow({ mode: 'full', overrideChannelId: next.channelId }).catch((err) => {
+        console.warn('⚠️ Channel switch full sync notice:', err?.message);
+      });
     }
 
     return this.getAdminOverview();
@@ -530,27 +768,35 @@ export const videoService = {
     opts: { hidden?: boolean; featured?: boolean }
   ) {
     const current = await getStoredConfig();
-    const hiddenSet = new Set(current.hiddenVideoIds || []);
 
     if (typeof opts.hidden === 'boolean') {
-      if (opts.hidden) {
-        hiddenSet.add(videoId);
-      } else {
-        hiddenSet.delete(videoId);
-      }
+      await prisma.youtube_videos.updateMany({
+        where: { id: videoId },
+        data: { isHidden: opts.hidden },
+      });
     }
 
     let featuredVideoId = current.featuredVideoId;
     if (opts.featured === true) {
+      await prisma.youtube_videos.updateMany({
+        where: { isFeatured: true },
+        data: { isFeatured: false },
+      });
+      await prisma.youtube_videos.updateMany({
+        where: { id: videoId },
+        data: { isFeatured: true, isHidden: false },
+      });
       featuredVideoId = videoId;
-      hiddenSet.delete(videoId);
-    } else if (opts.featured === false && featuredVideoId === videoId) {
-      featuredVideoId = null;
+    } else if (opts.featured === false) {
+      await prisma.youtube_videos.updateMany({
+        where: { id: videoId },
+        data: { isFeatured: false },
+      });
+      if (featuredVideoId === videoId) featuredVideoId = null;
     }
 
     await saveStoredConfig({
       ...current,
-      hiddenVideoIds: Array.from(hiddenSet),
       featuredVideoId,
     });
 

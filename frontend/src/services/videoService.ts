@@ -32,6 +32,15 @@ export interface SyncedYouTubeVideo {
   isFeatured?: boolean;
 }
 
+export interface SyncProgressState {
+  isSyncing: boolean;
+  mode: 'incremental' | 'full' | null;
+  pagesFetched: number;
+  videosProcessed: number;
+  totalChannelVideos: number;
+  startedAt: string | null;
+}
+
 export interface PublicVideosResponse {
   channel: YouTubeChannelInfo | null;
   config: {
@@ -54,26 +63,39 @@ export interface PublicVideosResponse {
     total: number;
     totalPages: number;
   };
+  syncProgress?: SyncProgressState;
 }
 
 export interface YouTubeAdminConfig {
   channelId: string;
   autoSyncEnabled: boolean;
   syncIntervalMinutes: number;
-  maxVideos: number;
   pageTitle: string;
   pageSubtitle: string;
   featuredVideoId: string | null;
-  hiddenVideoIds: string[];
   lastSyncedAt: string | null;
+  lastFullSyncAt?: string | null;
   lastSyncError: string | null;
 }
 
 export interface AdminVideosOverviewResponse {
   hasApiKey: boolean;
   isSyncing: boolean;
+  syncProgress: SyncProgressState;
   channel: YouTubeChannelInfo | null;
   config: YouTubeAdminConfig;
+  counts: {
+    total: number;
+    videos: number;
+    shorts: number;
+    hidden: number;
+  };
+  pagination: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
   videos: SyncedYouTubeVideo[];
 }
 
@@ -103,13 +125,27 @@ export const videoService = {
     return extractData<PublicVideosResponse>(res);
   },
 
-  async fetchAdminVideos(): Promise<AdminVideosOverviewResponse> {
-    const res = await apiClient.get<any>('/api/admin/videos');
+  async fetchAdminVideos(params: {
+    page?: number;
+    limit?: number;
+    filter?: 'all' | 'videos' | 'shorts' | 'hidden';
+    search?: string;
+  } = {}): Promise<AdminVideosOverviewResponse> {
+    const qs = new URLSearchParams();
+    if (params.page) qs.set('page', String(params.page));
+    if (params.limit) qs.set('limit', String(params.limit));
+    if (params.filter && params.filter !== 'all') qs.set('filter', params.filter);
+    if (params.search?.trim()) qs.set('search', params.search.trim());
+    const query = qs.toString();
+    const res = await apiClient.get<any>(`/api/admin/videos${query ? `?${query}` : ''}`);
     return extractData<AdminVideosOverviewResponse>(res);
   },
 
-  async triggerAdminSync(): Promise<{ message?: string; data: AdminVideosOverviewResponse }> {
-    const res = await apiClient.post<any>('/api/admin/videos/sync', {});
+  async triggerAdminSync(mode: 'incremental' | 'full' = 'incremental'): Promise<{
+    message?: string;
+    data: AdminVideosOverviewResponse;
+  }> {
+    const res = await apiClient.post<any>('/api/admin/videos/sync', { mode });
     return {
       message: res?.message,
       data: extractData<AdminVideosOverviewResponse>(res),
@@ -117,7 +153,12 @@ export const videoService = {
   },
 
   async updateAdminConfig(
-    payload: Partial<Pick<YouTubeAdminConfig, 'channelId' | 'autoSyncEnabled' | 'syncIntervalMinutes' | 'maxVideos' | 'pageTitle' | 'pageSubtitle' | 'featuredVideoId'>>
+    payload: Partial<
+      Pick<
+        YouTubeAdminConfig,
+        'channelId' | 'autoSyncEnabled' | 'syncIntervalMinutes' | 'pageTitle' | 'pageSubtitle' | 'featuredVideoId'
+      >
+    >
   ): Promise<AdminVideosOverviewResponse> {
     const res = await apiClient.patch<any>('/api/admin/videos/config', payload);
     return extractData<AdminVideosOverviewResponse>(res);
@@ -127,7 +168,10 @@ export const videoService = {
     videoId: string,
     payload: { hidden?: boolean; featured?: boolean }
   ): Promise<AdminVideosOverviewResponse> {
-    const res = await apiClient.patch<any>(`/api/admin/videos/${encodeURIComponent(videoId)}/visibility`, payload);
+    const res = await apiClient.patch<any>(
+      `/api/admin/videos/${encodeURIComponent(videoId)}/visibility`,
+      payload
+    );
     return extractData<AdminVideosOverviewResponse>(res);
   },
 };

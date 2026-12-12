@@ -831,3 +831,29 @@ enum ProductStatus {
   DRAFT
   ARCHIVED
 }
+
+model youtube_videos {
+  id              String   @id
+  channelId       String
+  title           String
+  description     String   @default("")
+  thumbnail       String
+  thumbnailHigh   String
+  publishedAt     DateTime
+  duration        String   @default("0:00")
+  durationSeconds Int      @default(0)
+  isShort         Boolean  @default(false)
+  viewCount       Int      @default(0)
+  likeCount       Int      @default(0)
+  commentCount    Int      @default(0)
+  tags            String[] @default([])
+  isHidden        Boolean  @default(false)
+  isFeatured      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([channelId, isHidden, publishedAt(sort: Desc)])
+  @@index([channelId, isHidden, isShort, publishedAt(sort: Desc)])
+  @@index([channelId, isHidden, viewCount(sort: Desc)])
+  @@index([isFeatured])
+}
