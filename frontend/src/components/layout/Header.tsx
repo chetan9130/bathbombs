@@ -72,6 +72,7 @@ export interface HeaderProps {
   | 'privacy'
   | 'faqs'
   | 'not-found';
+  activeCollectionHandle?: string;
   onOpenCart?: () => void;
   wishlistCount?: number;
   onOpenAuth?: (mode?: 'login' | 'signup' | 'forgot') => void;
@@ -169,6 +170,7 @@ export const Header: React.FC<HeaderProps> = ({
   cartSubtotal: _cartSubtotal = 0,
   user = null,
   activeView,
+  activeCollectionHandle = '',
   onOpenCart,
   onOpenAuth,
   onLogout,
@@ -1823,9 +1825,17 @@ export const Header: React.FC<HeaderProps> = ({
                     if (homeCat) handleCategoryClick(homeCat);
                   }
                 }}
-                className="flex items-center gap-1 xl:gap-1.5 px-1.5 min-[1200px]:px-2 xl:px-2.5 py-0.5 rounded-full bg-[#FDECEF] hover:bg-[#fcdde3] text-[#D30915] text-[11px] min-[1200px]:text-[11.5px] min-[1360px]:text-[12px] 2xl:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none shrink-0 active:scale-95"
+                className={`flex items-center gap-1 xl:gap-1.5 px-1.5 min-[1200px]:px-2 xl:px-2.5 py-0.5 rounded-full text-[11px] min-[1200px]:text-[11.5px] min-[1360px]:text-[12px] 2xl:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none shrink-0 active:scale-95 ${
+                  activeView === 'home'
+                    ? 'bg-[#FDECEF] hover:bg-[#fcdde3] text-[#D30915]'
+                    : 'text-[#141219] hover:text-[#D30915] hover:bg-[#fff9fb]'
+                }`}
               >
-                <HomeIcon className="w-3.5 h-3.5 text-[#D30915] shrink-0" />
+                <HomeIcon
+                  className={`w-3.5 h-3.5 shrink-0 ${
+                    activeView === 'home' ? 'text-[#D30915]' : 'text-[#716d77]'
+                  }`}
+                />
                 <span>Home</span>
               </a>
 
@@ -1841,6 +1851,26 @@ export const Header: React.FC<HeaderProps> = ({
               ).map((cat) => {
                 const hasSub = cat.id !== 'jewelry' && Boolean(cat.columns && cat.columns.length > 0);
                 const isMegaActive = activeMegaCategory === cat.id;
+                const currentHandle = (
+                  activeCollectionHandle ||
+                  (typeof window !== 'undefined'
+                    ? window.location.pathname.replace(/^\/collections?\//, '').replace(/^\//, '').replace(/\/$/, '')
+                    : '')
+                ).toLowerCase();
+                const isCategoryRouteActive =
+                  activeView === 'collection' &&
+                  Boolean(currentHandle) &&
+                  (cat.slug.toLowerCase() === currentHandle ||
+                    cat.id.toLowerCase() === currentHandle ||
+                    Boolean(
+                      cat.columns?.some((col) =>
+                        col.items.some(
+                          (item) =>
+                            item.slug.toLowerCase() === currentHandle ||
+                            item.id.toLowerCase() === currentHandle
+                        )
+                      )
+                    ));
 
                 return (
                   <div
@@ -1862,10 +1892,13 @@ export const Header: React.FC<HeaderProps> = ({
                           handleCategoryClick(cat);
                         }
                       }}
-                      className={`group flex items-center gap-0.5 min-[1260px]:gap-1 px-1 min-[1200px]:px-1.5 xl:px-2 py-0.5 rounded-full text-[11px] min-[1200px]:text-[11.5px] min-[1360px]:text-[12px] 2xl:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none shrink-0 ${isMegaActive
-                        ? 'text-[#D30915] bg-[#fff0f3]'
-                        : 'text-[#141219] hover:text-[#D30915] hover:bg-[#fff9fb]'
-                        }`}
+                      className={`group flex items-center gap-0.5 min-[1260px]:gap-1 px-1.5 min-[1200px]:px-2 xl:px-2.5 py-0.5 rounded-full text-[11px] min-[1200px]:text-[11.5px] min-[1360px]:text-[12px] 2xl:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none shrink-0 ${
+                        isCategoryRouteActive
+                          ? 'text-[#D30915] bg-[#FDECEF]'
+                          : isMegaActive
+                            ? 'text-[#D30915] bg-[#fff0f3]'
+                            : 'text-[#141219] hover:text-[#D30915] hover:bg-[#fff9fb]'
+                      }`}
                       aria-expanded={isMegaActive}
                     >
                       {cat.slug === 'wax-melts' ? (

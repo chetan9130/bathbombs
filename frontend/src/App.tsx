@@ -2011,6 +2011,7 @@ export function App() {
             cartSubtotal={cartSubtotal}
             user={user}
             activeView={currentView}
+            activeCollectionHandle={selectedCollectionHandle}
             onOpenCart={() => setIsCartOpen(true)}
             onOpenAuth={handleOpenAuth}
             onLogout={handleLogout}
