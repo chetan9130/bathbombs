@@ -13,6 +13,7 @@ import { orderRouter } from './order.routes';
 import { settingsRouter } from './settings.routes';
 import { membershipRouter } from './membership.routes';
 import { appraisalRouter } from './appraisal.routes';
+import { videoRouter } from './video.routes';
 import { adminPayoutRouter, representativePayoutRouter } from './payout.routes';
 
 import { storefrontController } from '../controllers/storefront.controller';
@@ -54,6 +55,7 @@ apiRouter.use('/settings', settingsRouter);
 apiRouter.use('/store-settings', settingsRouter);
 apiRouter.use('/memberships', membershipRouter);
 apiRouter.use('/appraisals', appraisalRouter);
+apiRouter.use('/videos', videoRouter);
 apiRouter.post('/upload', authenticate, requireRole(UserRole.ADMIN, UserRole.STAFF), handleMulterUpload, storefrontController.uploadImage);
 
 export {
@@ -71,6 +73,7 @@ export {
   settingsRouter,
   membershipRouter,
   appraisalRouter,
+  videoRouter,
 };
 
 

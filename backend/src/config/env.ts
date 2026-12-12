@@ -38,5 +38,9 @@ export const config = {
     from: process.env.EMAIL_FROM || process.env.SMTP_FROM || 'support@ilovesurprises.com',
   },
   adminNotificationEmail: process.env.ADMIN_NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL || 'ilovesurprisesdotcom@gmail.com',
+  youtube: {
+    apiKey: process.env.YOUTUBE_API_KEY || '',
+    channelId: process.env.YOUTUBE_CHANNEL_ID || '',
+  },
 };
 

@@ -2,6 +2,7 @@ import { createApp } from './app';
 import { config } from './config/env';
 import { prisma } from './lib/prisma';
 import { warmupProductCatalog } from './services/product.service';
+import { startYouTubeAutoSyncScheduler } from './services/video.service';
 
 const app = createApp();
 
@@ -14,6 +15,8 @@ async function warmupServer(): Promise<void> {
     warmupProductCatalog().catch((err) => {
       console.warn('⚠️ Product catalog pre-warm notice:', err?.message);
     });
+    // Start automatic YouTube channel video syncing in the background
+    startYouTubeAutoSyncScheduler();
   } catch (err) {
     console.warn('⚠️  DB warmup failed (non-fatal):', err);
   }

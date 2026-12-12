@@ -15,7 +15,8 @@ export type AdminTab =
   | 'settings'
   | 'permissions'
   | 'appraisals'
-  | 'reviews';
+  | 'reviews'
+  | 'videos';
 
 export interface AdminRoleDefinition {
   id: AdminRole;

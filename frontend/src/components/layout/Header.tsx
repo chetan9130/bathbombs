@@ -30,6 +30,7 @@ import {
   Gem,
   Zap,
   Clock,
+  Video,
 } from 'lucide-react';
 import type { UserProfile, Product } from '../../types';
 import { isRepresentativeUser, isRepresentativePending } from '../../types';
@@ -59,6 +60,7 @@ export interface HeaderProps {
   | 'about'
   | 'contact'
   | 'rewards'
+  | 'videos'
   | 'admin'
   | 'admin-login'
   | 'appraisal'
@@ -84,6 +86,7 @@ export interface HeaderProps {
       | 'about'
       | 'contact'
       | 'rewards'
+      | 'videos'
       | 'admin'
       | 'appraisal'
       | 'refund-policy'
@@ -116,6 +119,7 @@ const NAV_LINKS: NavItem[] = [
   { id: 'categories', label: 'Categories', href: '/categories', targetSectionId: 'categories', icon: LayoutGrid },
   { id: 'appraisal', label: 'Appraisal', href: '/appraise-your-jewelry', targetSectionId: 'appraisal', icon: Gem },
   { id: 'rewards', label: 'VIP Rewards', href: '/rewards', targetSectionId: 'rewards', icon: Star },
+  { id: 'videos', label: 'Videos', href: '/videos', targetSectionId: 'videos', icon: Video },
   { id: 'affiliate', label: 'Affiliate', href: '/affiliate', targetSectionId: 'affiliate', icon: Users },
   { id: 'about', label: 'About', href: '/about', targetSectionId: 'about', icon: Info },
   { id: 'contact', label: 'Contact', href: '/contact', targetSectionId: 'contact', icon: Headphones },
@@ -1068,6 +1072,9 @@ export const Header: React.FC<HeaderProps> = ({
       return;
     } else if (item.id === 'rewards') {
       onNavigate?.('rewards');
+      return;
+    } else if (item.id === 'videos') {
+      onNavigate?.('videos');
       return;
     } else if (item.id === 'appraisal') {
       onNavigate?.('appraisal');

@@ -63,6 +63,7 @@ import { settingsController } from '../controllers/settings.controller';
 import { updateSettingsSchema } from '../validation/settings.validation';
 import { membershipController } from '../controllers/membership.controller';
 import { appraisalController } from '../controllers/appraisal.controller';
+import { videoController } from '../controllers/video.controller';
 import {
   listMembershipsQuerySchema,
   updateMembershipStatusSchema,
@@ -1479,3 +1480,9 @@ adminRouter.delete('/discounts/:id', async (req, res, next) => {
     next(error);
   }
 });
+
+// ─── YouTube Videos Auto-Sync & Management ───
+adminRouter.get('/videos', videoController.getAdminOverview);
+adminRouter.post('/videos/sync', requireRole(UserRole.ADMIN), videoController.triggerSync);
+adminRouter.patch('/videos/config', requireRole(UserRole.ADMIN), videoController.updateConfig);
+adminRouter.patch('/videos/:videoId/visibility', requireRole(UserRole.ADMIN), videoController.updateVideoVisibility);

@@ -36,6 +36,7 @@ const Categories = lazy(() => import('./pages/Categories').then((m) => ({ defaul
 const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About })));
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 const Rewards = lazy(() => import('./pages/Rewards').then((m) => ({ default: m.Rewards })));
+const Videos = lazy(() => import('./pages/Videos').then((m) => ({ default: m.Videos })));
 const AppraiseJewelry = lazy(() => import('./pages/AppraiseJewelry').then((m) => ({ default: m.AppraiseJewelry })));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy').then((m) => ({ default: m.RefundPolicy })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
@@ -73,6 +74,7 @@ export type AppView =
   | 'about'
   | 'contact'
   | 'rewards'
+  | 'videos'
   | 'admin'
   | 'admin-login'
   | 'appraisal'
@@ -175,6 +177,7 @@ export function App() {
     if (path === '/about') return 'about';
     if (path === '/contact') return 'contact';
     if (path === '/rewards') return 'rewards';
+    if (path === '/videos') return 'videos';
     if (path === '/appraise' || path === '/appraise-your-jewelry' || path === '/appraisal') return 'appraisal';
     if (path === '/refund-policy') return 'refund-policy';
     if (path === '/terms') return 'terms';
@@ -204,6 +207,7 @@ export function App() {
         'about',
         'contact',
         'rewards',
+        'videos',
         'appraisal',
         'appraise',
         'appraise-your-jewelry',
@@ -821,6 +825,7 @@ export function App() {
       about: 'About Us | The Story of ILoveSurprises.com',
       contact: 'Contact & VIP Concierge | ILoveSurprises.com',
       rewards: 'Surprise Club™ VIP Rewards & Loyalty | ILoveSurprises.com',
+      videos: 'Video Gallery & Official YouTube Channel | ILoveSurprises.com',
       admin: 'Admin Control Center | ILoveSurprises.com',
       'admin-login': 'Admin Login | ILoveSurprises.com',
       appraisal: 'Free Jewelry Value / Appraisal | ILoveSurprises.com',
@@ -846,6 +851,7 @@ export function App() {
       about: 'Learn about our passion for unforgettable unboxing moments, clean natural ingredients, and verified reveals.',
       contact: 'Get in touch with the ILoveSurprises concierge team for order support, custom gifts, or partnership inquiries.',
       rewards: 'Earn 10 points per $1 spent on cash reveal candles and fine jewelry. Redeem points for discount vouchers, free candles, and VIP perks.',
+      videos: 'Watch our latest YouTube videos, tours, unboxings, and Shorts — automatically synced from our official YouTube channel.',
       admin: 'Secure internal management system for store commerce, representatives, memberships, and commissions.',
       'admin-login': 'Secure administrator portal for I Love Surprises executive controls.',
       appraisal: 'Found a piece of jewelry in your surprise candle? Enter your jewelry code or submit clear photos for free certified appraisal.',
@@ -1628,6 +1634,17 @@ export function App() {
     }
   };
 
+  const handleNavigateToVideos = (direction: 'forward' | 'backward' = 'forward') => {
+    scrollPositions.current[currentView] = window.scrollY;
+    setNavDirection(direction);
+    setCurrentView('videos');
+    const targetScroll = direction === 'backward' ? scrollPositions.current['videos'] || 0 : 0;
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+    if (window.history.pushState) {
+      window.history.pushState({ view: 'videos' }, '', '/videos');
+    }
+  };
+
   const handleNavigateToAppraisal = (direction: 'forward' | 'backward' = 'forward') => {
     scrollPositions.current[currentView] = window.scrollY;
     setNavDirection(direction);
@@ -1755,6 +1772,7 @@ export function App() {
       | 'about'
       | 'contact'
       | 'rewards'
+      | 'videos'
       | 'admin'
       | 'admin-login'
       | 'appraisal'
@@ -1795,6 +1813,8 @@ export function App() {
       handleNavigateToContact('forward');
     } else if (route === 'rewards') {
       handleNavigateToRewards('forward');
+    } else if (route === 'videos') {
+      handleNavigateToVideos('forward');
     } else {
       handleNavigateToHome('forward');
     }
@@ -2172,6 +2192,17 @@ export function App() {
                     user={user}
                     onNavigateToShop={() => handleNavigateToShop(undefined, 'forward')}
                     onOpenAuth={handleOpenAuth}
+                    onShowToast={showToast}
+                  />
+                </Suspense>
+              </div>
+            )}
+
+            {currentView === 'videos' && (
+              <div key="page-videos" className={transitionClass}>
+                <Suspense fallback={<PageLoadingFallback />}>
+                  <Videos
+                    onNavigate={(r) => handleNavigate(r)}
                     onShowToast={showToast}
                   />
                 </Suspense>

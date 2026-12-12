@@ -44,6 +44,7 @@ import { AdminReports } from '../components/admin/AdminReports';
 import { AdminSettings } from '../components/admin/AdminSettings';
 import { AdminPermissions } from '../components/admin/AdminPermissions';
 import { AdminReviews } from '../components/admin/AdminReviews';
+import { AdminVideos } from '../components/admin/AdminVideos';
 import { appraisalService } from '../services/appraisalService';
 import { AdminPermissionDenied } from '../components/admin/AdminPermissionDenied';
 import {
@@ -192,6 +193,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     permissions: [],
     appraisals: [],
     reviews: [],
+    videos: [],
   }), []);
 
   const loadedSectionsRef = React.useRef<Set<AdminSectionKey>>(new Set());
@@ -1041,6 +1043,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
               {activeTab === 'reviews' && (
                 <AdminReviews onShowToast={onShowToast} />
+              )}
+
+              {activeTab === 'videos' && (
+                <AdminVideos onShowToast={onShowToast} />
               )}
 
               {activeTab === 'permissions' && (

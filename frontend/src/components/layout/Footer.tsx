@@ -15,6 +15,7 @@ interface FooterProps {
       | 'about'
       | 'contact'
       | 'rewards'
+      | 'videos'
       | 'admin'
       | 'appraisal'
       | 'refund-policy'
@@ -333,6 +334,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   className="hover:text-[#D30915] hover:translate-x-1 transition-all py-1 sm:py-0.5 text-left cursor-pointer bg-transparent border-none p-0 w-full min-h-[36px] sm:min-h-0 flex items-center"
                 >
                   Surprise VIP Rewards Club
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => onNavigate?.('videos')}
+                  className="hover:text-[#D30915] hover:translate-x-1 transition-all py-1 sm:py-0.5 text-left cursor-pointer bg-transparent border-none p-0 w-full min-h-[36px] sm:min-h-0 flex items-center"
+                >
+                  Video Gallery &amp; YouTube
                 </button>
               </li>
               <li>

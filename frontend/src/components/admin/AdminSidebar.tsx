@@ -18,6 +18,7 @@ import {
   Layout,
   LogOut,
   Star,
+  Video,
 } from 'lucide-react';
 import type { AdminTab, AdminRole } from '../../types/admin';
 import { ADMIN_ROLES_CONFIG } from '../../services/adminService';
@@ -108,6 +109,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       },
       { id: 'reviews', label: 'Product Reviews', icon: Star },
       { id: 'content', label: 'Homepage Content', icon: Layout },
+      { id: 'videos', label: 'YouTube Videos', icon: Video },
       { id: 'reports', label: 'Analytics & Reports', icon: BarChart3 },
       { id: 'permissions', label: 'Roles & Staff', icon: ShieldCheck },
       { id: 'settings', label: 'System Settings', icon: Settings },
