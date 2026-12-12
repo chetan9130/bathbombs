@@ -61,6 +61,7 @@ export interface HeaderProps {
   | 'contact'
   | 'rewards'
   | 'videos'
+  | 'video-details'
   | 'admin'
   | 'admin-login'
   | 'appraisal'
@@ -1972,7 +1973,7 @@ export const Header: React.FC<HeaderProps> = ({
                   }
                 }}
                 className={`flex items-center gap-0.5 min-[1220px]:gap-1 xl:gap-1.5 px-1 min-[1200px]:px-1.5 xl:px-2 py-0.5 rounded-full text-[11px] min-[1200px]:text-[11.5px] min-[1360px]:text-[12px] 2xl:text-[13px] font-bold transition-all cursor-pointer whitespace-nowrap select-none shrink-0 ${
-                  activeView === 'videos'
+                  activeView === 'videos' || activeView === 'video-details'
                     ? 'text-[#D30915] bg-[#fff0f3]'
                     : 'text-[#141219] hover:text-[#D30915] hover:bg-[#fff9fb]'
                 }`}

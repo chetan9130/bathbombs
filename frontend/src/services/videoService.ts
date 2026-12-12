@@ -99,6 +99,28 @@ export interface AdminVideosOverviewResponse {
   videos: SyncedYouTubeVideo[];
 }
 
+export interface PublicVideoDetailResponse {
+  channel: YouTubeChannelInfo | null;
+  video: SyncedYouTubeVideo;
+  relatedVideos: SyncedYouTubeVideo[];
+}
+
+export function buildVideoSlug(video: Pick<SyncedYouTubeVideo, 'id' | 'title'>): string {
+  const base = (video.title || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 72)
+    .replace(/-+$/g, '');
+  const idPart = (video.id || '').toLowerCase();
+  return base ? `${base}-${idPart}` : idPart;
+}
+
+export function getVideoDetailPath(video: Pick<SyncedYouTubeVideo, 'id' | 'title'>): string {
+  return `/videos/${buildVideoSlug(video)}`;
+}
+
 function extractData<T>(res: any): T {
   if (res && typeof res === 'object' && 'data' in res && res.data !== undefined) {
     return res.data as T;
@@ -123,6 +145,11 @@ export const videoService = {
     const query = qs.toString();
     const res = await apiClient.get<any>(`/api/videos${query ? `?${query}` : ''}`);
     return extractData<PublicVideosResponse>(res);
+  },
+
+  async fetchPublicVideoDetail(slugOrId: string): Promise<PublicVideoDetailResponse> {
+    const res = await apiClient.get<any>(`/api/videos/${encodeURIComponent(slugOrId)}`);
+    return extractData<PublicVideoDetailResponse>(res);
   },
 
   async fetchAdminVideos(params: {

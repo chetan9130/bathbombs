@@ -19,12 +19,14 @@ import {
 } from 'lucide-react';
 import {
   videoService,
+  getVideoDetailPath,
   type PublicVideosResponse,
   type SyncedYouTubeVideo,
 } from '../services/videoService';
 
 interface VideosProps {
   onNavigate?: (route: 'home' | 'shop' | 'categories') => void;
+  onSelectVideo?: (video: SyncedYouTubeVideo) => void;
   onShowToast?: (message: string, options?: { title?: string; type?: 'success' | 'info' }) => void;
 }
 
@@ -51,7 +53,7 @@ function formatPublishDate(iso: string): string {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
+export const Videos: React.FC<VideosProps> = ({ onNavigate, onSelectVideo, onShowToast }) => {
   const [data, setData] = useState<PublicVideosResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -61,12 +63,8 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
   const [searchInput, setSearchInput] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
   const [page, setPage] = useState(1);
-
-  const [playingFeaturedInline, setPlayingFeaturedInline] = useState(false);
-  const [activeModalVideo, setActiveModalVideo] = useState<SyncedYouTubeVideo | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  // Debounce search input
   useEffect(() => {
     const t = setTimeout(() => {
       setDebouncedSearch(searchInput.trim());
@@ -98,27 +96,21 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
     loadVideos();
   }, [loadVideos]);
 
-  // Close modal on Escape and navigate with Left/Right arrows
-  useEffect(() => {
-    if (!activeModalVideo) return;
-    const handleKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setActiveModalVideo(null);
-      if (!data?.videos?.length) return;
-      const idx = data.videos.findIndex((v) => v.id === activeModalVideo.id);
-      if (idx === -1) return;
-      if (e.key === 'ArrowRight' && idx < data.videos.length - 1) {
-        setActiveModalVideo(data.videos[idx + 1]);
-      } else if (e.key === 'ArrowLeft' && idx > 0) {
-        setActiveModalVideo(data.videos[idx - 1]);
-      }
-    };
-    window.addEventListener('keydown', handleKey);
-    return () => window.removeEventListener('keydown', handleKey);
-  }, [activeModalVideo, data?.videos]);
+  const handleOpenVideo = (video: SyncedYouTubeVideo, e?: React.MouseEvent) => {
+    if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) return;
+    if (e) e.preventDefault();
+    onSelectVideo?.(video);
+  };
 
   const handleShare = async (video: SyncedYouTubeVideo, e?: React.MouseEvent) => {
-    if (e) e.stopPropagation();
-    const shareUrl = video.watchUrl;
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    const shareUrl =
+      typeof window !== 'undefined'
+        ? `${window.location.origin}${getVideoDetailPath(video)}`
+        : video.watchUrl;
     try {
       if (navigator.share) {
         await navigator.share({ title: video.title, url: shareUrl });
@@ -129,8 +121,7 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
       setTimeout(() => setCopiedId((prev) => (prev === video.id ? null : prev)), 2000);
       onShowToast?.('Video link copied to clipboard!', { title: 'Share Video', type: 'success' });
     } catch {
-      // Fallback
-      window.open(shareUrl, '_blank', 'noopener,noreferrer');
+      window.open(video.watchUrl, '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -139,10 +130,6 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
   const videos = data?.videos || [];
   const counts = data?.counts || { all: 0, videos: 0, shorts: 0 };
   const pagination = data?.pagination || { page: 1, limit: 12, total: 0, totalPages: 1 };
-
-  const activeModalIdx = activeModalVideo
-    ? videos.findIndex((v) => v.id === activeModalVideo.id)
-    : -1;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-[#fffafc] via-white to-[#fff5f8] text-[#141219] pb-16">
@@ -165,7 +152,6 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
               </p>
             </div>
 
-            {/* Channel Summary Card */}
             {channel && (
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-5 shrink-0">
                 {channel.thumbnail && (
@@ -203,7 +189,7 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
       </section>
 
       <div className="max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10">
-        {/* 2. Featured Video Showcase (only on page 1 when not searching) */}
+        {/* 2. Featured Video Showcase */}
         {featured && page === 1 && !debouncedSearch && activeType === 'all' && (
           <section className="mb-10 sm:mb-12">
             <div className="flex items-center justify-between mb-4">
@@ -219,54 +205,47 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 bg-white rounded-3xl border border-[#eedbe6] shadow-[0_12px_36px_rgba(20,18,25,0.06)] overflow-hidden p-4 sm:p-6">
-              <div className="lg:col-span-7 relative aspect-video rounded-2xl overflow-hidden bg-black group">
-                {playingFeaturedInline ? (
-                  <iframe
-                    src={featured.embedUrl}
-                    title={featured.title}
-                    className="w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => setPlayingFeaturedInline(true)}
-                    className="w-full h-full relative text-left cursor-pointer"
-                    aria-label={`Play ${featured.title}`}
-                  >
-                    <img
-                      src={featured.thumbnailHigh || featured.thumbnail}
-                      alt={featured.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#D30915]/95 group-hover:bg-[#D30915] group-hover:scale-110 text-white flex items-center justify-center shadow-[0_12px_32px_rgba(211,9,21,0.5)] transition-all">
-                        <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
-                      </span>
-                    </div>
-                    <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 text-white text-xs font-bold">
-                      {featured.duration}
-                    </span>
-                  </button>
-                )}
-              </div>
+              <a
+                href={getVideoDetailPath(featured)}
+                onClick={(e) => handleOpenVideo(featured, e)}
+                className="lg:col-span-7 relative aspect-video rounded-2xl overflow-hidden bg-black group block"
+              >
+                <img
+                  src={featured.thumbnailHigh || featured.thumbnail}
+                  alt={featured.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#D30915]/95 group-hover:bg-[#D30915] group-hover:scale-110 text-white flex items-center justify-center shadow-[0_12px_32px_rgba(211,9,21,0.5)] transition-all">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
+                  </span>
+                </div>
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/80 text-white text-xs font-bold">
+                  {featured.duration}
+                </span>
+              </a>
 
               <div className="lg:col-span-5 flex flex-col justify-between gap-4 py-1">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span className="px-2.5 py-1 rounded-full bg-rose-50 text-[#D30915] border border-rose-200 text-[11px] font-bold uppercase tracking-wider">
-                      {featured.isShort ? 'YouTube Short' : 'Featured Tour'}
+                      {featured.isShort ? 'YouTube Short' : 'Featured Video'}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs text-[#716d77]">
                       <Calendar className="w-3.5 h-3.5" />
                       {formatPublishDate(featured.publishedAt)}
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-black text-[#141219] leading-snug mb-3">
-                    {featured.title}
-                  </h2>
+                  <a
+                    href={getVideoDetailPath(featured)}
+                    onClick={(e) => handleOpenVideo(featured, e)}
+                    className="block group"
+                  >
+                    <h2 className="text-xl sm:text-2xl font-black text-[#141219] group-hover:text-[#D30915] transition-colors leading-snug mb-3">
+                      {featured.title}
+                    </h2>
+                  </a>
                   {featured.description && (
                     <p className="text-sm text-[#55505a] leading-relaxed line-clamp-4 whitespace-pre-line">
                       {featured.description}
@@ -286,14 +265,14 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
                     </span>
                   </div>
                   <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => setPlayingFeaturedInline(true)}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D30915] hover:bg-[#b50711] text-white text-xs font-black uppercase tracking-wider shadow-md cursor-pointer transition-all"
+                    <a
+                      href={getVideoDetailPath(featured)}
+                      onClick={(e) => handleOpenVideo(featured, e)}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#D30915] hover:bg-[#b50711] text-white text-xs font-black uppercase tracking-wider shadow-md transition-all"
                     >
                       <Play className="w-4 h-4 fill-white" />
-                      <span>Watch Now</span>
-                    </button>
+                      <span>Watch Video</span>
+                    </a>
                     <button
                       type="button"
                       onClick={(e) => handleShare(featured, e)}
@@ -358,7 +337,7 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
                       active ? 'bg-white/20 text-white' : 'bg-white text-[#716d77]'
                     }`}
                   >
-                    {tab.count}
+                    {tab.count.toLocaleString()}
                   </span>
                 </button>
               );
@@ -406,7 +385,7 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
           </div>
         </section>
 
-        {/* 4. Video Grid */}
+        {/* 4. Video Grid (Direct Links to /videos/<slug>-<id>, No Popups) */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -463,71 +442,74 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
         ) : (
           <>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {videos.map((video) => (
-                <article
-                  key={video.id}
-                  onClick={() => setActiveModalVideo(video)}
-                  className="group bg-white rounded-2xl border border-[#eedbe6] hover:border-[#D30915]/40 shadow-2xs hover:shadow-[0_14px_32px_rgba(20,18,25,0.09)] overflow-hidden transition-all duration-300 cursor-pointer flex flex-col"
-                >
-                  <div className="relative aspect-video bg-black overflow-hidden">
-                    <img
-                      src={video.thumbnail}
-                      alt={video.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              {videos.map((video) => {
+                const detailHref = getVideoDetailPath(video);
+                return (
+                  <a
+                    key={video.id}
+                    href={detailHref}
+                    onClick={(e) => handleOpenVideo(video, e)}
+                    className="group bg-white rounded-2xl border border-[#eedbe6] hover:border-[#D30915]/40 shadow-2xs hover:shadow-[0_14px_32px_rgba(20,18,25,0.09)] overflow-hidden transition-all duration-300 flex flex-col"
+                  >
+                    <div className="relative aspect-video bg-black overflow-hidden">
+                      <img
+                        src={video.thumbnail}
+                        alt={video.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
 
-                    {/* Play overlay */}
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <span className="w-12 h-12 rounded-full bg-[#D30915]/90 group-hover:bg-[#D30915] group-hover:scale-110 text-white flex items-center justify-center shadow-lg transition-all">
-                        <Play className="w-5 h-5 fill-white ml-0.5" />
-                      </span>
-                    </div>
-
-                    {video.isShort && (
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#D30915] text-white text-[10px] font-black uppercase tracking-wider shadow">
-                        Short
-                      </span>
-                    )}
-
-                    <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 text-white text-[11px] font-bold">
-                      {video.duration}
-                    </span>
-                  </div>
-
-                  <div className="p-4 flex flex-col flex-1 justify-between gap-3">
-                    <h3 className="text-sm sm:text-[15px] font-bold text-[#141219] group-hover:text-[#D30915] transition-colors line-clamp-2 leading-snug">
-                      {video.title}
-                    </h3>
-
-                    <div className="flex items-center justify-between text-xs text-[#716d77] pt-2 border-t border-[#f6eaf1]">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-1">
-                          <Eye className="w-3.5 h-3.5 text-[#8a858f]" />
-                          {formatCompactNumber(video.viewCount)}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <span className="w-12 h-12 rounded-full bg-[#D30915]/90 group-hover:bg-[#D30915] group-hover:scale-110 text-white flex items-center justify-center shadow-lg transition-all">
+                          <Play className="w-5 h-5 fill-white ml-0.5" />
                         </span>
-                        <span>•</span>
-                        <span>{formatPublishDate(video.publishedAt)}</span>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={(e) => handleShare(video, e)}
-                        title="Share video"
-                        aria-label="Share video"
-                        className="p-1.5 rounded-lg hover:bg-[#fff1f2] text-[#716d77] hover:text-[#D30915] transition-colors cursor-pointer"
-                      >
-                        {copiedId === video.id ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        ) : (
-                          <Share2 className="w-3.5 h-3.5" />
-                        )}
-                      </button>
+                      {video.isShort && (
+                        <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-[#D30915] text-white text-[10px] font-black uppercase tracking-wider shadow">
+                          Short
+                        </span>
+                      )}
+
+                      <span className="absolute bottom-2.5 right-2.5 px-2 py-0.5 rounded-md bg-black/80 text-white text-[11px] font-bold">
+                        {video.duration}
+                      </span>
                     </div>
-                  </div>
-                </article>
-              ))}
+
+                    <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                      <h3 className="text-sm sm:text-[15px] font-bold text-[#141219] group-hover:text-[#D30915] transition-colors line-clamp-2 leading-snug">
+                        {video.title}
+                      </h3>
+
+                      <div className="flex items-center justify-between text-xs text-[#716d77] pt-2 border-t border-[#f6eaf1]">
+                        <div className="flex items-center gap-3">
+                          <span className="inline-flex items-center gap-1">
+                            <Eye className="w-3.5 h-3.5 text-[#8a858f]" />
+                            {formatCompactNumber(video.viewCount)}
+                          </span>
+                          <span>•</span>
+                          <span>{formatPublishDate(video.publishedAt)}</span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={(e) => handleShare(video, e)}
+                          title="Share video"
+                          aria-label="Share video"
+                          className="p-1.5 rounded-lg hover:bg-[#fff1f2] text-[#716d77] hover:text-[#D30915] transition-colors cursor-pointer"
+                        >
+                          {copiedId === video.id ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          ) : (
+                            <Share2 className="w-3.5 h-3.5" />
+                          )}
+                        </button>
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
             </div>
 
             {/* 5. Video Gallery Pagination */}
@@ -574,13 +556,13 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
                           setPage(entry);
                           window.scrollTo({ top: 0, behavior: 'smooth' });
                         }}
-                        className={`w-9 h-9 rounded-xl text-xs font-black transition-all cursor-pointer ${
+                        className={`min-w-9 h-9 px-2.5 rounded-xl text-xs font-black transition-all cursor-pointer ${
                           entry === page
                             ? 'bg-[#D30915] text-white shadow-sm'
                             : 'bg-white border border-[#e8dfe5] text-[#141219] hover:border-[#D30915]'
                         }`}
                       >
-                        {entry}
+                        {entry.toLocaleString()}
                       </button>
                     )
                   )}
@@ -622,130 +604,6 @@ export const Videos: React.FC<VideosProps> = ({ onNavigate, onShowToast }) => {
           </button>
         </section>
       </div>
-
-      {/* 7. Video Player Modal Lightbox */}
-      {activeModalVideo && (
-        <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
-          onClick={() => setActiveModalVideo(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeModalVideo.title}
-        >
-          <div
-            className="relative w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-[#eedbe6] max-h-[92vh] flex flex-col"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-[#f0e2ec] bg-[#fffafc]">
-              <div className="flex items-center gap-2 min-w-0">
-                <Youtube className="w-5 h-5 text-[#D30915] shrink-0" />
-                <span className="text-xs sm:text-sm font-bold text-[#141219] truncate">
-                  {activeModalVideo.title}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModalVideo(null)}
-                aria-label="Close video player"
-                className="p-2 rounded-xl hover:bg-[#fff1f2] text-[#716d77] hover:text-[#D30915] cursor-pointer transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            <div className="aspect-video bg-black w-full shrink-0">
-              <iframe
-                key={activeModalVideo.id}
-                src={activeModalVideo.embedUrl}
-                title={activeModalVideo.title}
-                className="w-full h-full border-0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-              />
-            </div>
-
-            <div className="p-4 sm:p-6 overflow-y-auto space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-[#55505a]">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Eye className="w-4 h-4 text-[#D30915]" />
-                    {formatCompactNumber(activeModalVideo.viewCount)} views
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <ThumbsUp className="w-4 h-4 text-[#D30915]" />
-                    {formatCompactNumber(activeModalVideo.likeCount)} likes
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Calendar className="w-4 h-4 text-[#8a858f]" />
-                    {formatPublishDate(activeModalVideo.publishedAt)}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={(e) => handleShare(activeModalVideo, e)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#fff7fa] hover:bg-[#fff1f2] border border-[#e8dfe5] text-xs font-bold text-[#141219] cursor-pointer"
-                  >
-                    {copiedId === activeModalVideo.id ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Share2 className="w-3.5 h-3.5" />
-                        <span>Share</span>
-                      </>
-                    )}
-                  </button>
-                  <a
-                    href={activeModalVideo.watchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#D30915] hover:bg-[#b50711] text-white text-xs font-bold"
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                    <span>Watch on YouTube</span>
-                  </a>
-                </div>
-              </div>
-
-              {activeModalVideo.description && (
-                <p className="text-xs sm:text-sm text-[#55505a] leading-relaxed whitespace-pre-line bg-[#fffafc] p-3.5 rounded-xl border border-[#f0e2ec] max-h-36 overflow-y-auto">
-                  {activeModalVideo.description}
-                </p>
-              )}
-
-              {activeModalIdx !== -1 && videos.length > 1 && (
-                <div className="flex items-center justify-between pt-2 border-t border-[#f0e2ec]">
-                  <button
-                    type="button"
-                    disabled={activeModalIdx <= 0}
-                    onClick={() => setActiveModalVideo(videos[activeModalIdx - 1])}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#e8dfe5] text-xs font-bold text-[#141219] hover:border-[#D30915] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    <span>Previous Video</span>
-                  </button>
-                  <span className="text-xs text-[#8a858f] font-semibold">
-                    {activeModalIdx + 1} / {videos.length}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={activeModalIdx >= videos.length - 1}
-                    onClick={() => setActiveModalVideo(videos[activeModalIdx + 1])}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#e8dfe5] text-xs font-bold text-[#141219] hover:border-[#D30915] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
-                  >
-                    <span>Next Video</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

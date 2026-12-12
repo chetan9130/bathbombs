@@ -19,6 +19,7 @@ import { cartService } from './services/cartService';
 import { accountService } from './services/accountService';
 import { representativeService } from './services/representativeService';
 import { affiliateService } from './services/affiliateService';
+import { getVideoDetailPath, buildVideoSlug, type SyncedYouTubeVideo } from './services/videoService';
 import { SEOHead } from './components/seo/SEOHead';
 import { authService, touchAdminActivity, isAdminSessionExpired, isAdminSessionActive } from './services/auth';
 import { customerAuthService } from './services/customerAuthService';
@@ -37,6 +38,7 @@ const About = lazy(() => import('./pages/About').then((m) => ({ default: m.About
 const Contact = lazy(() => import('./pages/Contact').then((m) => ({ default: m.Contact })));
 const Rewards = lazy(() => import('./pages/Rewards').then((m) => ({ default: m.Rewards })));
 const Videos = lazy(() => import('./pages/Videos').then((m) => ({ default: m.Videos })));
+const VideoDetails = lazy(() => import('./pages/VideoDetails').then((m) => ({ default: m.VideoDetails })));
 const AppraiseJewelry = lazy(() => import('./pages/AppraiseJewelry').then((m) => ({ default: m.AppraiseJewelry })));
 const RefundPolicy = lazy(() => import('./pages/RefundPolicy').then((m) => ({ default: m.RefundPolicy })));
 const Terms = lazy(() => import('./pages/Terms').then((m) => ({ default: m.Terms })));
@@ -75,6 +77,7 @@ export type AppView =
   | 'contact'
   | 'rewards'
   | 'videos'
+  | 'video-details'
   | 'admin'
   | 'admin-login'
   | 'appraisal'
@@ -144,6 +147,15 @@ export function parseProductSlug(path: string): string | null {
   return null;
 }
 
+export function parseVideoSlug(path: string): string | null {
+  const cleanPath = (path || '').split('?')[0].split('#')[0].trim();
+  if (cleanPath.startsWith('/videos/')) {
+    const raw = cleanPath.replace(/^\/videos\//, '').replace(/\/$/, '').trim();
+    return raw ? decodeURIComponent(raw) : null;
+  }
+  return null;
+}
+
 export function App() {
   const pathname = usePathname();
 
@@ -177,7 +189,8 @@ export function App() {
     if (path === '/about') return 'about';
     if (path === '/contact') return 'contact';
     if (path === '/rewards') return 'rewards';
-    if (path === '/videos') return 'videos';
+    if (path === '/videos' || path === '/videos/') return 'videos';
+    if (parseVideoSlug(path)) return 'video-details';
     if (path === '/appraise' || path === '/appraise-your-jewelry' || path === '/appraisal') return 'appraisal';
     if (path === '/refund-policy') return 'refund-policy';
     if (path === '/terms') return 'terms';
@@ -252,6 +265,12 @@ export function App() {
     if (parsed) return parsed;
     return '';
   });
+
+  const [selectedVideoSlug, setSelectedVideoSlug] = useState<string>(() => {
+    if (typeof window === 'undefined') return '';
+    return parseVideoSlug(window.location.pathname) || '';
+  });
+  const [selectedVideo, setSelectedVideo] = useState<SyncedYouTubeVideo | null>(null);
 
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -826,6 +845,9 @@ export function App() {
       contact: 'Contact & VIP Concierge | ILoveSurprises.com',
       rewards: 'Surprise Club™ VIP Rewards & Loyalty | ILoveSurprises.com',
       videos: 'Video Gallery & Official YouTube Channel | ILoveSurprises.com',
+      'video-details': selectedVideo?.title
+        ? `${selectedVideo.title} | Videos | ILoveSurprises.com`
+        : 'Watch Video | ILoveSurprises.com',
       admin: 'Admin Control Center | ILoveSurprises.com',
       'admin-login': 'Admin Login | ILoveSurprises.com',
       appraisal: 'Free Jewelry Value / Appraisal | ILoveSurprises.com',
@@ -852,6 +874,7 @@ export function App() {
       contact: 'Get in touch with the ILoveSurprises concierge team for order support, custom gifts, or partnership inquiries.',
       rewards: 'Earn 10 points per $1 spent on cash reveal candles and fine jewelry. Redeem points for discount vouchers, free candles, and VIP perks.',
       videos: 'Watch our latest YouTube videos, tours, unboxings, and Shorts — automatically synced from our official YouTube channel.',
+      'video-details': selectedVideo?.description?.slice(0, 160) || 'Watch this official video on ILoveSurprises.com.',
       admin: 'Secure internal management system for store commerce, representatives, memberships, and commissions.',
       'admin-login': 'Secure administrator portal for I Love Surprises executive controls.',
       appraisal: 'Found a piece of jewelry in your surprise candle? Enter your jewelry code or submit clear photos for free certified appraisal.',
@@ -1143,6 +1166,15 @@ export function App() {
         } else if (path === '/faqs' || path === '/faq') {
           setCurrentView('faqs');
           window.scrollTo({ top: scrollPositions.current['faqs'] || 0, behavior: 'smooth' });
+        } else if (path === '/videos' || path === '/videos/') {
+          setCurrentView('videos');
+          window.scrollTo({ top: scrollPositions.current['videos'] || 0, behavior: 'smooth' });
+        } else if (parseVideoSlug(path)) {
+          const slug = parseVideoSlug(path)!;
+          setSelectedVideoSlug(slug);
+          setSelectedVideo(null);
+          setCurrentView('video-details');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         } else if (parseCollectionPath(path)) {
           const handle = parseCollectionPath(path)!;
           setSelectedCollectionHandle(handle);
@@ -1642,6 +1674,19 @@ export function App() {
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
     if (window.history.pushState) {
       window.history.pushState({ view: 'videos' }, '', '/videos');
+    }
+  };
+
+  const handleNavigateToVideoDetail = (video: SyncedYouTubeVideo) => {
+    scrollPositions.current[currentView] = window.scrollY;
+    setNavDirection('forward');
+    const slug = buildVideoSlug(video);
+    setSelectedVideoSlug(slug);
+    setSelectedVideo(video);
+    setCurrentView('video-details');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (window.history.pushState) {
+      window.history.pushState({ view: 'video-details', slug }, '', getVideoDetailPath(video));
     }
   };
 
@@ -2203,6 +2248,21 @@ export function App() {
                 <Suspense fallback={<PageLoadingFallback />}>
                   <Videos
                     onNavigate={(r) => handleNavigate(r)}
+                    onSelectVideo={handleNavigateToVideoDetail}
+                    onShowToast={showToast}
+                  />
+                </Suspense>
+              </div>
+            )}
+
+            {currentView === 'video-details' && (
+              <div key={`page-video-${selectedVideoSlug}`} className={transitionClass}>
+                <Suspense fallback={<PageLoadingFallback />}>
+                  <VideoDetails
+                    videoSlugOrId={selectedVideoSlug}
+                    initialVideo={selectedVideo}
+                    onNavigate={(r) => handleNavigate(r)}
+                    onSelectVideo={handleNavigateToVideoDetail}
                     onShowToast={showToast}
                   />
                 </Suspense>

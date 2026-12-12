@@ -19,6 +19,19 @@ export const videoController = {
     }
   },
 
+  async getPublicDetail(req: Request, res: Response, next: NextFunction) {
+    try {
+      const slugOrId = String(req.params.slugOrId || '').trim();
+      const data = await videoService.getPublicVideoBySlugOrId(slugOrId);
+      if (!data) {
+        return res.status(404).json({ success: false, message: 'Video not found.' });
+      }
+      res.status(200).json({ success: true, data });
+    } catch (error) {
+      next(error);
+    }
+  },
+
   async getAdminOverview(req: Request, res: Response, next: NextFunction) {
     try {
       const page = req.query.page ? Number(req.query.page) : 1;

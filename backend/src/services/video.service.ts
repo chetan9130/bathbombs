@@ -804,4 +804,63 @@ export const videoService = {
   },
 
   syncNow: syncYouTubeChannelNow,
+
+  async getPublicVideoBySlugOrId(slugOrId: string) {
+    const raw = (slugOrId || '').trim();
+    if (!raw) return null;
+
+    // YouTube video IDs are 11 chars [A-Za-z0-9_-]. URL format: "<slug>-<11-char-id>" or "<11-char-id>"
+    const idCandidates: string[] = [];
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) {
+      idCandidates.push(raw);
+    } else if (raw.length > 11) {
+      const tail = raw.slice(-11);
+      if (/^[A-Za-z0-9_-]{11}$/.test(tail)) {
+        idCandidates.push(tail);
+      }
+      const lastDash = raw.lastIndexOf('-');
+      if (lastDash !== -1) {
+        const afterDash = raw.slice(lastDash + 1);
+        if (afterDash && !idCandidates.includes(afterDash)) {
+          idCandidates.push(afterDash);
+        }
+      }
+    }
+    if (!idCandidates.includes(raw)) idCandidates.push(raw);
+
+    const [cfg, channel] = await Promise.all([getStoredConfig(), getStoredChannel()]);
+    const channelId = cfg.channelId || config.youtube.channelId;
+
+    let videoRow = null;
+    for (const candidate of idCandidates) {
+      videoRow = await prisma.youtube_videos.findFirst({
+        where: {
+          channelId,
+          isHidden: false,
+          id: { equals: candidate, mode: 'insensitive' },
+        },
+      });
+      if (videoRow) break;
+    }
+
+    if (!videoRow) return null;
+
+    // Fetch 8 related videos (prefer same type: full vs short, newest around/recent)
+    const relatedRows = await prisma.youtube_videos.findMany({
+      where: {
+        channelId,
+        isHidden: false,
+        id: { not: videoRow.id },
+        isShort: videoRow.isShort,
+      },
+      orderBy: { publishedAt: 'desc' },
+      take: 8,
+    });
+
+    return {
+      channel,
+      video: mapDbVideoToDto(videoRow),
+      relatedVideos: relatedRows.map(mapDbVideoToDto),
+    };
+  },
 };
