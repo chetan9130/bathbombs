@@ -128,7 +128,7 @@ export const TrafficAnalyticsCard: React.FC<TrafficAnalyticsCardProps> = ({ stat
               </h4>
             </div>
             <p className="text-xs text-[#55505a] leading-relaxed mb-4">
-              When a customer visits via your link (<strong>ilovesurprises.com/{stats.repUsername}</strong>), an
+              When a customer visits via your link (<strong>BathBombs.com/{stats.repUsername}</strong>), an
               attribution cookie is securely maintained across products, collections, cart, and checkout.
             </p>
 

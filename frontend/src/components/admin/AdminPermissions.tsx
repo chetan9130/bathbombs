@@ -570,7 +570,7 @@ export const AdminPermissions: React.FC<AdminPermissionsProps> = ({
                 <input
                   type="email"
                   required
-                  placeholder="alex.morgan@ilovesurprises.com"
+                  placeholder="alex.morgan@BathBombs.com"
                   value={newStaffEmail}
                   onChange={(e) => setNewStaffEmail(e.target.value)}
                   className="w-full h-10 px-3 bg-[#faf7f9] border border-[#eedbe6] rounded-xl text-xs font-semibold text-[#141219] placeholder-[#9c93a4] focus:bg-white focus:outline-none focus:border-[#D30915]"
@@ -720,7 +720,7 @@ export const AdminPermissions: React.FC<AdminPermissionsProps> = ({
                   type="email"
                   required
                   disabled={isProtectedStaffAccount(editingStaff)}
-                  placeholder="alex.morgan@ilovesurprises.com"
+                  placeholder="alex.morgan@BathBombs.com"
                   value={editStaffEmail}
                   onChange={(e) => setEditStaffEmail(e.target.value)}
                   className="w-full h-10 px-3 bg-[#faf7f9] border border-[#eedbe6] rounded-xl text-xs font-semibold text-[#141219] placeholder-[#9c93a4] focus:bg-white focus:outline-none focus:border-[#D30915] disabled:opacity-60 disabled:cursor-not-allowed"

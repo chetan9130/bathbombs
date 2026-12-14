@@ -37,7 +37,7 @@ export const StorefrontPreviewModal: React.FC<StorefrontPreviewModalProps> = ({
   if (!isOpen) return null;
 
   const valueProp = content.valueProposition || {
-    eyebrow: 'Why Choose I Love Surprises',
+    eyebrow: 'Why Choose BathBombs.com',
     title: 'The Original Real Cash & Luxury Jewelry Reveal Experience',
     description:
       'Every candle and bath bomb is hand-poured in the USA using 100% natural soy wax, concealing certified jewelry or real US paper cash from $2 up to $2,500.',
@@ -62,8 +62,8 @@ export const StorefrontPreviewModal: React.FC<StorefrontPreviewModalProps> = ({
   const faqs = (content.faqItems && content.faqItems.length > 0) ? content.faqItems : [
     {
       id: 'faq-1',
-      question: 'What is I Love Surprises?',
-      answer: 'I Love Surprises offers candles, bath treats, and wax melts with guaranteed authentic cash ($2 to $2,500) or genuine appraised jewelry hidden inside every product.',
+      question: 'What is BathBombs.com?',
+      answer: 'BathBombs.com offers candles, bath treats, and wax melts with guaranteed authentic cash ($2 to $2,500) or genuine appraised jewelry hidden inside every product.',
       category: 'About Surprises',
     },
     {
@@ -84,9 +84,9 @@ export const StorefrontPreviewModal: React.FC<StorefrontPreviewModalProps> = ({
     newsletterTitle: 'Unlock 15% Off Your Next Surprise & Weekly Cash Drop Alerts',
     newsletterSubtitle:
       'Join over 85,000+ unboxing fans. Be first to know about new limited scents, rare diamond jewelry drops, and grand cash reveals.',
-    copyrightText: '© 2026 ILoveSurprises.com. All rights reserved. Hand-poured with love in the USA.',
-    supportEmail: 'support@ilovesurprises.com',
-    supportPhone: '1-800-SURPRISE',
+    copyrightText: '© 2026 BathBombs.com. All rights reserved. Hand-poured with love in the USA.',
+    supportEmail: 'support@BathBombs.com',
+    supportPhone: '+1 (800) 123-4567',
     guaranteeText: '256-Bit SSL Encrypted Bank-Grade Checkout',
   };
 
@@ -222,7 +222,7 @@ export const StorefrontPreviewModal: React.FC<StorefrontPreviewModalProps> = ({
           <div className="border-b border-[#eedbe6] bg-white px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="font-black text-lg tracking-tight text-[#D30915] font-display">
-                I Love Surprises <span className="text-[#141219]">❤️</span>
+                BathBombs.com <span className="text-[#141219]">❤️</span>
               </span>
               <span className="text-[10px] uppercase font-bold text-gray-400 bg-gray-100 px-1.5 py-0.5 rounded">
                 Storefront

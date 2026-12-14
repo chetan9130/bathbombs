@@ -621,7 +621,7 @@ export const AdminCollections: React.FC<AdminCollectionsProps> = ({
                     className="w-full h-10 px-3 rounded-xl bg-[#faf7f9] border border-[#eedbe6] text-xs font-mono text-[#141219] focus:outline-none focus:border-[#D30915]"
                   />
                   <span className="font-mono text-[10px] text-indigo-700 mt-1 block truncate">
-                    https://ilovesurprises.com/collections/{formSlug || 'collection-slug'}
+                    https://BathBombs.com/collections/{formSlug || 'collection-slug'}
                   </span>
                 </div>
 

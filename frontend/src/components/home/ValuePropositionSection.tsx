@@ -1,76 +1,72 @@
-import React, { useState, useEffect } from 'react';
-import { CheckCircle2 } from 'lucide-react';
-import { adminService } from '../../services/adminService';
-import type { ValuePropositionConfig } from '../../types/admin';
+import React from 'react';
+import { Gem, Leaf, FlaskConical, Gift } from 'lucide-react';
+
+const REASONS = [
+  {
+    id: 'quality',
+    icon: Gem,
+    title: 'Premium Quality',
+    subtitle: 'Handcrafted with care',
+  },
+  {
+    id: 'skin-safe',
+    icon: Leaf,
+    title: 'Skin Safe',
+    subtitle: 'Gentle & moisturizing',
+  },
+  {
+    id: 'scents',
+    icon: FlaskConical,
+    title: 'Unique Scents',
+    subtitle: 'Aromatherapy blends',
+  },
+  {
+    id: 'gifting',
+    icon: Gift,
+    title: 'Perfect for Gifting',
+    subtitle: 'Birthdays, holidays & more',
+  },
+];
 
 export const ValuePropositionSection: React.FC = () => {
-  const [config, setConfig] = useState<ValuePropositionConfig>(() => {
-    return (
-      adminService.getHomepageContent().valueProposition || {
-        eyebrow: 'Why Choose I Love Surprises',
-        title: 'The Original Real Cash & Luxury Jewelry Reveal Experience',
-        description:
-          'Every candle and bath bomb is hand-poured in the USA using 100% natural soy wax, concealing certified jewelry or real US paper cash from $2 up to $2,500.',
-        points: [
-          'Guaranteed Real Cash or Certified Jewelry in every item',
-          '100% Natural Soy Wax with lead-free cotton wicks',
-          'Artisan hand-poured small batches in the USA',
-          'Fast insured delivery with hassle-free 30-day returns',
-        ],
-      }
-    );
-  });
-
-  useEffect(() => {
-    const handleUpdate = () => {
-      const current = adminService.getHomepageContent().valueProposition;
-      if (current) setConfig(current);
-    };
-    window.addEventListener('ils_homepage_content_updated', handleUpdate);
-    return () => window.removeEventListener('ils_homepage_content_updated', handleUpdate);
-  }, []);
-
   return (
     <section
       id="value-proposition"
-      aria-label="Value Proposition"
-      className="max-w-[1460px] mx-auto px-3 sm:px-6 py-6 sm:py-10"
+      aria-label="Why Choose BathBombs.com?"
+      className="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8"
     >
-      <div className="bg-gradient-to-br from-[#fff7f9] via-white to-[#fdf2f4] rounded-[22px] sm:rounded-[32px] p-5 sm:p-8 lg:p-10 border border-[#eedbe6] shadow-[0_4px_20px_rgba(211,9,21,0.04)] relative overflow-hidden">
-        {/* Subtle decorative glow */}
-        <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#D30915]/5 rounded-full blur-2xl pointer-events-none" />
+      {/* Centered Italic Serif Heading with Flanking Lines */}
+      <div className="flex items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-8">
+        <span className="h-[1px] flex-1 max-w-[240px] bg-gradient-to-r from-transparent to-[#e8c6d8]" />
+        <h2 className="font-hero-serif italic font-bold text-[24px] sm:text-[30px] text-[#a80c55] tracking-tight m-0 text-center shrink-0">
+          Why Choose BathBombs.com?
+        </h2>
+        <span className="h-[1px] flex-1 max-w-[240px] bg-gradient-to-l from-transparent to-[#e8c6d8]" />
+      </div>
 
-        <div className="text-center max-w-3xl mx-auto space-y-2.5 sm:space-y-3 mb-6 sm:mb-8 relative z-10">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#fff1f2] border border-[#fecdd3] text-[#D30915] text-[10px] sm:text-xs font-black uppercase tracking-wider shadow-2xs">
-            <span>{config.eyebrow}</span>
-          </div>
-
-          <h2 className="text-xl sm:text-3xl lg:text-[32px] font-black text-[#141219] font-display tracking-tight leading-tight m-0">
-            {config.title}
-          </h2>
-
-          <p className="text-xs sm:text-sm text-[#716d77] leading-relaxed max-w-2xl mx-auto font-medium m-0">
-            {config.description}
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 relative z-10">
-          {(config.points || []).map((point, idx) => (
+      {/* 4 Horizontal Trust Pillars */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 py-2">
+        {REASONS.map((item) => {
+          const Icon = item.icon;
+          return (
             <div
-              key={idx}
-              className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-white border border-[#eedbe6] hover:border-[#D30915]/40 transition-all shadow-2xs flex items-start gap-2.5 sm:gap-3 group"
+              key={item.id}
+              className="flex items-center justify-center sm:justify-start lg:justify-center gap-3.5 px-2"
             >
-              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-[#fff1f2] text-[#D30915] border border-[#fecdd3] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform shadow-2xs">
-                <CheckCircle2 className="w-4 h-4 stroke-[2.2]" />
+              <div className="w-11 h-11 rounded-full bg-[#fdf2f7] text-[#d60c6b] flex items-center justify-center shrink-0">
+                <Icon className="w-5 h-5 stroke-[1.7]" />
               </div>
-              <div className="min-w-0 flex-1">
-                <span className="text-xs sm:text-[13px] font-bold text-[#141219] group-hover:text-[#D30915] transition-colors leading-snug block">
-                  {point}
-                </span>
+              <div className="min-w-0">
+                <div className="text-[14px] sm:text-[15px] font-bold text-[#1e1520] leading-tight">
+                  {item.title}
+                </div>
+                <div className="text-[12px] text-[#6c5d6b] leading-tight mt-0.5">
+                  {item.subtitle}
+                </div>
               </div>
             </div>
-          ))}
-        </div>
+          );
+        })}
       </div>
     </section>
   );

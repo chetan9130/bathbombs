@@ -21,14 +21,14 @@ interface FeaturedProductsProps {
   onSelectProduct?: (product: Product) => void;
 }
 
-const FEATURED_COLLECTION_HANDLE = 'cash-bath-bombs';
+const PRIMARY_HANDLE = 'cash-bath-bombs';
+const SECONDARY_HANDLE = 'jewelry-bath-bombs';
 
 type SectionStatus = 'loading' | 'success' | 'empty' | 'error';
 
 export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
   cart = [],
   wishlistIds = [],
-  isLoading: _isLoading = false,
   onSelectCollection,
   onNavigateToShop,
   onAddToCart,
@@ -37,102 +37,102 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
   onSelectProduct,
 }) => {
   const wishlistSet = useMemo(() => new Set(wishlistIds), [wishlistIds]);
+  const [showAll, setShowAll] = useState(false);
 
   const [products, setProducts] = useState<Product[]>(() => {
-    const cached = productService.getCachedTrendingProducts(10);
-    if (cached && cached.length > 0) return deduplicateProducts(cached).slice(0, 10);
-    return [];
-  });
-  const [status, setStatus] = useState<SectionStatus>(() => {
-    const cached = productService.getCachedTrendingProducts(10);
-    return cached && cached.length > 0 ? 'success' : 'loading';
+    const cachedCash = productService.getCachedCollectionProducts(PRIMARY_HANDLE, 25) || [];
+    const cachedJewelry = productService.getCachedCollectionProducts(SECONDARY_HANDLE, 15) || [];
+    const merged = deduplicateProducts([...cachedCash, ...cachedJewelry]);
+    return merged.slice(0, 30);
   });
 
-  const loadTrending = useCallback(() => {
-    if (products.length === 0) {
-      setStatus('loading');
-    }
+  const [status, setStatus] = useState<SectionStatus>(() => (products.length > 0 ? 'success' : 'loading'));
 
-    productService
-      .getCuratedTrendingProducts(10)
-      .then((items) => {
-        const dedupled = deduplicateProducts(items || []).slice(0, 10);
-        if (dedupled.length > 0) {
-          setProducts(dedupled);
+  const loadBestSellers = useCallback(() => {
+    if (products.length === 0) setStatus('loading');
+
+    Promise.allSettled([
+      productService.getProductsByCollection(PRIMARY_HANDLE, { page: 1, limit: 25, sort: 'featured' }),
+      productService.getProductsByCollection(SECONDARY_HANDLE, { page: 1, limit: 15, sort: 'featured' }),
+    ])
+      .then(([cashRes, jewelryRes]) => {
+        const cashItems = cashRes.status === 'fulfilled' ? cashRes.value?.products || [] : [];
+        const jewelryItems = jewelryRes.status === 'fulfilled' ? jewelryRes.value?.products || [] : [];
+        // Interleave cash & jewelry bath bombs so users see rich variety immediately
+        const combined: Product[] = [];
+        const maxLen = Math.max(cashItems.length, jewelryItems.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (cashItems[i]) combined.push(cashItems[i]);
+          if (jewelryItems[i]) combined.push(jewelryItems[i]);
+        }
+        const unique = deduplicateProducts(combined).slice(0, 30);
+        if (unique.length > 0) {
+          setProducts(unique);
           setStatus('success');
         } else {
           setStatus(products.length > 0 ? 'success' : 'empty');
         }
       })
-      .catch((err) => {
-        console.warn('Error fetching curated trending products:', err);
+      .catch(() => {
         setStatus(products.length > 0 ? 'success' : 'error');
       });
   }, [products.length]);
 
   useEffect(() => {
-    loadTrending();
-  }, [loadTrending]);
+    loadBestSellers();
+  }, [loadBestSellers]);
 
   const handleViewAllClick = () => {
     if (onSelectCollection) {
-      onSelectCollection(FEATURED_COLLECTION_HANDLE);
+      onSelectCollection(PRIMARY_HANDLE);
     } else if (onNavigateToShop) {
       onNavigateToShop();
     } else {
-      window.history.pushState({ view: 'collection', collectionHandle: FEATURED_COLLECTION_HANDLE }, '', `/collections/${FEATURED_COLLECTION_HANDLE}`);
-      window.dispatchEvent(new CustomEvent('ils_route_change', { detail: { route: 'collection', handle: FEATURED_COLLECTION_HANDLE } }));
-      window.dispatchEvent(new PopStateEvent('popstate', { state: { view: 'collection', collectionHandle: FEATURED_COLLECTION_HANDLE } }));
+      window.history.pushState({ view: 'collection', collectionHandle: PRIMARY_HANDLE }, '', `/collections/${PRIMARY_HANDLE}`);
+      window.dispatchEvent(new CustomEvent('ils_route_change', { detail: { route: 'collection', handle: PRIMARY_HANDLE } }));
     }
   };
 
-  const getProductQuantity = (productId: string) => {
-    return cart.reduce((sum, item) => (item.product.id === productId ? sum + item.quantity : sum), 0);
-  };
+  const getProductQuantity = (productId: string) =>
+    cart.reduce((sum, item) => (item.product.id === productId ? sum + item.quantity : sum), 0);
 
-  const displayedProducts = products.slice(0, 10);
+  const visibleProducts = showAll ? products : products.slice(0, 15);
 
   return (
     <section
       id="featured"
       data-section="best-sellers"
-      aria-label="Cash Bath Bombs"
-      className="relative max-w-[1460px] mx-auto px-2.5 sm:px-6 py-6 sm:py-10"
+      aria-label="Best Sellers"
+      className="relative max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8"
     >
-      <div id="best-sellers" className="absolute -top-20" />
+      <div id="best-sellers" className="absolute -top-24" />
 
-      {/* Header (No tabs - clean title & View All CTA) */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6 sm:mb-8 pb-4 border-b border-[#f4edf2]">
-        <div className="flex flex-col items-center sm:items-start text-center sm:text-left w-full sm:w-auto">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#fff1f2] border border-[#fecdd3] text-[#D30915] text-[10px] sm:text-[11px] font-black uppercase tracking-wider mb-2">
-            <span>Curated Collection</span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl font-black text-[#141219] tracking-tight m-0 font-display">
-            Cash Bath Bombs
+      {/* Centered Italic Serif Heading with Flanking Lines + Right Link */}
+      <div className="relative flex items-center justify-center mb-6 sm:mb-7">
+        <div className="flex items-center justify-center gap-4 sm:gap-6 w-full">
+          <span className="h-[1px] flex-1 max-w-[260px] bg-gradient-to-r from-transparent to-[#e8c6d8]" />
+          <h2 className="font-hero-serif italic font-bold text-[26px] sm:text-[32px] text-[#a80c55] tracking-tight m-0 text-center shrink-0">
+            Best Sellers
           </h2>
-          <p className="text-xs sm:text-sm text-[#716d77] m-0 mt-1 max-w-xl mx-auto sm:mx-0">
-            Discover real hidden cash prizes ($2–$2,500) and luxurious pampering reveals in every bath bomb.
-          </p>
+          <span className="h-[1px] flex-1 max-w-[260px] bg-gradient-to-l from-transparent to-[#e8c6d8]" />
         </div>
 
-        {/* Top View All CTA */}
         <button
           type="button"
           onClick={handleViewAllClick}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#D30915] hover:text-[#B60711] hover:underline active:scale-95 transition-all self-center sm:self-end cursor-pointer"
+          className="hidden md:inline-flex items-center gap-1 absolute right-0 text-[13px] font-bold text-[#a80c55] hover:text-[#d60c6b] transition-colors cursor-pointer bg-transparent border-none"
         >
-          <span>View All Cash Bath Bombs</span>
-          <ArrowRight className="w-4 h-4" />
+          <span>Shop All Best Sellers</span>
+          <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
 
-      {/* Product Grid - Exactly max 10 products, responsive layout */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5">
+      {/* 5-Column Product Grid */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
         {status === 'loading' ? (
           Array.from({ length: 10 }).map((_, i) => <ProductCardSkeleton key={i} />)
-        ) : status === 'success' && displayedProducts.length > 0 ? (
-          displayedProducts.map((product, index) => (
+        ) : status === 'success' && visibleProducts.length > 0 ? (
+          visibleProducts.map((product, index) => (
             <ProductCard
               key={`${product.id || product.slug || product.name}-${index}`}
               product={product}
@@ -142,36 +142,36 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
               onToggleWishlist={() => onWishlistToggle?.(product)}
               onSelectProduct={onSelectProduct}
               isWishlisted={wishlistSet.has(product.id)}
+              priority={index < 5}
             />
           ))
         ) : status === 'error' ? (
-          <div className="col-span-full py-8 text-center text-sm text-[#716d77] flex flex-col items-center justify-center gap-3">
-            <p className="m-0">Unable to load cash bath bomb products right now.</p>
+          <div className="col-span-full py-10 text-center text-sm text-[#6c5d6b]">
+            <p className="mb-3">Unable to load bath bomb best sellers right now.</p>
             <button
               type="button"
-              onClick={loadTrending}
-              className="px-4 py-2 rounded-lg bg-[#141219] hover:bg-[#D30915] text-white text-xs font-bold transition-colors cursor-pointer"
+              onClick={loadBestSellers}
+              className="px-5 py-2 rounded-full bg-[#d60c6b] text-white text-xs font-bold cursor-pointer"
             >
               Retry
             </button>
           </div>
         ) : (
-          <div className="col-span-full py-8 text-center text-sm text-[#716d77]">
-            No cash bath bomb products currently available.
+          <div className="col-span-full py-10 text-center text-sm text-[#6c5d6b]">
+            No bath bomb products available right now.
           </div>
         )}
       </div>
 
-      {/* Bottom CTA to the exact collection page */}
-      {status === 'success' && displayedProducts.length > 0 && (
-        <div className="mt-8 sm:mt-12 text-center">
+      {/* Show More / View All Footer Action */}
+      {status === 'success' && products.length > 15 && (
+        <div className="mt-6 text-center flex items-center justify-center gap-3">
           <button
             type="button"
-            onClick={handleViewAllClick}
-            className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 rounded-full bg-[#141219] hover:bg-[#D30915] text-white font-bold text-xs uppercase tracking-wider transition-all duration-300 shadow-sm hover:shadow-md active:scale-95 cursor-pointer"
+            onClick={() => setShowAll((prev) => !prev)}
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-[#e6b8cf] bg-[#fdf5f9] hover:bg-[#d60c6b] hover:text-white hover:border-[#d60c6b] text-[#a80c55] text-[13px] font-bold transition-all cursor-pointer"
           >
-            <span>Explore All Cash Bath Bombs</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{showAll ? 'Show Fewer Best Sellers' : `Load More Best Sellers (${products.length - 15} more)`}</span>
           </button>
         </div>
       )}

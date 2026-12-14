@@ -23,7 +23,7 @@ function formatCurrency(amount: number): string {
 }
 
 /**
- * Pure client-side PDF Generator for I Love Surprises Appraisal Certificates.
+ * Pure client-side PDF Generator for BathBombs.com Appraisal Certificates.
  * Adheres strictly to the ISO 32000-1 (PDF-1.4) standard.
  * ZERO external dependencies. Works 100% in all modern browsers.
  */
@@ -87,11 +87,11 @@ export async function generateAppraisalCertificatePdf(
     // --- TEXT CONTENT ---
     'BT',
 
-    // Brand Name: I LOVE SURPRISES
+    // Brand Name: BathBombs.com
     '/F2 20 Tf', // Times-Bold
     '0.827 0.035 0.082 rg', // Crimson
     '1 0 0 1 296 556 Tm',
-    '(I LOVE SURPRISES) Tj',
+    '(BathBombs.com) Tj',
 
     // Title: CERTIFICATE OF APPRAISAL
     '/F2 26 Tf', // Times-Bold
@@ -237,7 +237,7 @@ export async function generateAppraisalCertificatePdf(
     '/F2 10 Tf',
     '0.10 0.10 0.10 rg',
     '1 0 0 1 120 120 Tm',
-    '(ILoveSurprises Inspection Laboratory, USA) Tj',
+    '(BathBombs.com Inspection Laboratory, USA) Tj',
     '/F1 8 Tf',
     '0.50 0.50 0.50 rg',
     '1 0 0 1 120 108 Tm',
@@ -250,7 +250,7 @@ export async function generateAppraisalCertificatePdf(
     '/F1 9 Tf',
     '0.10 0.10 0.10 rg',
     '1 0 0 1 380 120 Tm',
-    '(Verify online at ilovesurprises.com/appraise) Tj',
+    '(Verify online at BathBombs.com/appraise) Tj',
     '/F1 8 Tf',
     '0.50 0.50 0.50 rg',
     '1 0 0 1 380 108 Tm',
@@ -278,7 +278,7 @@ export async function generateAppraisalCertificatePdf(
     '/F1 7 Tf',
     '0.65 0.65 0.65 rg',
     '1 0 0 1 250 48 Tm',
-    '(C 2026 ILoveSurprises.com. All Rights Reserved. Handcrafted with pride in the USA.) Tj',
+    '(C 2026 BathBombs.com. All Rights Reserved. Handcrafted with pride in the USA.) Tj',
     'ET',
   ];
 

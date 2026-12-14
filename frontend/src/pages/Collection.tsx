@@ -194,7 +194,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
   // Set document title
   useEffect(() => {
     if (collection) {
-      document.title = `${collection.title} | I Love Surprises`;
+      document.title = `${collection.title} | BathBombs.com`;
     }
   }, [collection]);
 

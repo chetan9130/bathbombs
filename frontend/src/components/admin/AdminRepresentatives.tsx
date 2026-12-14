@@ -809,7 +809,7 @@ export const AdminRepresentatives: React.FC<AdminRepresentativesProps> = ({
             {(() => {
               const referralLink = typeof window !== 'undefined'
                 ? `${window.location.origin}/?rep=${selectedRep.repUsername}`
-                : `https://ilovesurprises.com/?rep=${selectedRep.repUsername}`;
+                : `https://BathBombs.com/?rep=${selectedRep.repUsername}`;
               const attributions = attributionService.getStoredAttributions();
               const attributedCustomers = Object.values(attributions).filter(
                 (a) => a.repUsername.toLowerCase() === selectedRep.repUsername.toLowerCase()

@@ -43,6 +43,8 @@ const API_ORIGIN = (
     window.location.hostname === '177.7.41.135' ||
     window.location.hostname === 'localhost' ||
     window.location.hostname === '127.0.0.1' ||
+    window.location.hostname === 'bathbombs.com' ||
+    window.location.hostname.endsWith('bathbombs.com') ||
     window.location.hostname === 'ilovesurprises.com' ||
     window.location.hostname.endsWith('ilovesurprises.com')
   )

@@ -501,7 +501,7 @@ export const Rewards: React.FC<RewardsProps> = ({
               </span>
             </div>
             <p className="text-xs text-[#5c5763] font-medium leading-relaxed">
-              Tag @ILoveSurprises on TikTok or Instagram Reels when revealing your cash or jewelry to earn 250 PTS per video.
+              Tag @bathbombscom on TikTok or Instagram Reels when revealing your cash or jewelry to earn 250 PTS per video.
             </p>
           </div>
 

@@ -123,8 +123,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           {(!isCollapsed || isMobileOpen) ? (
             <div className="flex flex-col gap-1.5 min-w-0">
               <img
-                src="/assets/ilovesurprises/logo/logo-16k.png"
-                alt="ILoveSurprises"
+                src="/assets/bathbombs/logo-cropped.png"
+                alt="BathBombs.com"
                 width={8192}
                 height={2728}
                 className="h-[44px] sm:h-[50px] w-auto max-w-[200px] object-contain drop-shadow-2xs"
@@ -141,7 +141,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
             </div>
           ) : (
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#D30915] to-[#F0444E] text-white flex items-center justify-center shrink-0 shadow-md">
-              <img src="/favicon.svg" alt="ILoveSurprises" className="w-6 h-6 object-contain" />
+              <img src="/favicon.svg" alt="BathBombs.com" className="w-6 h-6 object-contain" />
             </div>
           )}
         </div>

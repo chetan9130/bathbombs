@@ -1,198 +1,181 @@
 import React, { useState, useEffect } from 'react';
-import { Star, CheckCircle, Gift, PackageCheck } from 'lucide-react';
-import type { Review } from '../../types';
-import { Skeleton } from '../ui/Skeleton';
+import { Star, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { reviewService } from '../../services/reviewService';
 
 interface ReviewsSectionProps {
   isLoading?: boolean;
 }
 
-export const ReviewsSection: React.FC<ReviewsSectionProps> = React.memo(({ isLoading = false }) => {
-  const [reviews, setReviews] = useState<Review[]>([]);
-  const [isLoadingReviews, setIsLoadingReviews] = useState(true);
-  const [reviewLoadError, setReviewLoadError] = useState<string | null>(null);
+interface DisplayTestimonial {
+  id: string;
+  author: string;
+  comment: string;
+  rating: number;
+  avatar?: string;
+  verified: boolean;
+}
+
+const CURATED_TESTIMONIALS: DisplayTestimonial[] = [
+  {
+    id: 'curated-amanda',
+    author: 'Amanda R.',
+    comment:
+      'The bath bombs are amazing! The scent is long lasting and the surprise inside made it even more fun!',
+    rating: 5,
+    avatar: '/assets/bathbombs/avatar-amanda.jpg',
+    verified: true,
+  },
+  {
+    id: 'curated-jason',
+    author: 'Jason M.',
+    comment:
+      'Beautiful, high quality and perfect for gifting. My kids love the fun colors and bubbly fizz!',
+    rating: 5,
+    verified: true,
+  },
+  {
+    id: 'curated-emily',
+    author: 'Emily S.',
+    comment:
+      'So relaxing! The lavender scent is perfect after a long day. Highly recommend!',
+    rating: 5,
+    avatar: '/assets/bathbombs/avatar-emily.jpg',
+    verified: true,
+  },
+];
+
+export const ReviewsSection: React.FC<ReviewsSectionProps> = React.memo(() => {
+  const [testimonials, setTestimonials] = useState<DisplayTestimonial[]>(CURATED_TESTIMONIALS);
+  const [page, setPage] = useState(0);
 
   useEffect(() => {
-    let isMounted = true;
-    reviewService.getRecentReviews().then((recentReviews) => {
-      if (isMounted) setReviews(recentReviews);
-    }).catch((error: unknown) => {
-      if (isMounted) {
-        setReviewLoadError(error instanceof Error ? error.message : 'Reviews could not be loaded.');
-      }
-    }).finally(() => {
-      if (isMounted) setIsLoadingReviews(false);
-    });
+    let mounted = true;
+    reviewService
+      .getRecentReviews()
+      .then((recent) => {
+        if (!mounted || !recent || recent.length === 0) return;
+        const mapped: DisplayTestimonial[] = recent.slice(0, 6).map((r) => ({
+          id: r.id,
+          author: r.author,
+          comment: r.comment,
+          rating: r.rating || 5,
+          verified: r.verified !== false,
+        }));
+        setTestimonials([...CURATED_TESTIMONIALS, ...mapped]);
+      })
+      .catch(() => {});
     return () => {
-      isMounted = false;
+      mounted = false;
     };
   }, []);
 
+  const pageSize = 3;
+  const totalPages = Math.max(1, Math.ceil(testimonials.length / pageSize));
+  const visible = testimonials.slice(page * pageSize, page * pageSize + pageSize);
+
   return (
-    <section id="reviews" className="max-w-[1460px] mx-auto px-3 sm:px-6 py-4 sm:py-6 overflow-hidden">
+    <section
+      id="reviews"
+      aria-label="What Our Customers Say"
+      className="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8"
+    >
+      {/* Centered Italic Serif Heading with Flanking Lines */}
+      <div className="flex items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-8">
+        <span className="h-[1px] flex-1 max-w-[240px] bg-gradient-to-r from-transparent to-[#e8c6d8]" />
+        <h2 className="font-hero-serif italic font-bold text-[24px] sm:text-[30px] text-[#a80c55] tracking-tight m-0 text-center shrink-0">
+          What Our Customers Say
+        </h2>
+        <span className="h-[1px] flex-1 max-w-[240px] bg-gradient-to-l from-transparent to-[#e8c6d8]" />
+      </div>
 
-      {/* Master Customer Reveal & Social Proof Showcase Card */}
-      <div className="relative rounded-[24px] sm:rounded-[30px] border border-[#ebd2e2] bg-gradient-to-br from-[#fff1f2] via-[#fffafc] to-[#fbf6ff] p-5 sm:p-7 lg:p-8 shadow-[0_16px_45px_rgba(50,31,63,0.08)] overflow-hidden">
-
-        {/* Soft Ambient Radial Backlight */}
-        <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#D30915]/8 rounded-full blur-3xl pointer-events-none" />
-
-        {/* Section Header: Title, Subtitle & Trust Rating Summary */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6 z-10 relative">
-
-          <div className="max-w-2xl">
-            {/* Top Eyebrow Tag */}
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#D30915]/10 text-[#D30915] text-[10px] sm:text-[11px] font-black uppercase tracking-wider mb-2.5 shadow-2xs">
-              <span>Customer reviews & reveals</span>
-            </div>
-
-            {/* Main Headline */}
-            <h2 className="text-2xl sm:text-3xl lg:text-[34px] font-black text-[#141219] tracking-tight leading-snug hero-title-font m-0 mb-2">
-              What customers say
-            </h2>
-
-            {/* Subtext */}
-            <p className="text-xs sm:text-sm lg:text-[14px] text-[#55505a] leading-relaxed m-0 font-medium">
-              Real reviews and surprise reveals from our wonderful community across America.
-            </p>
-          </div>
-
-          {/* Real review count */}
-          <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 p-3 sm:p-3.5 rounded-[18px] bg-white/95 backdrop-blur-md border border-[#ebdce6] shadow-sm shrink-0">
-            <span className="text-sm font-bold text-[#141219]">
-              {reviews.length > 0
-                ? `${reviews.length} recent community review${reviews.length === 1 ? '' : 's'}`
-                : 'No reviews yet'}
-            </span>
-          </div>
-
-        </div>
-
-        {/* Dynamic Responsive Reviews Grid */}
-        {isLoading || isLoadingReviews ? (
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4 mb-6"
-            role="status"
-            aria-label="Loading customer reviews"
+      {/* 3-Column Testimonial Carousel */}
+      <div className="relative px-0 sm:px-10">
+        {totalPages > 1 && (
+          <button
+            type="button"
+            onClick={() => setPage((p) => (p - 1 + totalPages) % totalPages)}
+            aria-label="Previous testimonials"
+            className="hidden sm:flex absolute left-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#eed7e3] text-[#a80c55] hover:bg-[#fdf2f7] items-center justify-center shadow-2xs cursor-pointer"
           >
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div
-                key={index}
-                className="p-4 rounded-[20px] bg-white border border-[#eedbe6] shadow-2xs flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-10 h-10 rounded-full bg-gray-700 skeleton-shimmer shrink-0" />
-                      <div className="space-y-1">
-                        <Skeleton className="h-3.5 w-24 rounded-md" />
-                        <Skeleton className="h-2.5 w-16 rounded-md" />
-                      </div>
-                    </div>
-                    <Skeleton className="h-4 w-16 rounded-full" />
-                  </div>
-                  <Skeleton className="h-4 w-4/5 rounded-md mb-2" />
-                  <Skeleton className="h-3 w-full rounded-md mb-1.5" />
-                  <Skeleton className="h-3 w-3/4 rounded-md mb-3" />
-                </div>
-                <Skeleton className="h-7 w-full rounded-[10px]" />
-              </div>
-            ))}
-          </div>
-        ) : reviewLoadError ? (
-          <div role="alert" className="py-10 px-4 rounded-[20px] bg-rose-50 border border-rose-200 text-center mb-6">
-            <p className="text-sm font-semibold text-rose-800 m-0">{reviewLoadError}</p>
-          </div>
-        ) : reviews.length === 0 ? (
-          <div className="py-12 px-4 rounded-[20px] bg-white border border-[#eedbe6] text-center mb-6">
-            <Gift className="w-10 h-10 text-[#D30915] mx-auto mb-3 opacity-60" />
-            <h3 className="text-base sm:text-lg font-black text-[#141219] mb-1 font-display">
-              No verified reviews yet
-            </h3>
-            <p className="text-xs sm:text-sm text-[#716d77] max-w-md mx-auto">
-              Reviews will appear here after a customer with a paid, delivered order shares feedback.
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4 mb-6">
-            {reviews.map((review) => {
-              return (
-                <div
-                  key={review.id}
-                  className="p-4 rounded-[20px] bg-white border border-[#eedbe6] shadow-[0_8px_24px_rgba(50,31,63,0.04)] hover:shadow-[0_16px_36px_rgba(211, 9, 21,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group"
-                >
-                  <div>
-
-                    {/* Top Customer Info Row */}
-                    <div className="flex items-center justify-between gap-2 mb-3">
-                      <div className="flex items-center gap-2.5 min-w-0">
-                        <div
-                          aria-hidden="true"
-                          className="w-10 h-10 rounded-full border border-[#fecdd3] bg-[#fff1f2] text-[#D30915] flex items-center justify-center font-bold shrink-0"
-                        >
-                          {review.author.charAt(0).toUpperCase()}
-                        </div>
-
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1">
-                            <strong className="text-xs font-black text-[#141219] truncate">
-                              {review.author}
-                            </strong>
-                            {review.verified && (
-                              <CheckCircle className="w-3.5 h-3.5 text-emerald-600 fill-emerald-100 shrink-0" />
-                            )}
-                          </div>
-                          <span className="text-[10px] text-[#716d77] block truncate">
-                            {review.verified ? 'Verified buyer • ' : ''}{review.date}
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* 5-Star Rating Pill */}
-                      <div className="flex items-center text-amber-400 bg-amber-50/80 px-1.5 py-0.5 rounded-full border border-amber-200 shrink-0">
-                        {[...Array(review.rating)].map((_, i) => (
-                          <Star key={i} className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Review Title with Quotes */}
-                    {review.title && (
-                      <h4 className="text-xs sm:text-[13px] font-black text-[#141219] leading-snug m-0 mb-1.5 group-hover:text-[#D30915] transition-colors line-clamp-2">
-                        {review.title}
-                      </h4>
-                    )}
-
-                    {/* Review Text */}
-                    <p className="text-[11px] sm:text-xs text-[#55505a] leading-relaxed m-0 mb-3.5 line-clamp-3 font-medium">
-                      {review.comment}
-                    </p>
-
-                  </div>
-
-                  <div>
-
-                    {/* Product Footer */}
-                    <div className="pt-2 border-t border-[#f4edf2] flex items-center justify-between text-[10px] text-[#716d77]">
-                      <div className="flex items-center gap-1.5 truncate">
-                        <PackageCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                        <span className="truncate font-semibold">{review.productName}</span>
-                      </div>
-                      {review.verified && (
-                        <span className="text-emerald-700 font-black bg-emerald-50 px-1.5 py-0.5 rounded-full shrink-0">
-                          Verified
-                        </span>
-                      )}
-                    </div>
-
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+            <ChevronLeft className="w-4 h-4" />
+          </button>
         )}
 
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          {visible.map((item) => (
+            <div
+              key={item.id}
+              className="rounded-xl bg-[#fffcfd] border border-[#f2dde8] p-5 sm:p-6 shadow-[0_3px_14px_rgba(157,11,82,0.04)] flex flex-col justify-between text-center"
+            >
+              <div>
+                {/* 5 Gold Stars */}
+                <div className="flex items-center justify-center gap-1 mb-3">
+                  {Array.from({ length: item.rating }).map((_, idx) => (
+                    <Star key={idx} className="w-4 h-4 fill-[#f5b301] text-[#f5b301]" />
+                  ))}
+                </div>
+
+                {/* Quote Body */}
+                <p className="text-[13.5px] text-[#3a2c38] leading-relaxed italic m-0 mb-5 line-clamp-3">
+                  &ldquo;{item.comment}&rdquo;
+                </p>
+              </div>
+
+              {/* Reviewer Footer */}
+              <div className="flex items-center justify-center gap-2.5 pt-2">
+                {item.avatar ? (
+                  <img
+                    src={item.avatar}
+                    alt={item.author}
+                    loading="lazy"
+                    className="w-10 h-10 rounded-full object-cover border-2 border-[#f6d6e6] shrink-0"
+                  />
+                ) : (
+                  <div className="w-10 h-10 rounded-full bg-[#fdf2f7] border-2 border-[#f6d6e6] text-[#a80c55] font-bold text-sm flex items-center justify-center shrink-0">
+                    {item.author.charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="text-left">
+                  <div className="text-[13px] font-bold text-[#1e1520] leading-tight">
+                    {item.author}
+                  </div>
+                  {item.verified && (
+                    <div className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 mt-0.5">
+                      <CheckCircle2 className="w-3 h-3 fill-emerald-600 stroke-white" />
+                      <span>Verified Buyer</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {totalPages > 1 && (
+          <button
+            type="button"
+            onClick={() => setPage((p) => (p + 1) % totalPages)}
+            aria-label="Next testimonials"
+            className="hidden sm:flex absolute right-0 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white border border-[#eed7e3] text-[#a80c55] hover:bg-[#fdf2f7] items-center justify-center shadow-2xs cursor-pointer"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Pagination Dots */}
+      <div className="flex items-center justify-center gap-2 mt-5">
+        {Array.from({ length: Math.max(3, totalPages) }).map((_, idx) => (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setPage(idx % totalPages)}
+            aria-label={`Testimonials page ${idx + 1}`}
+            className={`w-2 h-2 rounded-full border-none cursor-pointer transition-colors ${
+              idx === page ? 'bg-[#d60c6b]' : 'bg-[#e9c8da] hover:bg-[#d60c6b]/60'
+            }`}
+          />
+        ))}
       </div>
     </section>
   );

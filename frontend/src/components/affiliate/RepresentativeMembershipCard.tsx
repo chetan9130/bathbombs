@@ -151,7 +151,7 @@ export const RepresentativeMembershipCard: React.FC<RepresentativeMembershipCard
             <div className="p-3.5 rounded-xl bg-[#fffafb] border border-[#f5e6ee]">
               <span className="text-[11px] text-[#8a858f] font-semibold block">Personal Storefront</span>
               <span className="text-xs font-mono font-bold text-[#D30915] block mt-0.5 truncate">
-                {repUsername ? `ilovesurprises.com/${repUsername}` : 'Pending handle setup'}
+                {repUsername ? `BathBombs.com/${repUsername}` : 'Pending handle setup'}
               </span>
               <span className="text-[10px] text-emerald-700 font-bold flex items-center gap-1 mt-1">
                 <ShieldCheck className="w-3 h-3" /> Attributing 20% + 5 Levels
@@ -320,7 +320,7 @@ export const RepresentativeMembershipCard: React.FC<RepresentativeMembershipCard
                 Representative Storefront Suspended
               </strong>
               <p className="text-xs text-red-800 mt-1 leading-relaxed">
-                Your personal URL (<strong>ilovesurprises.com/{repUsername}</strong>) has been paused due to an expired
+                Your personal URL (<strong>BathBombs.com/{repUsername}</strong>) has been paused due to an expired
                 or unpaid membership. Referral traffic and commissions are currently paused. Your genealogy downline
                 and historical records remain safely preserved.
               </p>
@@ -352,7 +352,7 @@ export const RepresentativeMembershipCard: React.FC<RepresentativeMembershipCard
             </div>
             <p className="text-xs text-purple-800 leading-relaxed">
               Welcome back! Complete your membership dues to immediately restore your personal URL
-              (<strong>ilovesurprises.com/{repUsername}</strong>), re-enable customer commissions, and reconnect to your
+              (<strong>BathBombs.com/{repUsername}</strong>), re-enable customer commissions, and reconnect to your
               entire 5-level team downline.
             </p>
 

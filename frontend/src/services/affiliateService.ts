@@ -233,7 +233,7 @@ export function buildReferralLink(handle: string): string {
   const origin =
     typeof window !== 'undefined' && window.location?.origin
       ? window.location.origin
-      : 'https://ilovesurprises.com';
+      : 'https://BathBombs.com';
   return `${origin}/${handle}`;
 }
 

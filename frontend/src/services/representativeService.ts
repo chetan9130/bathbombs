@@ -113,7 +113,7 @@ export const representativeService = {
         tagline: 'Your Independent Surprise Consultant ✨',
         rank: 'VIP Partner',
         joinedYear: '2026',
-        storeUrl: `https://ilovesurprises.com/${repOrUsername.toLowerCase().trim()}`,
+        storeUrl: `https://BathBombs.com/${repOrUsername.toLowerCase().trim()}`,
         favoriteProduct: 'Tahitian Vanilla & Gold Cash Candle',
       };
     } else {

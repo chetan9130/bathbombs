@@ -176,7 +176,7 @@ export const About: React.FC<AboutProps> = ({
               {/* Story Narrative Box */}
               <div className="p-3.5 sm:p-5 rounded-[16px] sm:rounded-[22px] bg-gradient-to-br from-[#fff1f2] via-[#fff8fb] to-[#fbf4ff] border border-[#fecdd3] space-y-2.5 sm:space-y-3 shadow-2xs">
                 <p className="text-xs sm:text-[13px] text-[#423d47] leading-relaxed font-medium m-0">
-                  <strong className="text-[#141219] font-black">I Love Surprises</strong> was founded on a simple, delightful premise: self-care should smell heavenly, burn cleanly, and deliver an authentic rush of anticipation. We grew tired of plain candles that promised magic but delivered empty jars.
+                  <strong className="text-[#141219] font-black">BathBombs.com</strong> was founded on a simple, delightful premise: self-care should smell heavenly, burn cleanly, and deliver an authentic rush of anticipation. We grew tired of plain candles that promised magic but delivered empty jars.
                 </p>
 
                 <p className="text-xs sm:text-[13px] text-[#423d47] leading-relaxed font-medium m-0">

@@ -244,7 +244,7 @@ export const ShoppingWithRepBanner: React.FC<ShoppingWithRepBannerProps> = ({
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-[#9c95a0]">Storefront Link:</span>
                   <span className="font-mono text-[11px] text-[#D30915] font-semibold truncate max-w-[200px]">
-                    ilovesurprises.com/{rep.repUsername}
+                    BathBombs.com/{rep.repUsername}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-xs">

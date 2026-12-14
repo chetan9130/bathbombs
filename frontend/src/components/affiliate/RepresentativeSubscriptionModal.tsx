@@ -425,7 +425,7 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
   };
 
   const handleCopyStoreUrl = () => {
-    const url = `https://ilovesurprises.com/${username.toLowerCase().trim()}`;
+    const url = `https://BathBombs.com/${username.toLowerCase().trim()}`;
     navigator.clipboard.writeText(url);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
@@ -877,7 +877,7 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
                       <div className="flex items-center rounded-xl bg-white border border-stone-300 focus-within:border-[#D30915] focus-within:ring-2 focus-within:ring-[#D30915]/15 overflow-hidden transition-all">
                         <span className="px-3.5 text-xs font-mono font-bold text-stone-500 bg-stone-100 border-r border-stone-200 select-none py-2.5 flex items-center gap-1.5">
                           <Store className="w-3.5 h-3.5 text-stone-400" />
-                          ilovesurprises.com/
+                          BathBombs.com/
                         </span>
                         <input
                           type="text"
@@ -899,7 +899,7 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
                           <div className="text-[11px] text-amber-900 leading-tight">
                             <span className="font-bold">Requested Storefront URL: </span>
                             <span className="font-mono font-bold text-amber-800">
-                              ilovesurprises.com/{username || 'yourname'}
+                              BathBombs.com/{username || 'yourname'}
                             </span>
                             <span className="block text-[10px] text-amber-700 mt-0.5">
                               This custom storefront URL will be created and activated immediately once your application is approved by the Administrator.
@@ -1363,7 +1363,7 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
                     </div>
 
                     <div className="flex justify-between items-center text-stone-600">
-                      <span>Storefront URL (ilovesurprises.com/{username})</span>
+                      <span>Storefront URL (BathBombs.com/{username})</span>
                       <span className="font-bold text-emerald-700 uppercase text-[10px] bg-emerald-50 px-1.5 py-0.5 rounded">FREE</span>
                     </div>
 
@@ -1521,7 +1521,7 @@ export const RepresentativeSubscriptionModal: React.FC<RepresentativeSubscriptio
 
                 <div className="flex items-center justify-between p-2 rounded-xl bg-white border border-stone-300 gap-2 shadow-2xs">
                   <span className="text-xs sm:text-sm font-mono font-bold text-amber-800 truncate select-all">
-                    https://ilovesurprises.com/{username.toLowerCase().trim()}
+                    https://BathBombs.com/{username.toLowerCase().trim()}
                   </span>
                   <button
                     type="button"

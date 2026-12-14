@@ -179,8 +179,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
     return (
       <div className="w-full text-center py-3 space-y-4 animate-in fade-in zoom-in-95 duration-300">
         <img
-          src="/assets/ilovesurprises/logo/logo-16k.png"
-          alt="I Love Surprises Logo"
+          src="/assets/bathbombs/logo-cropped.png"
+          alt="BathBombs.com Logo"
           width={8192}
           height={2728}
           className="h-[42px] sm:h-[50px] w-auto max-w-[195px] sm:max-w-[230px] mx-auto object-contain mb-2"
@@ -252,8 +252,8 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
       {/* Centered Logo & Header */}
       <div className="text-center mb-4">
         <img
-          src="/assets/ilovesurprises/logo/logo-16k.png"
-          alt="I Love Surprises Logo"
+          src="/assets/bathbombs/logo-cropped.png"
+          alt="BathBombs.com Logo"
           width={8192}
           height={2728}
           className="h-[42px] min-[360px]:h-[46px] min-[390px]:h-[50px] min-[420px]:h-[52px] sm:h-[57px] w-auto max-w-[170px] min-[360px]:max-w-[195px] min-[390px]:max-w-[215px] min-[420px]:max-w-[230px] sm:max-w-[265px] mx-auto object-contain mb-2.5"

@@ -1,4 +1,4 @@
-# https://ilovesurprises.com robots.txt
+# https://BathBombs.com robots.txt
 User-agent: *
 Allow: /
 Allow: /shop
@@ -36,4 +36,4 @@ Disallow: /*?q=*
 Disallow: /*?search=*
 
 # XML Sitemap
-Sitemap: https://ilovesurprises.com/sitemap.xml
+Sitemap: https://BathBombs.com/sitemap.xml

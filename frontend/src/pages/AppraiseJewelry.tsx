@@ -187,7 +187,7 @@ export const AppraiseJewelry: React.FC<AppraiseJewelryProps> = ({
       setIsSubmitting(false);
       setSubmissionFeedback({
         type: 'error',
-        message: `Unable to submit appraisal request: ${err?.message || 'Unexpected error'}. Please try again or contact support@ilovesurprises.com.`,
+        message: `Unable to submit appraisal request: ${err?.message || 'Unexpected error'}. Please try again or contact support@BathBombs.com.`,
       });
     }
   };
@@ -269,7 +269,7 @@ export const AppraiseJewelry: React.FC<AppraiseJewelryProps> = ({
               Discover More About Your Jewelry
             </h2>
             <p className="text-sm sm:text-base text-[#55505a] leading-relaxed m-0 font-medium">
-              Found jewelry inside an eligible I Love Surprises product? Use our appraisal service to submit your jewelry information and request an estimated value or appraisal information.
+              Found jewelry inside an eligible BathBombs.com product? Use our appraisal service to submit your jewelry information and request an estimated value or appraisal information.
             </p>
             {onNavigateToShop && (
               <div className="mt-4 pt-3 border-t border-[#f7eff4] flex items-center justify-between">

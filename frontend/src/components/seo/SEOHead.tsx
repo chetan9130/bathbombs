@@ -12,8 +12,8 @@ interface SEOHeadProps {
   accountTab?: string;
 }
 
-const SITE_ORIGIN = 'https://ilovesurprises.com';
-const BRAND_SUFFIX = '| I Love Surprises';
+const SITE_ORIGIN = 'https://BathBombs.com';
+const BRAND_SUFFIX = '| BathBombs.com';
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/logo.png`;
 
 export function stripHtml(input: string): string {
@@ -129,7 +129,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
     switch (view) {
       case 'home':
         seo = {
-          title: 'I Love Surprises | Handcrafted Jewelry & Real Cash Reveal Candles',
+          title: 'BathBombs.com | Handcrafted Jewelry & Real Cash Reveal Candles',
           description:
             'Experience the thrill of unboxing genuine fine jewelry and real cash reveals hidden safely inside hand-poured soy candles, bath bombs, and luxury wax treats.',
           canonical: `${SITE_ORIGIN}/`,
@@ -293,7 +293,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
         seo = {
           title: `Our Story & Clean Candle Craftsmanship ${BRAND_SUFFIX}`,
           description:
-            'Learn how I Love Surprises crafts clean-burning soy wax candles and bath treats with certified sterling silver and real currency sealed safely inside.',
+            'Learn how BathBombs.com crafts clean-burning soy wax candles and bath treats with certified sterling silver and real currency sealed safely inside.',
           canonical: `${SITE_ORIGIN}/about`,
           isPrivate: false,
           ogType: 'website',
@@ -309,7 +309,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
         seo = {
           title: `Contact Customer Care & Prize Appraisal ${BRAND_SUFFIX}`,
           description:
-            'Have questions about your surprise reveal, prize appraisal, or order? Contact the I Love Surprises support team for prompt, friendly customer assistance.',
+            'Have questions about your surprise reveal, prize appraisal, or order? Contact the BathBombs.com support team for prompt, friendly customer assistance.',
           canonical: `${SITE_ORIGIN}/contact`,
           isPrivate: false,
           ogType: 'website',
@@ -341,7 +341,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
         seo = {
           title: `Free Jewelry Value / Appraisal ${BRAND_SUFFIX}`,
           description:
-            'Found jewelry inside an eligible I Love Surprises product? Use our appraisal service to submit your jewelry information and request an estimated value or appraisal information.',
+            'Found jewelry inside an eligible BathBombs.com product? Use our appraisal service to submit your jewelry information and request an estimated value or appraisal information.',
           canonical: `${SITE_ORIGIN}/appraise-your-jewelry`,
           isPrivate: false,
           ogType: 'website',
@@ -368,7 +368,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'order-confirmation':
         seo = {
           title: `Order Confirmation — Thank You ${BRAND_SUFFIX}`,
-          description: 'Your I Love Surprises order has been received and is being prepared with genuine surprise reveals inside.',
+          description: 'Your BathBombs.com order has been received and is being prepared with genuine surprise reveals inside.',
           canonical: `${SITE_ORIGIN}/checkout`,
           isPrivate: true,
           ogType: 'website',
@@ -404,7 +404,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'admin-login':
         seo = {
           title: `Admin Login ${BRAND_SUFFIX}`,
-          description: 'Restricted administrative sign-in portal for I Love Surprises.',
+          description: 'Restricted administrative sign-in portal for BathBombs.com.',
           canonical: `${SITE_ORIGIN}/admin/login`,
           isPrivate: true,
           ogType: 'website',
@@ -416,7 +416,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'refund-policy':
         seo = {
           title: `Refund & Return Policy ${BRAND_SUFFIX}`,
-          description: 'Review the official I Love Surprises 60-day return policy and refund guidelines.',
+          description: 'Review the official BathBombs.com 60-day return policy and refund guidelines.',
           canonical: `${SITE_ORIGIN}/refund-policy`,
           isPrivate: false,
           ogType: 'website',
@@ -431,7 +431,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'terms':
         seo = {
           title: `Terms & Conditions ${BRAND_SUFFIX}`,
-          description: 'Official Terms & Conditions and store policies for ILoveSurprises.com.',
+          description: 'Official Terms & Conditions and store policies for BathBombs.com.',
           canonical: `${SITE_ORIGIN}/terms`,
           isPrivate: false,
           ogType: 'website',
@@ -446,7 +446,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'official-rules':
         seo = {
           title: `Official Rules / No Purchase Necessary ${BRAND_SUFFIX}`,
-          description: 'Official promotion rules and Alternate Method of Entry (AMOE) for I Love Surprises cash reveals.',
+          description: 'Official promotion rules and Alternate Method of Entry (AMOE) for BathBombs.com cash reveals.',
           canonical: `${SITE_ORIGIN}/official-rules`,
           isPrivate: false,
           ogType: 'website',
@@ -461,7 +461,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'shipping-policy':
         seo = {
           title: `Shipping Policy ${BRAND_SUFFIX}`,
-          description: 'Fast tracked shipping, handling times, delivery destinations, and carrier guidance for I Love Surprises.',
+          description: 'Fast tracked shipping, handling times, delivery destinations, and carrier guidance for BathBombs.com.',
           canonical: `${SITE_ORIGIN}/shipping`,
           isPrivate: false,
           ogType: 'website',
@@ -476,7 +476,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       case 'privacy':
         seo = {
           title: `Privacy Policy ${BRAND_SUFFIX}`,
-          description: 'Learn how I Love Surprises safeguards personal information, order data, and customer privacy.',
+          description: 'Learn how BathBombs.com safeguards personal information, order data, and customer privacy.',
           canonical: `${SITE_ORIGIN}/privacy`,
           isPrivate: false,
           ogType: 'website',
@@ -520,7 +520,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
 
       default:
         seo = {
-          title: `I Love Surprises ${BRAND_SUFFIX}`,
+          title: `BathBombs.com ${BRAND_SUFFIX}`,
           description: 'Discover luxury soy candles and bath treats with real cash or fine jewelry hidden inside.',
           canonical: `${SITE_ORIGIN}/`,
           isPrivate: false,
@@ -573,7 +573,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
     updateOrCreateMeta('meta[property="og:url"]', 'property', 'og:url', seo.canonical);
     updateOrCreateMeta('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
     updateOrCreateMeta('meta[property="og:image"]', 'property', 'og:image', seo.ogImage);
-    updateOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'I Love Surprises');
+    updateOrCreateMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'BathBombs.com');
     updateOrCreateMeta('meta[property="og:locale"]', 'property', 'og:locale', 'en_US');
 
     // 6. Update Twitter / X Card Tags
@@ -581,7 +581,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
     updateOrCreateMeta('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
     updateOrCreateMeta('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
     updateOrCreateMeta('meta[name="twitter:image"]', 'name', 'twitter:image', seo.ogImage);
-    updateOrCreateMeta('meta[name="twitter:site"]', 'name', 'twitter:site', '@ilovesurprises');
+    updateOrCreateMeta('meta[name="twitter:site"]', 'name', 'twitter:site', '@bathbombscom');
 
     // 7. JSON-LD Schema.org Ingestion
     const schemas: object[] = [];
@@ -590,7 +590,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'I Love Surprises',
+      name: 'BathBombs.com',
       url: SITE_ORIGIN,
       logo: `${SITE_ORIGIN}/logo.png`,
       description:
@@ -598,12 +598,12 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       sameAs: [
         'https://www.facebook.com/ilovesurprises',
         'https://www.instagram.com/ilovesurprises',
-        'https://www.tiktok.com/@ilovesurprises',
+        'https://www.tiktok.com/@bathbombscom',
       ],
       contactPoint: {
         '@type': 'ContactPoint',
         contactType: 'customer service',
-        email: 'support@ilovesurprises.com',
+        email: 'support@BathBombs.com',
       },
     });
 
@@ -612,7 +612,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
       schemas.push({
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'I Love Surprises',
+        name: 'BathBombs.com',
         url: SITE_ORIGIN,
         potentialAction: {
           '@type': 'SearchAction',
@@ -647,7 +647,7 @@ export function SEOHead({ view, product, category, repUsername, accountTab, coll
         sku: product.sku || product.id,
         brand: {
           '@type': 'Brand',
-          name: 'I Love Surprises',
+          name: 'BathBombs.com',
         },
         offers: {
           '@type': 'Offer',

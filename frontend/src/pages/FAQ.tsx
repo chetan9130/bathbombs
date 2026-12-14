@@ -15,8 +15,8 @@ interface FaqItem {
 
 const FAQ_LIST: FaqItem[] = [
   {
-    question: 'What is I Love Surprises?',
-    answer: 'I Love Surprises offers fun products designed around the excitement of discovering a surprise. Depending on the product, the surprise may include jewelry, cash, or another featured reward.',
+    question: 'What is BathBombs.com?',
+    answer: 'BathBombs.com offers fun products designed around the excitement of discovering a surprise. Depending on the product, the surprise may include jewelry, cash, or another featured reward.',
     category: 'About Surprises',
   },
   {
@@ -56,7 +56,7 @@ const FAQ_LIST: FaqItem[] = [
   },
   {
     question: 'How do I contact support?',
-    answer: 'Use the Contact page on ILoveSurprises.com to submit your question, order issue, or feedback.',
+    answer: 'Use the Contact page on BathBombs.com to submit your question, order issue, or feedback.',
     category: 'Customer Support',
   },
 ];

@@ -190,7 +190,7 @@ export const AdminContent: React.FC<AdminContentProps> = ({ onShowToast }) => {
   const currentHero = content.hero || {
     desktopBannerImage: '/assets/ilovesurprises/banners/Neww banner.jpeg',
     mobileBannerImage: '/assets/ilovesurprises/banners/mobile-banner.jpg',
-    headline: 'ILoveSurprises.com — Discover jewelry, cash, and surprises inside every candle & bath bomb',
+    headline: 'BathBombs.com — Discover jewelry, cash, and surprises inside every candle & bath bomb',
     subheadline: 'Every candle holds a real surprise inside!',
     benefitTiles: [
       { id: 'hidden-jewelry', title: 'Hidden Jewelry Reveals', subtitle: 'Real jewelry in every product', iconName: 'Gem', actionType: 'shop' },
@@ -1057,7 +1057,7 @@ export const AdminContent: React.FC<AdminContentProps> = ({ onShowToast }) => {
               <label className="block text-xs font-bold text-[#141219] mb-1">Eyebrow Badge</label>
               <input
                 type="text"
-                value={content.valueProposition?.eyebrow || 'Why Choose I Love Surprises'}
+                value={content.valueProposition?.eyebrow || 'Why Choose BathBombs.com'}
                 onChange={(e) =>
                   setContent((prev) => ({
                     ...prev,
@@ -1419,7 +1419,7 @@ export const AdminContent: React.FC<AdminContentProps> = ({ onShowToast }) => {
               <label className="block text-xs font-bold text-[#141219] mb-1">Support Email</label>
               <input
                 type="email"
-                value={content.footerContent?.supportEmail || 'support@ilovesurprises.com'}
+                value={content.footerContent?.supportEmail || 'support@BathBombs.com'}
                 onChange={(e) =>
                   setContent((prev) => ({
                     ...prev,
@@ -1437,7 +1437,7 @@ export const AdminContent: React.FC<AdminContentProps> = ({ onShowToast }) => {
               <label className="block text-xs font-bold text-[#141219] mb-1">Support Phone</label>
               <input
                 type="text"
-                value={content.footerContent?.supportPhone || '1-800-SURPRISE'}
+                value={content.footerContent?.supportPhone || '+1 (800) 123-4567'}
                 onChange={(e) =>
                   setContent((prev) => ({
                     ...prev,

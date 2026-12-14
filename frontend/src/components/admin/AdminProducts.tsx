@@ -1176,7 +1176,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                     <div className="flex items-center gap-1.5 text-[10.5px] text-[#716d77] overflow-hidden">
                       <span className="shrink-0 font-medium">Storefront URL:</span>
                       <span className="font-mono text-indigo-700 bg-white px-2 py-0.5 rounded border border-indigo-100 truncate">
-                        https://ilovesurprises.com/products/{formSlug || slugify(formName) || 'product-slug'}
+                        https://BathBombs.com/products/{formSlug || slugify(formName) || 'product-slug'}
                       </span>
                     </div>
                   </div>
@@ -1719,7 +1719,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                       type="text"
                       value={formSeoTitle}
                       onChange={(e) => setFormSeoTitle(e.target.value)}
-                      placeholder={formName ? `${formName} | I Love Surprises` : 'Product Title | I Love Surprises'}
+                      placeholder={formName ? `${formName} | BathBombs.com` : 'Product Title | BathBombs.com'}
                       className="w-full h-10 px-3 rounded-xl bg-[#faf7f9] border border-[#eedbe6] text-xs text-[#141219] focus:outline-none focus:border-[#D30915]"
                     />
                     <p className="text-[10.5px] text-[#716d77] m-0 mt-1">
@@ -1751,7 +1751,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                     </span>
                     <div className="text-xs text-[#202124] flex items-center gap-1.5 font-mono truncate">
                       <span className="w-4 h-4 rounded-full bg-[#D30915] text-white text-[9px] flex items-center justify-center font-bold">S</span>
-                      <span className="text-emerald-700">https://www.ilovesurprises.com</span>
+                      <span className="text-emerald-700">https://www.BathBombs.com</span>
                       <span className="text-[#5f6368]">› products › {formSlug || 'product-handle'}</span>
                     </div>
                     <div className="text-sm font-medium text-[#1a0dab] hover:underline cursor-pointer truncate">

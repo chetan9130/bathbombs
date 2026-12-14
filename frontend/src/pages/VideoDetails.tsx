@@ -88,7 +88,7 @@ export const VideoDetails: React.FC<VideoDetailsProps> = ({
   // Update document title for SEO when video loads
   useEffect(() => {
     if (!video?.title) return;
-    document.title = `${video.title} | Videos | ILoveSurprises.com`;
+    document.title = `${video.title} | Videos | BathBombs.com`;
   }, [video?.title]);
 
   const handleShare = async () => {
@@ -461,7 +461,7 @@ export const VideoDetails: React.FC<VideoDetailsProps> = ({
             <div className="rounded-3xl bg-gradient-to-br from-[#141219] via-[#24131c] to-[#3a0d17] text-white p-6 space-y-4 shadow-md">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-rose-200 text-[10px] font-black uppercase tracking-wider">
                 <ShoppingBag className="w-3.5 h-3.5" />
-                <span>ILoveSurprises.com</span>
+                <span>BathBombs.com</span>
               </div>
               <h3 className="text-lg font-black leading-snug">
                 Discover Real Cash &amp; Fine Jewelry Surprises

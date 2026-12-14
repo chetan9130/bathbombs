@@ -36,7 +36,7 @@ export const RefundPolicy: React.FC<RefundPolicyProps> = ({
             Refund & Return Policy
           </h1>
           <p className="text-sm sm:text-base text-[#55505a] max-w-3xl leading-relaxed m-0 font-medium">
-            At I Love Surprises, we stand behind the craftsmanship of our hand-poured surprise candles, bath treats, and luxury gifts. Please review our official return and refund guidelines below.
+            At BathBombs.com, we stand behind the craftsmanship of our hand-poured surprise candles, bath treats, and luxury gifts. Please review our official return and refund guidelines below.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export const RefundPolicy: React.FC<RefundPolicyProps> = ({
               </h2>
             </div>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              Please contact I Love Surprises customer support before sending a return so the team can provide the appropriate return instructions.
+              Please contact BathBombs.com customer support before sending a return so the team can provide the appropriate return instructions.
             </p>
           </div>
 

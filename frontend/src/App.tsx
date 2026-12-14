@@ -832,32 +832,32 @@ export function App() {
   // Dynamic SEO management per view & product
   useEffect(() => {
     const titles: Record<AppView, string> = {
-      home: 'ILoveSurprises.com | Luxury Jewelry & Real Cash Reveal Candles',
-      shop: 'Shop Surprise Candles & Melts | ILoveSurprises.com',
-      collection: 'Collection | ILoveSurprises.com',
-      categories: 'Browse Surprise Categories | Candles, Melts & Bath | ILoveSurprises.com',
-      'product-details': selectedProduct ? `${selectedProduct.name} | ILoveSurprises.com` : 'Product Details | ILoveSurprises.com',
-      checkout: 'Secure SSL Checkout | ILoveSurprises.com',
-      'order-confirmation': 'Order Confirmation | ILoveSurprises.com',
-      account: 'My Account & Order History | ILoveSurprises.com',
-      affiliate: 'Surprise Consultant Portal & Earnings | ILoveSurprises.com',
-      about: 'About Us | The Story of ILoveSurprises.com',
-      contact: 'Contact & VIP Concierge | ILoveSurprises.com',
-      rewards: 'Surprise Club™ VIP Rewards & Loyalty | ILoveSurprises.com',
-      videos: 'Video Gallery & Official YouTube Channel | ILoveSurprises.com',
+      home: 'BathBombs.com | Luxury Jewelry & Real Cash Reveal Candles',
+      shop: 'Shop Surprise Candles & Melts | BathBombs.com',
+      collection: 'Collection | BathBombs.com',
+      categories: 'Browse Surprise Categories | Candles, Melts & Bath | BathBombs.com',
+      'product-details': selectedProduct ? `${selectedProduct.name} | BathBombs.com` : 'Product Details | BathBombs.com',
+      checkout: 'Secure SSL Checkout | BathBombs.com',
+      'order-confirmation': 'Order Confirmation | BathBombs.com',
+      account: 'My Account & Order History | BathBombs.com',
+      affiliate: 'Surprise Consultant Portal & Earnings | BathBombs.com',
+      about: 'About Us | The Story of BathBombs.com',
+      contact: 'Contact & VIP Concierge | BathBombs.com',
+      rewards: 'Surprise Club™ VIP Rewards & Loyalty | BathBombs.com',
+      videos: 'Video Gallery & Official YouTube Channel | BathBombs.com',
       'video-details': selectedVideo?.title
-        ? `${selectedVideo.title} | Videos | ILoveSurprises.com`
-        : 'Watch Video | ILoveSurprises.com',
-      admin: 'Admin Control Center | ILoveSurprises.com',
-      'admin-login': 'Admin Login | ILoveSurprises.com',
-      appraisal: 'Free Jewelry Value / Appraisal | ILoveSurprises.com',
-      'refund-policy': 'Refund & Return Policy | ILoveSurprises.com',
-      terms: 'Terms & Conditions | ILoveSurprises.com',
-      'official-rules': 'Official Rules / No Purchase Necessary | ILoveSurprises.com',
-      'shipping-policy': 'Shipping Policy | ILoveSurprises.com',
-      privacy: 'Privacy Policy | ILoveSurprises.com',
-      faqs: 'Frequently Asked Questions | ILoveSurprises.com',
-      'not-found': 'Page Not Found | ILoveSurprises.com',
+        ? `${selectedVideo.title} | Videos | BathBombs.com`
+        : 'Watch Video | BathBombs.com',
+      admin: 'Admin Control Center | BathBombs.com',
+      'admin-login': 'Admin Login | BathBombs.com',
+      appraisal: 'Free Jewelry Value / Appraisal | BathBombs.com',
+      'refund-policy': 'Refund & Return Policy | BathBombs.com',
+      terms: 'Terms & Conditions | BathBombs.com',
+      'official-rules': 'Official Rules / No Purchase Necessary | BathBombs.com',
+      'shipping-policy': 'Shipping Policy | BathBombs.com',
+      privacy: 'Privacy Policy | BathBombs.com',
+      faqs: 'Frequently Asked Questions | BathBombs.com',
+      'not-found': 'Page Not Found | BathBombs.com',
     };
 
     const descriptions: Record<AppView, string> = {
@@ -871,23 +871,23 @@ export function App() {
       account: 'Manage your profile, tracked shipping addresses, orders, and consultant status.',
       affiliate: 'Earn 20% direct customer commissions plus 5 levels of team overrides up to 35% total compensation.',
       about: 'Learn about our passion for unforgettable unboxing moments, clean natural ingredients, and verified reveals.',
-      contact: 'Get in touch with the ILoveSurprises concierge team for order support, custom gifts, or partnership inquiries.',
+      contact: 'Get in touch with the BathBombs.com concierge team for order support, custom gifts, or partnership inquiries.',
       rewards: 'Earn 10 points per $1 spent on cash reveal candles and fine jewelry. Redeem points for discount vouchers, free candles, and VIP perks.',
       videos: 'Watch our latest YouTube videos, tours, unboxings, and Shorts — automatically synced from our official YouTube channel.',
-      'video-details': selectedVideo?.description?.slice(0, 160) || 'Watch this official video on ILoveSurprises.com.',
+      'video-details': selectedVideo?.description?.slice(0, 160) || 'Watch this official video on BathBombs.com.',
       admin: 'Secure internal management system for store commerce, representatives, memberships, and commissions.',
-      'admin-login': 'Secure administrator portal for I Love Surprises executive controls.',
+      'admin-login': 'Secure administrator portal for BathBombs.com executive controls.',
       appraisal: 'Found a piece of jewelry in your surprise candle? Enter your jewelry code or submit clear photos for free certified appraisal.',
-      'refund-policy': 'Review the official I Love Surprises 60-day return policy and refund guidelines.',
-      terms: 'Official Terms & Conditions and store policies for ILoveSurprises.com.',
-      'official-rules': 'Official promotion rules and Alternate Method of Entry (AMOE) for I Love Surprises cash reveals.',
-      'shipping-policy': 'Fast tracked shipping, handling times, delivery destinations, and carrier guidance for I Love Surprises.',
-      privacy: 'Learn how I Love Surprises safeguards personal information, order data, and customer privacy.',
+      'refund-policy': 'Review the official BathBombs.com 60-day return policy and refund guidelines.',
+      terms: 'Official Terms & Conditions and store policies for BathBombs.com.',
+      'official-rules': 'Official promotion rules and Alternate Method of Entry (AMOE) for BathBombs.com cash reveals.',
+      'shipping-policy': 'Fast tracked shipping, handling times, delivery destinations, and carrier guidance for BathBombs.com.',
+      privacy: 'Learn how BathBombs.com safeguards personal information, order data, and customer privacy.',
       faqs: 'Frequently asked questions about surprise candles, jewelry, shipping, returns, and support.',
       'not-found': 'The requested page could not be found. Explore our surprise candles, wax melts, and bath treats with authentic prizes inside.',
     };
 
-    document.title = titles[currentView] || 'ILoveSurprises.com';
+    document.title = titles[currentView] || 'BathBombs.com';
 
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -903,7 +903,7 @@ export function App() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ilovesurprises.com';
+    const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://BathBombs.com';
     canonical.setAttribute('href', `${currentOrigin}${window.location.pathname}`);
   }, [currentView, selectedProduct]);
 

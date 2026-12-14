@@ -5,7 +5,7 @@
 
 // Self-contained SVG data URI that requires zero network requests and cannot 404 or fail.
 export const FALLBACK_SVG_DATA_URI =
-  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' fill='none'><rect width='300' height='300' rx='24' fill='%23FFF1F4'/><circle cx='150' cy='150' r='68' fill='%23FFE4E9'/><path d='M150 95 C146 115 135 125 135 140 C135 148 142 155 150 155 C158 155 165 148 165 140 C165 125 154 115 150 95 Z' fill='%23D30915'/><rect x='132' y='155' width='36' height='50' rx='6' fill='%23141219'/><text x='150' y='235' font-family='sans-serif' font-size='13' font-weight='bold' fill='%239B1B32' text-anchor='middle'>I Love Surprises</text></svg>";
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300' fill='none'><rect width='300' height='300' rx='24' fill='%23FFF1F4'/><circle cx='150' cy='150' r='68' fill='%23FFE4E9'/><path d='M150 95 C146 115 135 125 135 140 C135 148 142 155 150 155 C158 155 165 148 165 140 C165 125 154 115 150 95 Z' fill='%23D30915'/><rect x='132' y='155' width='36' height='50' rx='6' fill='%23141219'/><text x='150' y='235' font-family='sans-serif' font-size='13' font-weight='bold' fill='%239B1B32' text-anchor='middle'>BathBombs.com</text></svg>";
 
 // Product cards must never substitute another product's photograph.
 export const PRODUCT_IMAGE_UNAVAILABLE =

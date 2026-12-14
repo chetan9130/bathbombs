@@ -36,7 +36,7 @@ export const OfficialRules: React.FC<OfficialRulesProps> = ({
             Official Rules / No Purchase Necessary
           </h1>
           <p className="text-sm sm:text-base text-[#55505a] max-w-3xl leading-relaxed m-0 font-medium">
-            Official rules and consumer terms governing promotional cash surprises and alternate entry methods for I Love Surprises.
+            Official rules and consumer terms governing promotional cash surprises and alternate entry methods for BathBombs.com.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export const OfficialRules: React.FC<OfficialRulesProps> = ({
               Promotion Overview
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              I Love Surprises sells retail products that may include promotional cash surprises. Eligible cash products include the stated minimum cash amount, and selected products may include additional promotional cash.
+              BathBombs.com sells retail products that may include promotional cash surprises. Eligible cash products include the stated minimum cash amount, and selected products may include additional promotional cash.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export const OfficialRules: React.FC<OfficialRulesProps> = ({
               Alternate Method of Entry
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              Participants who wish to enter without making a purchase may submit a handwritten request containing their full name, mailing address, and email address to the official AMOE mailing address designated by I Love Surprises. One valid entry per person per month is permitted unless the published promotion rules state otherwise.
+              Participants who wish to enter without making a purchase may submit a handwritten request containing their full name, mailing address, and email address to the official AMOE mailing address designated by BathBombs.com. One valid entry per person per month is permitted unless the published promotion rules state otherwise.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export const OfficialRules: React.FC<OfficialRulesProps> = ({
               General Conditions
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              Incomplete, illegible, fraudulent, or ineligible entries may be rejected. I Love Surprises may modify, suspend, or terminate a promotion when reasonably necessary, subject to applicable law.
+              Incomplete, illegible, fraudulent, or ineligible entries may be rejected. BathBombs.com may modify, suspend, or terminate a promotion when reasonably necessary, subject to applicable law.
             </p>
           </div>
 

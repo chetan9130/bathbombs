@@ -245,7 +245,7 @@ export const sponsorService = {
    */
   getReferralUrl(repUsername: string): string {
     const clean = this.normalizeUsername(repUsername);
-    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://ilovesurprises.com';
+    const origin = typeof window !== 'undefined' ? window.location.origin : 'https://BathBombs.com';
     return `${origin}/rep/${clean}`;
   },
 

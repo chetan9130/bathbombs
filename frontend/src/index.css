@@ -55,27 +55,28 @@
 
 @layer base {
   :root {
-    --ink: #141219;
-    --muted: #716d77;
-    --pink: #D30915;
-    --pink-dark: #B60711;
-    --pink-soft: #fff5f5;
-    --red: #D30915;
-    --red-dark: #B60711;
-    --red-soft: #fff1f2;
-    --plum: #54217f;
-    --plum-2: #6e2ca0;
-    --line: #eee7ed;
+    --ink: #1e1520;
+    --muted: #6c5d6b;
+    --pink: #d60c6b;
+    --pink-dark: #b30858;
+    --pink-deep: #9d0b52;
+    --pink-soft: #fdf2f7;
+    --red: #d60c6b;
+    --red-dark: #b30858;
+    --red-soft: #fdf2f7;
+    --plum: #6c1d5f;
+    --plum-2: #8c267b;
+    --line: #f1dce6;
     --surface: #ffffff;
-    --surface-soft: #fffafb;
-    --shadow: 0 18px 60px rgba(50, 31, 63, 0.08);
-    --shadow-sm: 0 8px 24px rgba(50, 31, 63, 0.055);
-    --max: 1460px;
-    --radius-xl: 32px;
-    --radius-lg: 24px;
-    --radius-md: 18px;
+    --surface-soft: #fff8fb;
+    --shadow: 0 18px 60px rgba(157, 11, 82, 0.08);
+    --shadow-sm: 0 8px 24px rgba(157, 11, 82, 0.055);
+    --max: 1320px;
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
 
-    /* Global Easing & Timing Tokens (Enhanced Smoothness) */
+    /* Global Easing & Timing Tokens */
     --ease-quick: cubic-bezier(0.16, 1, 0.3, 1);
     --duration-micro: 180ms;
     --duration-modal: 280ms;
@@ -138,7 +139,7 @@
   input[type="submit"]:focus-visible,
   [role="button"]:focus-visible {
     outline: none !important;
-    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(211, 9, 21, 0.5) !important;
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(214, 12, 107, 0.45) !important;
   }
 
   /* Universal Smooth Tactile Micro-Press for interactive buttons */
@@ -519,36 +520,36 @@
 
 /* Tactile Button Animations & Hover Polish */
 .btn-primary-glow {
-  background: linear-gradient(135deg, #D30915 0%, #B60711 100%);
+  background: linear-gradient(135deg, #e10e74 0%, #c10a61 100%);
   color: #ffffff;
-  box-shadow: 0 6px 20px rgba(211, 9, 21, 0.28);
+  box-shadow: 0 6px 20px rgba(214, 12, 107, 0.28);
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), filter 0.18s ease;
 }
 
 .btn-primary-glow:hover {
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 12px 30px rgba(211, 9, 21, 0.42);
+  box-shadow: 0 12px 30px rgba(214, 12, 107, 0.42);
   filter: brightness(1.04);
 }
 
 .btn-primary-glow:active {
   transform: translate3d(0, 0, 0) scale(0.96);
-  box-shadow: 0 4px 14px rgba(211, 9, 21, 0.25);
+  box-shadow: 0 4px 14px rgba(214, 12, 107, 0.25);
 }
 
 .btn-secondary-glow {
   background: #ffffff;
-  border: 1px solid #e8dfe5;
-  color: #141219;
-  box-shadow: 0 3px 10px rgba(50, 31, 63, 0.04);
+  border: 1px solid #f0d7e4;
+  color: #1e1520;
+  box-shadow: 0 3px 10px rgba(157, 11, 82, 0.04);
   transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, color 0.18s ease, box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .btn-secondary-glow:hover {
   transform: translate3d(0, -2px, 0);
-  border-color: #D30915;
-  color: #D30915;
-  box-shadow: 0 8px 24px rgba(211, 9, 21, 0.14);
+  border-color: #d60c6b;
+  color: #d60c6b;
+  box-shadow: 0 8px 24px rgba(214, 12, 107, 0.14);
 }
 
 .btn-secondary-glow:active {

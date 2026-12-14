@@ -36,7 +36,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({
             Privacy Policy
           </h1>
           <p className="text-sm sm:text-base text-[#55505a] max-w-3xl leading-relaxed m-0 font-medium">
-            How I Love Surprises collects, protects, uses, and respects customer and consultant personal information.
+            How BathBombs.com collects, protects, uses, and respects customer and consultant personal information.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({
               </h2>
             </div>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              This Privacy Policy explains how I Love Surprises may collect, use, disclose, and protect personal information when customers visit ILoveSurprises.com, create an account, make a purchase, join the affiliate program, contact support, or otherwise interact with our services.
+              This Privacy Policy explains how BathBombs.com may collect, use, disclose, and protect personal information when customers visit BathBombs.com, create an account, make a purchase, join the affiliate program, contact support, or otherwise interact with our services.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({
               </h2>
             </div>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              ILoveSurprises.com may use cookies and similar technologies for essential website functions, preferences, analytics, marketing, and affiliate/referral attribution. Available consent or preference controls should be honored where required.
+              BathBombs.com may use cookies and similar technologies for essential website functions, preferences, analytics, marketing, and affiliate/referral attribution. Available consent or preference controls should be honored where required.
             </p>
           </div>
 
@@ -159,7 +159,7 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({
               </h2>
             </div>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              Privacy questions or requests should be sent through the official I Love Surprises contact channel.
+              Privacy questions or requests should be sent through the official BathBombs.com contact channel.
             </p>
             <div className="mt-4">
               <button

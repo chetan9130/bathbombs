@@ -25,7 +25,7 @@ export const RepresentativeAccountTab: React.FC<RepresentativeAccountTabProps> =
   const repName = user?.name || (stats.repUsername ? `@${stats.repUsername}` : 'Representative');
   const repEmail = user?.email || '';
   const repUsername = stats.repUsername || user?.repUsername || '';
-  const storeUrl = typeof window !== 'undefined' ? `${window.location.origin}/shop?rep=${repUsername}` : `https://ilovesurprises.com/shop?rep=${repUsername}`;
+  const storeUrl = typeof window !== 'undefined' ? `${window.location.origin}/shop?rep=${repUsername}` : `https://BathBombs.com/shop?rep=${repUsername}`;
   const avatarUrl = user?.avatar || '/assets/ilovesurprises/Profile/profile%20image.webp';
 
   const handleCopyStore = () => {
@@ -78,7 +78,7 @@ export const RepresentativeAccountTab: React.FC<RepresentativeAccountTabProps> =
             </span>
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-mono font-bold text-[#D30915] truncate">
-                ilovesurprises.com/{repUsername}
+                BathBombs.com/{repUsername}
               </span>
               <button
                 type="button"

@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
   {
     question: 'How does the surprise reveal work inside the candle?',
     answer:
-      'Every I Love Surprises candle contains a protective heat-resistant gold foil package hidden beneath the wax. As you burn your candle over 15 to 20 hours, the foil packet will gently reveal itself. Simply extinguish the flame, let the wax cool slightly, and carefully remove your packet with tweezers to unwrap your authentic cash or fine jewelry!',
+      'Every BathBombs.com candle contains a protective heat-resistant gold foil package hidden beneath the wax. As you burn your candle over 15 to 20 hours, the foil packet will gently reveal itself. Simply extinguish the flame, let the wax cool slightly, and carefully remove your packet with tweezers to unwrap your authentic cash or fine jewelry!',
   },
   {
     question: 'Are the cash prizes and fine jewelry 100% genuine?',
@@ -57,7 +57,7 @@ const FAQ_ITEMS = [
   {
     question: 'What is your guarantee and damaged package policy?',
     answer:
-      'We stand behind our 100% Customer Satisfaction Guarantee. If your candle arrives damaged during transit, simply message us with a photo of the shipping box at support@ilovesurprises.com and we will immediately dispatch a complimentary replacement.',
+      'We stand behind our 100% Customer Satisfaction Guarantee. If your candle arrives damaged during transit, simply message us with a photo of the shipping box at support@BathBombs.com and we will immediately dispatch a complimentary replacement.',
   },
 ];
 
@@ -174,7 +174,7 @@ export const Contact: React.FC = () => {
                 Email Customer Care
               </span>
               <h3 className="text-sm sm:text-base font-black text-[#141219] m-0 mb-1 font-display">
-                support@ilovesurprises.com
+                support@BathBombs.com
               </h3>
               <p className="text-xs text-[#716d77] leading-relaxed m-0">
                 Direct written support for order inquiries, delivery updates, and prize appraisal verifications.
@@ -186,7 +186,7 @@ export const Contact: React.FC = () => {
                 Under 24h Response
               </span>
               <a
-                href="mailto:support@ilovesurprises.com"
+                href="mailto:support@BathBombs.com"
                 className="text-[#D30915] hover:underline font-black"
               >
                 Send Email →
@@ -204,7 +204,7 @@ export const Contact: React.FC = () => {
                 Toll-Free Phone
               </span>
               <h3 className="text-sm sm:text-base font-black text-[#141219] m-0 mb-1 font-display">
-                1-800-SURPRISE (1-800-787-7747)
+                +1 (800) 123-4567 (1-800-787-7747)
               </h3>
               <p className="text-xs text-[#716d77] leading-relaxed m-0">
                 Speak directly with our US-based unboxing customer care team for expedited order assistance.
@@ -441,7 +441,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <p className="text-xs text-[#55505a] leading-relaxed font-medium m-0">
-                At I Love Surprises, we believe in 100% transparency. Every cash prize is authentic legal tender and every jewelry reveal is genuine solid precious metal with certified appraisal verification.
+                At BathBombs.com, we believe in 100% transparency. Every cash prize is authentic legal tender and every jewelry reveal is genuine solid precious metal with certified appraisal verification.
               </p>
 
               <div className="space-y-2 sm:space-y-2.5 pt-2 border-t border-[#fecdd3] text-xs font-bold text-[#141219]">

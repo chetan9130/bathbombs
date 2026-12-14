@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Heart, Plus, Minus, Star, Gift } from 'lucide-react';
+import { Heart, Plus, Minus, Star, ShoppingCart } from 'lucide-react';
 import type { Product } from '../../types';
 import { resolveProductImage, cacheProduct, getProductImageSrcSet } from '../../services/productService';
 import { PRODUCT_IMAGE_UNAVAILABLE } from '../../utils/imageUtils';
@@ -14,6 +14,7 @@ interface ProductCardProps {
   onSelectProduct?: (product: Product) => void;
   isWishlisted?: boolean;
   priority?: boolean;
+  compact?: boolean;
 }
 
 export const ProductCard: React.FC<ProductCardProps> = React.memo(({
@@ -25,10 +26,10 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({
   onSelectProduct,
   isWishlisted = false,
   priority = false,
+  compact = false,
 }) => {
   const resolvedInitial = resolveProductImage(product.image, product.name, product.category, product.slug || product.id);
   const [failedImage, setFailedImage] = useState<string | null>(null);
-  // Derive the source during render so a reused card never paints its old product.
   const currentSrc = failedImage === resolvedInitial ? PRODUCT_IMAGE_UNAVAILABLE : resolvedInitial;
 
   const handleImageError = () => {
@@ -70,75 +71,6 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({
     onToggleWishlist?.(product.id);
   };
 
-  const discountPercent =
-    product.originalPrice && product.originalPrice > product.price
-      ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
-      : null;
-
-  const isNonCandle = useMemo(() => {
-    const cat = (product.category || '').toLowerCase();
-    const name = (product.name || '').toLowerCase();
-    return (
-      cat.includes('soap') ||
-      cat.includes('melt') ||
-      cat.includes('card') ||
-      cat.includes('slime') ||
-      cat.includes('bath') ||
-      cat.includes('bomb') ||
-      name.includes('soap') ||
-      name.includes('melt') ||
-      name.includes('card') ||
-      name.includes('slime') ||
-      name.includes('bath') ||
-      name.includes('bomb')
-    );
-  }, [product.category, product.name]);
-
-  const sanitizedBadge = useMemo(() => {
-    const cat = (product.category || '').toLowerCase();
-    const name = (product.name || '').toLowerCase();
-    const isBath = cat.includes('bath') || cat.includes('bomb') || name.includes('bath') || name.includes('bomb');
-    const isJewelry = cat.includes('jewelry') || name.includes('jewelry');
-    if (product.badge && product.badge.toLowerCase() === 'candles') {
-      if (isJewelry) return 'JEWELRY CANDLES';
-      if (isBath) return 'BATH BOMB';
-      if (isNonCandle) return null;
-    }
-    return product.badge;
-  }, [product.badge, product.category, product.name, isNonCandle]);
-
-  const displayCategory = useMemo(() => {
-    const cat = (product.category || '').toLowerCase();
-    const name = (product.name || '').toLowerCase();
-    const slug = (product.slug || '').toLowerCase();
-    const badge = (product.badge || '').toLowerCase();
-
-    if (
-      cat === 'jewelry candles' ||
-      badge === 'jewelry candles' ||
-      name.includes('jewelry candle') ||
-      name.includes('jewelry-candle') ||
-      slug.includes('jewelry-candle') ||
-      (cat === 'jewelry' && (name.includes('candle') || slug.includes('candle')))
-    ) {
-      return 'Jewelry Candles';
-    }
-
-    if (cat === 'jewelry that makes every moment shine') {
-      return 'Jewelry';
-    }
-
-    return product.category;
-  }, [product.category, product.name, product.slug, product.badge]);
-
-  const sanitizedSurpriseValue = useMemo(() => {
-    if (!product.surpriseValue) return '';
-    if (product.surpriseType === 'cash' && product.surpriseValue.toLowerCase().includes('jewelry')) {
-      return 'Real Cash $2 - $2,500 inside';
-    }
-    return product.surpriseValue;
-  }, [product.surpriseValue, product.surpriseType]);
-
   const displayRating = useMemo(() => {
     return getProductDisplayRating(product);
   }, [product.id, product.slug, product.name, product.rating, product.reviewCount]);
@@ -157,155 +89,121 @@ export const ProductCard: React.FC<ProductCardProps> = React.memo(({
         }
       }}
       aria-label={`View product details for ${product.name}`}
-      className="group relative rounded-[16px] sm:rounded-[20px] bg-white border border-[#eee7ed] hover:border-[#f1b8cb] p-2.5 sm:p-3.5 flex flex-col justify-between shadow-[0_2px_10px_rgba(50,31,63,0.03)] hover:shadow-[0_12px_32px_rgba(50,31,63,0.08)] hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden max-w-full touch-manipulation select-none"
+      className="group relative rounded-2xl bg-white border border-[#f2dde8] hover:border-[#e6a4c5] p-3 flex flex-col justify-between shadow-[0_3px_14px_rgba(157,11,82,0.04)] hover:shadow-[0_12px_28px_rgba(157,11,82,0.1)] hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden select-none"
     >
-      {/* Product Image Container with Guaranteed Non-Collapsing Aspect Ratio & Isolated Overflow */}
-      <div className="relative w-full aspect-square shrink-0 rounded-[12px] sm:rounded-[14px] overflow-hidden bg-white border border-[#f5edf2] mb-2 sm:mb-2.5 flex items-center justify-center isolate">
+      {/* Square Product Image with Soft Blush Backdrop */}
+      <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-b from-[#fff9fc] to-[#fdf1f6] mb-3 flex items-center justify-center">
         <img
           src={currentSrc}
           srcSet={getProductImageSrcSet(currentSrc)}
-          sizes="(max-width: 640px) 180px, (max-width: 1024px) 240px, 360px"
+          sizes="(max-width: 640px) 180px, (max-width: 1024px) 240px, 320px"
           alt={product.name}
-          width={360}
-          height={360}
-          className="absolute inset-0 w-full h-full object-contain p-1 sm:p-1.5 transition-transform duration-500 ease-out group-hover:scale-105"
+          width={320}
+          height={320}
+          className="w-full h-full object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-105"
           loading={priority ? 'eager' : 'lazy'}
           fetchPriority={priority ? 'high' : 'auto'}
           decoding="async"
           onError={handleImageError}
         />
 
-        {/* Top-Left Badges Stack with Proper Flex Spacing & No Overlap */}
-        <div className="absolute top-1.5 left-1.5 flex flex-col items-start gap-1 max-w-[calc(100%-32px)] sm:max-w-[calc(100%-36px)] z-10 pointer-events-none">
-          {isOutOfStock ? (
-            <span className="px-1.5 sm:px-2 py-0.5 rounded-[6px] sm:rounded-full bg-stone-700 text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow-xs">
-              Out of Stock
-            </span>
-          ) : discountPercent ? (
-            <span className="px-1.5 sm:px-2 py-0.5 rounded-[6px] sm:rounded-full bg-[#D30915] text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow-xs">
-              {discountPercent}% OFF
-            </span>
-          ) : sanitizedBadge ? (
-            <span className="px-1.5 sm:px-2 py-0.5 rounded-[6px] sm:rounded-full bg-[#141219] text-white text-[8px] sm:text-[9px] font-black uppercase tracking-wider shadow-xs truncate max-w-[105px] sm:max-w-[125px]">
-              {sanitizedBadge}
-            </span>
-          ) : null}
-        </div>
-
-        {/* Wishlist Button with Hover Glow */}
+        {/* Top-Right Wishlist Heart */}
         <button
           type="button"
           onClick={handleWishlist}
           aria-label={isWishlisted ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
-          className={`absolute top-1.5 right-1.5 w-6 h-6 sm:w-7 sm:h-7 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer shadow-xs active:scale-90 z-20 focus-visible:ring-2 focus-visible:ring-[#D30915]/50 focus-visible:outline-none ${
+          className={`absolute top-2 right-2 w-7 h-7 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer z-10 ${
             isWishlisted
-              ? 'bg-[#fff1f2] border border-[#fecdd3] text-[#D30915] shadow-[0_4px_12px_rgba(211,9,21,0.22)] scale-105'
-              : 'bg-white/90 hover:bg-white text-[#716d77] hover:text-[#D30915] hover:shadow-[0_4px_12px_rgba(211,9,21,0.2)] hover:scale-110'
+              ? 'bg-[#fdf2f7] text-[#d60c6b] scale-105'
+              : 'bg-white/90 hover:bg-white text-[#d60c6b]/80 hover:text-[#d60c6b] shadow-2xs'
           }`}
         >
           <Heart
-            className={`w-3 h-3 sm:w-3.5 sm:h-3.5 transition-all duration-200 ${
-              isWishlisted
-                ? 'fill-[#D30915] text-[#D30915] scale-110'
-                : 'text-[#716d77] hover:text-[#D30915]'
+            className={`w-4 h-4 transition-transform ${
+              isWishlisted ? 'fill-[#d60c6b] text-[#d60c6b]' : 'stroke-[1.9]'
             }`}
           />
         </button>
-
-        {/* Surprise Pill Tag at Bottom of Image with Strict Truncation and No Overflow */}
-        {sanitizedSurpriseValue && (
-          <div className="absolute bottom-1.5 left-1.5 right-1.5 bg-white/95 backdrop-blur-xs rounded-[6px] sm:rounded-[8px] px-1.5 sm:px-2 py-0.5 border border-[#f2e6ec] flex items-center gap-1 shadow-2xs z-10 pointer-events-none overflow-hidden max-w-[calc(100%-12px)]">
-            <Gift className="w-2.5 h-2.5 text-[#D30915] shrink-0" />
-            <span className="text-[8.5px] sm:text-[10px] font-bold text-[#141219] truncate leading-tight">
-              {sanitizedSurpriseValue}
-            </span>
-          </div>
-        )}
       </div>
 
-      {/* Content Container */}
-      <div className="px-0.5 sm:px-1 pt-1 sm:pt-1.5 flex-1 flex flex-col justify-between">
+      {/* Product Info */}
+      <div className="flex-1 flex flex-col justify-between">
         <div>
-          {/* Rating & Category */}
-          <div className="flex items-center justify-between gap-1 text-[9.5px] sm:text-[10px] mb-1">
-            <span className="font-bold text-[#716d77] uppercase tracking-wider truncate max-w-[62%] sm:max-w-[68%]">
-              {displayCategory}
-            </span>
-            <div className="flex items-center gap-0.5 font-extrabold text-[#141219] shrink-0">
-              <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-[#ffa000] text-[#ffa000]" />
-              <span>{displayRating.rating.toFixed(1)}</span>
-              <span className="text-[#524d58] font-medium text-[8.5px] sm:text-[9px]">({displayRating.reviewCount})</span>
-            </div>
-          </div>
-
-          {/* Product Name */}
-          <h3 className="text-[11.5px] sm:text-[13px] font-bold text-[#141219] leading-snug line-clamp-2 m-0 mb-1 group-hover:text-[#D30915] transition-colors min-h-[1.9rem] sm:min-h-[2.1rem]">
+          <h3 className="text-[13.5px] sm:text-[14px] font-bold text-[#1e1520] group-hover:text-[#d60c6b] leading-snug line-clamp-2 m-0 mb-1.5 min-h-[2.45rem] transition-colors">
             {product.name}
           </h3>
-        </div>
 
-        {/* Price & Quick ADD Stepper Row */}
-        <div className="mt-1.5 sm:mt-2 pt-1.5 sm:pt-2 border-t border-[#f5edf2] flex items-center justify-between gap-1">
-          <div className="flex flex-col min-w-0">
-            <span className="text-xs sm:text-sm font-black text-[#141219] leading-none">
+          {/* 5 Gold Stars + Review Count */}
+          {!compact && (
+            <div className="flex items-center gap-1 mb-1.5">
+              <div className="flex items-center gap-0.5 text-[#f5b301]">
+                {[0, 1, 2, 3, 4].map((starIdx) => (
+                  <Star
+                    key={starIdx}
+                    className="w-3.5 h-3.5 fill-[#f5b301] text-[#f5b301]"
+                  />
+                ))}
+              </div>
+              <span className="text-[11.5px] font-medium text-[#6c5d6b]">
+                ({displayRating.reviewCount.toLocaleString()})
+              </span>
+            </div>
+          )}
+
+          {/* Price */}
+          <div className="flex items-baseline gap-2 mb-3">
+            <span className="text-[16px] sm:text-[17px] font-extrabold text-[#1e1520]">
               ${product.price.toFixed(2)}
             </span>
             {product.originalPrice && product.originalPrice > product.price && (
-              <span className="text-[9px] sm:text-[10px] text-[#817c85] line-through mt-0.5 leading-none">
+              <span className="text-[12px] text-[#9b8a97] line-through">
                 ${product.originalPrice.toFixed(2)}
               </span>
             )}
           </div>
-
-          {/* Quick-Commerce ADD Button with Hover Elevation & Glow or Sold Out state */}
-          {isOutOfStock ? (
-            <button
-              type="button"
-              disabled
-              className="h-[28px] sm:h-[34px] px-2 sm:px-3 rounded-[8px] sm:rounded-[10px] bg-stone-100 text-stone-400 border border-stone-200 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider flex items-center gap-1 cursor-not-allowed select-none shrink-0"
-              aria-label={`${product.name} is sold out`}
-            >
-              Sold Out
-            </button>
-          ) : cartQuantity === 0 ? (
-            <button
-              type="button"
-              onClick={handleAdd}
-              className="h-[28px] sm:h-[34px] px-2.5 sm:px-3.5 rounded-[8px] sm:rounded-[10px] bg-[#fff5f5] hover:bg-[#D30915] text-[#D30915] hover:text-white border border-[#fecdd3] hover:border-[#D30915] text-[10.5px] sm:text-xs font-black uppercase tracking-wider flex items-center gap-0.5 sm:gap-1 shadow-2xs hover:shadow-[0_6px_20px_rgba(211,9,21,0.32)] hover:-translate-y-0.5 active:translate-y-0 active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D30915]/50 shrink-0"
-              aria-label={`Add ${product.name} to cart`}
-            >
-              <Plus className="w-3 h-3 sm:w-3.5 sm:h-3.5 stroke-[3]" />
-              <span>ADD</span>
-            </button>
-          ) : (
-            <div className="h-[28px] sm:h-[34px] rounded-[8px] sm:rounded-[10px] bg-[#D30915] text-white flex items-center px-0.5 sm:px-1 font-black text-[11px] sm:text-xs shadow-[0_6px_18px_rgba(211,9,21,0.28)] shrink-0">
-              <button
-                type="button"
-                onClick={handleDecrement}
-                className="w-5 h-5 sm:w-6 sm:h-6 rounded-[6px] sm:rounded-[7px] flex items-center justify-center hover:bg-black/15 active:scale-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white"
-                aria-label={`Decrease ${product.name} quantity`}
-              >
-                <Minus className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 stroke-[3]" />
-              </button>
-
-              <span className="w-4 sm:w-6 text-center text-[11px] sm:text-xs font-black select-none">
-                {cartQuantity}
-              </span>
-
-              <button
-                type="button"
-                onClick={handleIncrement}
-                disabled={typeof product.stock === 'number' && cartQuantity >= product.stock}
-                className={`w-5 h-5 sm:w-6 sm:h-6 rounded-[6px] sm:rounded-[7px] flex items-center justify-center hover:bg-black/15 active:scale-90 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white ${
-                  typeof product.stock === 'number' && cartQuantity >= product.stock ? 'opacity-40 cursor-not-allowed' : ''
-                }`}
-                aria-label={`Increase ${product.name} quantity`}
-              >
-                <Plus className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 stroke-[3]" />
-              </button>
-            </div>
-          )}
         </div>
+
+        {/* Full-Width Magenta Add to Cart Button */}
+        {isOutOfStock ? (
+          <button
+            type="button"
+            disabled
+            className="w-full h-[36px] rounded-lg bg-stone-100 text-stone-400 text-xs font-bold flex items-center justify-center cursor-not-allowed"
+          >
+            Sold Out
+          </button>
+        ) : cartQuantity === 0 ? (
+          <button
+            type="button"
+            onClick={handleAdd}
+            className="w-full h-[36px] rounded-lg bg-[#d60c6b] hover:bg-[#b5095a] text-white text-[12.5px] font-bold flex items-center justify-center gap-1.5 shadow-[0_4px_12px_rgba(214,12,107,0.22)] hover:shadow-[0_6px_16px_rgba(214,12,107,0.34)] transition-all cursor-pointer"
+            aria-label={`Add ${product.name} to cart`}
+          >
+            <ShoppingCart className="w-3.5 h-3.5 stroke-[2.2]" />
+            <span>Add to Cart</span>
+          </button>
+        ) : (
+          <div className="w-full h-[36px] rounded-lg bg-[#d60c6b] text-white flex items-center justify-between px-2 font-bold text-xs shadow-[0_4px_12px_rgba(214,12,107,0.25)]">
+            <button
+              type="button"
+              onClick={handleDecrement}
+              className="w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/15 cursor-pointer"
+              aria-label={`Decrease ${product.name} quantity`}
+            >
+              <Minus className="w-3.5 h-3.5 stroke-[2.5]" />
+            </button>
+            <span className="text-xs font-extrabold">{cartQuantity} in Cart</span>
+            <button
+              type="button"
+              onClick={handleIncrement}
+              disabled={typeof product.stock === 'number' && cartQuantity >= product.stock}
+              className="w-7 h-7 rounded-md flex items-center justify-center hover:bg-black/15 cursor-pointer disabled:opacity-40"
+              aria-label={`Increase ${product.name} quantity`}
+            >
+              <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

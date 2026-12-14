@@ -1,6 +1,6 @@
 /**
  * Centralized Store Policies & Threshold Constants
- * Authoritative single-source-of-truth across ILoveSurprises frontend.
+ * Authoritative single-source-of-truth across BathBombs.com frontend.
  */
 
 // Standard flat rate tracked shipping fee across all orders
@@ -18,13 +18,13 @@ export const REP_MONTHLY_MEMBERSHIP_LABEL = `$${REP_MONTHLY_MEMBERSHIP_FEE.toFix
 export const REP_MONTHLY_MEMBERSHIP_SHORT_LABEL = `$${REP_MONTHLY_MEMBERSHIP_FEE.toFixed(2)}/mo`;
 
 // Official customer support contact
-export const SUPPORT_EMAIL = 'support@ilovesurprises.com';
+export const SUPPORT_EMAIL = 'support@BathBombs.com';
 
 // Official Social Media Channels (verified from SEOHead)
 export const OFFICIAL_SOCIAL_LINKS = {
   facebook: 'https://www.facebook.com/ilovesurprises',
   instagram: 'https://www.instagram.com/ilovesurprises',
-  tiktok: 'https://www.tiktok.com/@ilovesurprises',
+  tiktok: 'https://www.tiktok.com/@bathbombscom',
   // Twitter / X handle unconfirmed in metadata; base domain used
   twitter: 'https://x.com/ilovesurprises',
 };

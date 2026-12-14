@@ -45,11 +45,11 @@ export const MinimalCheckoutHeader: React.FC<MinimalCheckoutHeaderProps> = ({
               }
             }}
             className="inline-flex items-center justify-center shrink-0 group focus:outline-none"
-            aria-label="ILoveSurprises Home"
+            aria-label="BathBombs.com Home"
           >
             <img
-              src="/assets/ilovesurprises/logo/logo-16k.png"
-              alt="I Love Surprises Logo"
+              src="/assets/bathbombs/logo-cropped.png"
+              alt="BathBombs.com Logo"
               width={8192}
               height={2728}
               loading="eager"

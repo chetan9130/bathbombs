@@ -106,7 +106,7 @@ export const qualificationService = {
 
     if (directRep) {
       const repEmails = [
-        `${cleanRep}@ilovesurprises.com`,
+        `${cleanRep}@BathBombs.com`,
         `${cleanRep}@scentlovers.com`,
         `${cleanRep}@sparkles.com`,
         (directRep as any).email?.toLowerCase().trim(),
