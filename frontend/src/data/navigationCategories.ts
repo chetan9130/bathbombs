@@ -135,7 +135,7 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
   },
   {
     id: 'bath-bombs',
-    name: 'Bath + Bombs',
+    name: 'Bath Bombs',
     slug: 'bath-bombs',
     href: '/collections/bath-bombs',
     columns: [
@@ -167,7 +167,7 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
       ctaText: 'Shop Bath & Body',
       targetCategory: 'Bath & Body',
     },
-    viewAllLabel: 'View All Bath + Bombs',
+    viewAllLabel: 'View All Bath Bombs',
     viewAllCategory: 'Bath & Body',
   },
   {

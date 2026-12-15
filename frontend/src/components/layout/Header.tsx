@@ -120,7 +120,7 @@ export const BathBombsLogo: React.FC<{ className?: string; compact?: boolean }> 
         src="/assets/bathbombs/logo-cropped.png"
         alt="BathBombs.com"
         onError={() => setImgFailed(true)}
-        className={`${compact ? 'h-14 sm:h-16' : 'h-16 sm:h-[76px] lg:h-[84px]'} w-auto object-contain select-none mix-blend-multiply ${className}`}
+        className={`${compact ? 'h-14 sm:h-16' : 'h-auto max-h-[68px] w-full max-w-[212px]'} object-contain select-none mix-blend-multiply ${className}`}
       />
     );
   }
@@ -317,12 +317,12 @@ export const Header: React.FC<HeaderProps> = ({
       <div className="border-b border-[#f3e3ec] bg-white">
         <div className="max-w-[1380px] mx-auto px-3 sm:px-6 h-[80px] sm:h-[96px] flex items-center justify-between gap-3 sm:gap-4">
           {/* Mobile Menu Toggle + Logo */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex min-w-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-label="Open menu"
-              className="xl:hidden p-2 -ml-1 rounded-full text-[#1e1520] hover:bg-[#fdf2f7] hover:text-[#d60c6b] transition-colors cursor-pointer"
+              className="xl:hidden shrink-0 p-2 -ml-1 rounded-full text-[#1e1520] hover:bg-[#fdf2f7] hover:text-[#d60c6b] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -334,7 +334,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onNavigate?.('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center focus:outline-none"
+              className="flex min-w-0 items-center"
               aria-label="BathBombs.com Home"
             >
               <BathBombsLogo />
@@ -342,7 +342,7 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Center Pill Search Bar */}
-          <div ref={searchRef} className="hidden md:block relative flex-1 max-w-[480px]">
+          <div ref={searchRef} className="hidden md:block relative min-w-0 flex-1 max-w-[480px]">
             <form
               onSubmit={handleSearchSubmit}
               className="flex items-center w-full h-[42px] rounded-full bg-[#fdf9fb] border border-[#e9d5e0] focus-within:border-[#d60c6b] focus-within:bg-white focus-within:shadow-[0_0_0_3px_rgba(214,12,107,0.1)] transition-all pl-4 pr-1"
@@ -357,7 +357,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsSearchOpen(true);
                 }}
                 placeholder="Search for bath bombs, gift sets, candles..."
-                className="w-full bg-transparent text-[13.5px] text-[#1e1520] placeholder-[#8b7a87] outline-none border-none pr-2"
+                className="min-w-0 flex-1 bg-transparent text-[13.5px] text-[#1e1520] placeholder-[#8b7a87] outline-none border-none pr-2"
                 aria-label="Search bath bombs, gift sets, collections"
               />
               {searchQuery && (
@@ -431,13 +431,14 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Right Actions: Login | Become a Representative | Wishlist | Cart */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             {/* Login / Account */}
             <div ref={userMenuRef} className="relative">
               {user ? (
                 <>
                   <button
                     type="button"
+                    aria-label="Account menu"
                     onClick={() => setIsUserMenuOpen((prev) => !prev)}
                     className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1e1520] hover:text-[#d60c6b] transition-colors cursor-pointer py-1.5 px-1.5"
                   >
@@ -502,6 +503,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenAuth?.('login')}
+                  aria-label="Login"
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#1e1520] hover:text-[#d60c6b] transition-colors cursor-pointer py-1.5 px-1.5"
                 >
                   <User className="w-[18px] h-[18px] text-[#2d1f2b] stroke-[1.8]" />
@@ -546,10 +548,10 @@ export const Header: React.FC<HeaderProps> = ({
               type="button"
               onClick={() => onOpenCart?.()}
               aria-label={`Shopping cart with ${cartCount} items`}
-              className="inline-flex items-center gap-1.5 h-[38px] px-3.5 rounded-full bg-[#fdf2f7] hover:bg-[#fae4ef] border border-[#f2d6e4] text-[#1e1520] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-[38px] px-2 sm:px-3.5 rounded-full bg-[#fdf2f7] hover:bg-[#fae4ef] border border-[#f2d6e4] text-[#1e1520] transition-colors cursor-pointer"
             >
               <ShoppingCart className="w-[17px] h-[17px] text-[#d60c6b] stroke-[2]" />
-              <span className="text-[13px] font-bold">Cart</span>
+              <span className="hidden sm:inline text-[13px] font-bold">Cart</span>
               <span className="text-[13px] font-extrabold text-[#6c5d6b]">{cartCount}</span>
             </button>
           </div>
@@ -595,6 +597,7 @@ export const Header: React.FC<HeaderProps> = ({
                 onNavigate?.('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
+              aria-current={activeView === 'home' ? 'page' : undefined}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full transition-colors cursor-pointer border-none whitespace-nowrap ${
                 activeView === 'home'
                   ? 'bg-[#fdf2f7] text-[#d60c6b] font-bold'
@@ -609,8 +612,7 @@ export const Header: React.FC<HeaderProps> = ({
             {DESKTOP_CATEGORIES.map((cat) => {
               const hasDropdown = Boolean(cat.columns && cat.columns.length > 0 && cat.id !== 'jewelry');
               const isActive =
-                activeCollectionHandle === cat.slug ||
-                openDropdownId === cat.id;
+                activeView === 'collection' && activeCollectionHandle === cat.slug;
 
               return (
                 <button
@@ -618,6 +620,7 @@ export const Header: React.FC<HeaderProps> = ({
                   type="button"
                   onMouseEnter={() => (cat.columns && cat.columns.length > 0 ? openMenu(cat.id) : setOpenDropdownId(null))}
                   onClick={() => handleCollectionNav(cat.slug)}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full transition-colors cursor-pointer border-none whitespace-nowrap ${
                     isActive
                       ? 'text-[#d60c6b] bg-[#fdf2f7] font-bold'
@@ -637,21 +640,7 @@ export const Header: React.FC<HeaderProps> = ({
             })}
           </div>
 
-          {/* Right Divider + Utility Links (Become a Rep, Appraise, Videos) */}
           <div className="flex items-center gap-1 pl-3 border-l border-[#eedce6] shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate?.('affiliate')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full transition-colors cursor-pointer border-none whitespace-nowrap ${
-                activeView === 'affiliate'
-                  ? 'bg-[#fdf2f7] text-[#d60c6b] font-bold'
-                  : 'bg-transparent text-[#1e1520] hover:text-[#d60c6b] hover:bg-[#fdf2f7]/70'
-              }`}
-            >
-              <Megaphone className="w-3.5 h-3.5 text-[#d60c6b] stroke-[2]" />
-              <span>Become a Rep</span>
-            </button>
-
             <button
               type="button"
               onClick={() => onNavigate?.('appraisal')}
@@ -773,7 +762,8 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsMobileMenuOpen(false);
                   onNavigate?.('home');
                 }}
-                className="w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm text-[#d60c6b] bg-[#fdf2f7] flex items-center gap-2"
+                aria-current={activeView === 'home' ? 'page' : undefined}
+                className={`w-full text-left px-3 py-2.5 rounded-xl font-bold text-sm flex items-center gap-2 ${activeView === 'home' ? 'text-[#d60c6b] bg-[#fdf2f7]' : 'text-[#1e1520]'}`}
               >
                 <HomeIcon className="w-4 h-4" /> Home
               </button>
