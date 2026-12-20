@@ -1,7 +1,7 @@
 /**
  * Centralized Frontend API Client
  *
- * Talks to the iLoveSurprises Express backend, which owns Prisma and the
+ * Talks to the BathBombs Express backend, which owns Prisma and the
  * authoritative Supabase PostgreSQL database.
  *
  * Base URL resolution (strict, no implicit environment crossing):

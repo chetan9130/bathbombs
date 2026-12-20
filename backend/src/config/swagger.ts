@@ -5,9 +5,9 @@ const options: swaggerJsdoc.Options = {
   definition: {
     openapi: '3.0.0',
     info: {
-      title: 'ILoveSurprises API',
+      title: 'BathBombs API',
       version: '1.0.0',
-      description: 'API documentation for ILoveSurprises Backend - MVC Architecture with E-Commerce Catalog, Shopping Cart, and Admin Storefront Customization',
+      description: 'API documentation for BathBombs Backend - MVC Architecture with E-Commerce Catalog, Shopping Cart, and Admin Storefront Customization',
     },
     servers: [
       {
@@ -125,7 +125,7 @@ const options: swaggerJsdoc.Options = {
           properties: {
             desktopBannerImage: { type: 'string', example: '/assets/ilovesurprises/banners/Neww banner.jpeg' },
             mobileBannerImage: { type: 'string', example: '/assets/ilovesurprises/banners/mobile-banner.jpg' },
-            headline: { type: 'string', example: 'ILoveSurprises.com — Discover jewelry, cash, and surprises inside every candle & bath bomb' },
+            headline: { type: 'string', example: 'BathBombs — Discover jewelry, cash, and surprises inside every candle & bath bomb' },
             subheadline: { type: 'string', example: 'Handcrafted soy candles with authentic real cash and luxury jewelry reveals.' },
             benefitTiles: {
               type: 'array',
@@ -137,7 +137,7 @@ const options: swaggerJsdoc.Options = {
           type: 'object',
           properties: {
             eyebrow: { type: 'string', example: '100% Real Reveal Guarantee' },
-            title: { type: 'string', example: 'Why Customers Love I Love Surprises' },
+            title: { type: 'string', example: 'Why Customers Love BathBombs' },
             description: { type: 'string', example: 'Every single hand-poured candle conceals an authentic cash prize or genuine fine jewelry.' },
             points: {
               type: 'array',
@@ -160,8 +160,8 @@ const options: swaggerJsdoc.Options = {
           type: 'object',
           properties: {
             id: { type: 'string', example: 'faq-1' },
-            question: { type: 'string', example: 'What is I Love Surprises?' },
-            answer: { type: 'string', example: 'I Love Surprises offers fun products designed around the excitement of discovering a surprise.' },
+            question: { type: 'string', example: 'What is BathBombs?' },
+            answer: { type: 'string', example: 'BathBombs offers fun products designed around the excitement of discovering a surprise.' },
             category: { type: 'string', example: 'About Surprises' },
           },
         },
@@ -170,8 +170,8 @@ const options: swaggerJsdoc.Options = {
           properties: {
             newsletterTitle: { type: 'string', example: 'Unlock 15% Off Your Next Surprise & Weekly Cash Drop Alerts' },
             newsletterSubtitle: { type: 'string', example: 'Join over 85,000+ unboxing fans.' },
-            copyrightText: { type: 'string', example: '© 2026 ILoveSurprises.com. All rights reserved.' },
-            supportEmail: { type: 'string', example: 'support@ilovesurprises.com' },
+            copyrightText: { type: 'string', example: '© 2026 BathBombs. All rights reserved.' },
+            supportEmail: { type: 'string', example: 'support@bathbombs.com' },
             supportPhone: { type: 'string', example: '1-800-SURPRISE' },
             guaranteeText: { type: 'string', example: '256-Bit SSL Encrypted Bank-Grade Checkout' },
           },
@@ -249,8 +249,8 @@ const options: swaggerJsdoc.Options = {
           type: 'object',
           properties: {
             activeProvider: { type: 'string', example: 'Twilio SendGrid (Standard)' },
-            senderName: { type: 'string', example: 'ILoveSurprises Customer Experience' },
-            senderEmail: { type: 'string', format: 'email', example: 'support@ilovesurprises.com' },
+            senderName: { type: 'string', example: 'BathBombs Customer Experience' },
+            senderEmail: { type: 'string', format: 'email', example: 'support@bathbombs.com' },
             registeredTemplates: {
               type: 'array',
               items: { $ref: '#/components/schemas/EmailTemplate' },
@@ -278,7 +278,7 @@ const options: swaggerJsdoc.Options = {
             restrictedRepUsernames: {
               type: 'array',
               items: { type: 'string' },
-              example: ['admin', 'administrator', 'ilovesurprises', 'official', 'support', 'help', 'ceo', 'founder', 'billing', 'root', 'payouts', 'security', 'mod', 'staff'],
+              example: ['admin', 'administrator', 'bathbombs', 'ilovesurprises', 'official', 'support', 'help', 'ceo', 'founder', 'billing', 'root', 'payouts', 'security', 'mod', 'staff'],
             },
             onboardingStarterKits: {
               type: 'array',

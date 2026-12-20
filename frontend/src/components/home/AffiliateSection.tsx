@@ -18,7 +18,7 @@ export const AffiliateSection: React.FC<AffiliateSectionProps> = () => {
           <div className="lg:col-span-2 flex justify-center">
             <img
               src="/assets/bathbombs/col-gift-sets.jpg"
-              alt="BathBombs.com luxury gift box and bath bombs"
+              alt="BathBombs luxury gift box and bath bombs"
               loading="lazy"
               className="w-32 h-24 sm:w-40 sm:h-28 rounded-xl object-cover shadow-[0_6px_20px_rgba(157,11,82,0.12)] border border-white"
             />

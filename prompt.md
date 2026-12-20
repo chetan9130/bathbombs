@@ -1,6 +1,6 @@
-# MASTER PROMPT: I LOVE SURPRISES – COMPLETE QA, BUG FIX & PRODUCTION READINESS
+# MASTER PROMPT: BathBombs – COMPLETE QA, BUG FIX & PRODUCTION READINESS
 
-**Project:** I Love Surprises
+**Project:** BathBombs
 **Website:** [https://ilovesurprises.com](https://ilovesurprises.com)
 **Reference Website:** [https://jewelrycandles.com](https://jewelrycandles.com)
 **Audit Date:** 31 October 2026
@@ -11,7 +11,7 @@
 
 Act as a Senior Full-Stack Developer, QA Automation Engineer, Payment Systems Engineer, Security Auditor, Database Engineer, and E-commerce Architect.
 
-Your responsibility is to investigate, fix, test, and document every issue identified in the I Love Surprises testing and fix report.
+Your responsibility is to investigate, fix, test, and document every issue identified in the BathBombs testing and fix report.
 
 This is an existing production-oriented application. Do not rebuild the application or introduce unnecessary architectural changes.
 
@@ -857,4 +857,4 @@ Work systematically through all phases. Do not stop after producing an audit rep
 
 However, do not deploy financial, database, or destructive changes to production without explicit approval.
 
-The goal is a fully tested, reliable, secure, and production-ready I Love Surprises platform with verified catalog parity against JewelryCandles.
+The goal is a fully tested, reliable, secure, and production-ready BathBombs platform with verified catalog parity against JewelryCandles.

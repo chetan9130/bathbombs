@@ -5,7 +5,7 @@ import { productsData } from './products';
 
 /**
  * ============================================================================
- * BathBombs.com — MOCK / LOCAL FRONTEND DATA
+ * BathBombs — MOCK / LOCAL FRONTEND DATA
  * ============================================================================
  * This file contains clean, self-contained local frontend mock data used
  * strictly to render and test UI features independently without any backend.
@@ -40,7 +40,7 @@ export const MOCK_COUPONS: Record<string, MockCoupon> = {
     code: 'WELCOME10',
     discountType: 'percentage',
     discountValue: 10,
-    description: '10% OFF Welcome to BathBombs.com',
+    description: '10% OFF Welcome to BathBombs',
   },
   VIP25: {
     code: 'VIP25',
@@ -209,7 +209,7 @@ export const MOCK_APPRAISALS: JewelryAppraisal[] = [
     material: 'Certified Cash Voucher & Sterling Silver Keepsake',
     stone: 'Collector Reveal Seal',
     cutSetting: 'Secure Protective Foil Capsule',
-    description: 'Grand Tier cash prize reveal verified and backed by the BathBombs.com Founder Reserve.',
+    description: 'Grand Tier cash prize reveal verified and backed by the BathBombs Founder Reserve.',
     status: 'active',
     serialNumber: 'LUCKY-999-VERIFIED',
     inspectedDate: '2025-11-01',

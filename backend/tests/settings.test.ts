@@ -137,8 +137,8 @@ describe('System Settings & Store Rules API', () => {
       // Screenshot 2: Transactional Email Relay
       expect(settings.transactionalEmail).toBeDefined();
       expect(settings.transactionalEmail.activeProvider).toBe('Twilio SendGrid (Standard)');
-      expect(settings.transactionalEmail.senderName).toBe('ILoveSurprises Customer Experience');
-      expect(settings.transactionalEmail.senderEmail).toBe('support@ilovesurprises.com');
+      expect(settings.transactionalEmail.senderName).toBe('BathBombs Customer Experience');
+      expect(settings.transactionalEmail.senderEmail).toBe('support@bathbombs.com');
       expect(settings.transactionalEmail.registeredTemplates.length).toBe(4);
       expect(
         settings.transactionalEmail.registeredTemplates.some(
@@ -179,7 +179,7 @@ describe('System Settings & Store Rules API', () => {
         },
         transactionalEmail: {
           activeProvider: 'Amazon SES',
-          senderName: 'ILoveSurprises VIP Support',
+          senderName: 'BathBombs VIP Support',
           senderEmail: 'vip@ilovesurprises.com',
         },
       };

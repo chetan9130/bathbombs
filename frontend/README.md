@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://github.com/flowfoundryaienterprise/Ilovesuprises-frontend">
-  <img src="./public/assets/ilovesurprises/logo/IMG-20260906-WA0006.jpg.jpeg" alt="I Love Surprises Logo" width="420" />
+  <img src="./public/assets/ilovesurprises/logo/IMG-20260906-WA0006.jpg.jpeg" alt="BathBombs Logo" width="420" />
 </a>
 
-# I Love Surprises Platform
+# BathBombs Platform
 
 ### Handcrafted Soy Candles & Bath Treats with Hidden Cash & Fine Jewelry Reveals
 
@@ -57,7 +57,7 @@ A direct-to-consumer (DTC) sensory e-commerce storefront delivering unboxing exc
 
 ## 📌 Product Snapshot
 
-**I Love Surprises** is an interactive direct-to-consumer (DTC) and direct-selling e-commerce platform built for artisanal reveal products. Customers purchase hand-poured soy candles, wax melts, and bath products containing sealed capsules with real cash prizes ($2 to $2,500) or genuine fine jewelry (valued up to $7,500).
+**BathBombs** is an interactive direct-to-consumer (DTC) and direct-selling e-commerce platform built for artisanal reveal products. Customers purchase hand-poured soy candles, wax melts, and bath products containing sealed capsules with real cash prizes ($2 to $2,500) or genuine fine jewelry (valued up to $7,500).
 
 | Attribute | Specification |
 | :--- | :--- |
@@ -204,7 +204,7 @@ flowchart TB
 ilovesurprises-platform/
 ├── public/                         # Static assets and media files
 │   ├── assets/ilovesurprises/      # Categorized imagery (hero, products, banners, appraisals)
-│   ├── favicon.svg                 # Application favicon
+│   ├── favicon.png                 # Application favicon
 │   ├── logo.png                    # High-resolution brand identity logo
 │   ├── robots.txt                  # Search engine crawler directives
 │   └── sitemap.xml                 # XML sitemap configuration
@@ -375,7 +375,7 @@ The application operates as a standalone frontend with modular services backed b
 The project operates out-of-the-box as a standalone client-side application. The `.env.example` file is included as a baseline template for future API integrations:
 
 ```env
-# I Love Surprises - Frontend Standalone Environment Configuration
+# BathBombs - Frontend Standalone Environment Configuration
 # Standalone frontend environment configuration.
 # Add any future frontend-specific environment variables here.
 ```
@@ -518,7 +518,7 @@ This repository and its assets are marked as private and proprietary (`"private"
 
 ## ⭐ Final Project Summary
 
-The **I Love Surprises Platform** combines sensory e-commerce, multi-tier direct selling, and administrative operations into a single cohesive frontend architecture. Powered by React 19, TypeScript, Vite 8, and Tailwind CSS v4, it delivers an engaging unboxing experience for retail customers while equipping direct-selling consultants and store managers with robust business tools.
+The **BathBombs Platform** combines sensory e-commerce, multi-tier direct selling, and administrative operations into a single cohesive frontend architecture. Powered by React 19, TypeScript, Vite 8, and Tailwind CSS v4, it delivers an engaging unboxing experience for retail customers while equipping direct-selling consultants and store managers with robust business tools.
 
 ## Developers 
 

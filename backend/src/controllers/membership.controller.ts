@@ -180,7 +180,7 @@ const resolveMembershipCheckoutItem = async (planId: string) => {
     return {
       resolvedPlanId: dbPlan.id,
       name: `${dbPlan.name} Membership`,
-      description: dbPlan.description || 'I Love Surprises Representative Membership',
+      description: dbPlan.description || 'BathBombs Representative Membership',
       amountCents: Math.round(Number(dbPlan.price) * 100),
     };
   }

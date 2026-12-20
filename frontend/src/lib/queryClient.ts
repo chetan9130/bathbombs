@@ -105,7 +105,7 @@ if (typeof window !== 'undefined') {
       queryClient,
       persister,
       maxAge: ONE_DAY_MS,
-      buster: 'v10.0',
+      buster: 'v11.0',
       dehydrateOptions: {
         shouldDehydrateQuery: (query) =>
           query.state.status === 'success' && isPersistableQueryKey(query.queryKey),

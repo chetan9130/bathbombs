@@ -287,7 +287,7 @@ export const ReferralLinkCard: React.FC<ReferralLinkCardProps> = ({
 
               <a
                 href={qrCodeUrl}
-                download={`ILoveSurprises_QR_${stats.repUsername}.png`}
+                download={`BathBombs_QR_${stats.repUsername}.png`}
                 className="h-[38px] px-3 rounded-[12px] bg-[#D30915] hover:bg-[#B60711] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />

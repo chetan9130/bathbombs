@@ -1,6 +1,6 @@
-# ILoveSurprises Backend
+# BathBombs Backend
 
-Backend API and business-logic service for **ILoveSurprises.com**, a custom e-commerce and 5-level affiliate/MLM platform.
+Backend API and business-logic service for **BathBombs**, a custom e-commerce and 5-level affiliate/MLM platform.
 
 The backend is responsible for authentication, catalog management, CMS, cart and checkout, orders, payments, affiliate attribution, commission processing, payouts, admin operations, appraisal records, migration, and auditability.
 
@@ -24,7 +24,7 @@ Additional infrastructure such as Redis/background jobs, payment gateways, email
 
 ## 📌 Project Scope
 
-ILoveSurprises is more than a traditional e-commerce application.
+BathBombs is more than a traditional e-commerce application.
 
 The backend supports:
 

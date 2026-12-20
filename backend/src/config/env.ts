@@ -35,7 +35,7 @@ export const config = {
     secure: process.env.SMTP_SECURE === 'true' || process.env.SMTP_PORT === '465',
     user: process.env.SMTP_USER || '',
     pass: process.env.SMTP_PASS || '',
-    from: process.env.EMAIL_FROM || process.env.SMTP_FROM || 'support@ilovesurprises.com',
+    from: process.env.EMAIL_FROM || process.env.SMTP_FROM || 'support@bathbombs.com',
   },
   adminNotificationEmail: process.env.ADMIN_NOTIFICATION_EMAIL || process.env.ADMIN_EMAIL || 'ilovesurprisesdotcom@gmail.com',
   youtube: {

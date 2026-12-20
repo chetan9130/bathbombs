@@ -194,7 +194,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
   // Set document title
   useEffect(() => {
     if (collection) {
-      document.title = `${collection.title} | BathBombs.com`;
+      document.title = `${collection.title} | BathBombs`;
     }
   }, [collection]);
 
@@ -359,7 +359,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
 
       {/* 4. Products Grid */}
       {isLoading ? (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
           {Array.from({ length: pageLimit }).map((_, i) => (
             <ProductCardSkeleton key={i} />
           ))}
@@ -395,7 +395,7 @@ export const CollectionPage: React.FC<CollectionPageProps> = ({
           </div>
         </div>
       ) : displayedProducts.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 sm:gap-4 lg:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
           {displayedProducts.map((product, index) => (
             <ProductCard
               key={`${product.id || product.slug || product.name}-${index}`}

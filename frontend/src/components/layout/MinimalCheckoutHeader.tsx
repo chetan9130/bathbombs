@@ -15,7 +15,7 @@ export const MinimalCheckoutHeader: React.FC<MinimalCheckoutHeaderProps> = ({
       {/* Main Bar: 3-column layout with centered logo */}
       <div className="max-w-[1460px] mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2">
         {/* Left column: Return to Store link */}
-        <div className="w-24 min-[420px]:w-32 sm:w-48 flex items-center shrink-0">
+        <div className="w-[64px] sm:w-36 flex items-center shrink-0">
           {onBackToShop ? (
             <button
               type="button"
@@ -44,18 +44,18 @@ export const MinimalCheckoutHeader: React.FC<MinimalCheckoutHeaderProps> = ({
                 onBackToShop();
               }
             }}
-            className="inline-flex items-center justify-center shrink-0 group focus:outline-none"
-            aria-label="BathBombs.com Home"
+            className="inline-flex items-center justify-center max-w-full group focus:outline-none"
+            aria-label="BathBombs Home"
           >
             <img
-              src="/assets/bathbombs/logo-cropped.png"
-              alt="BathBombs.com Logo"
-              width={8192}
-              height={2728}
+              src="/logo.png?v=3"
+              alt="BathBombs Logo"
+              width={1830}
+              height={318}
               loading="eager"
               fetchPriority="high"
               decoding="async"
-              className="h-[42px] min-[360px]:h-[46px] min-[390px]:h-[50px] min-[420px]:h-[52px] sm:h-[52px] md:h-[58px] lg:h-[62px] w-auto max-w-[170px] min-[360px]:max-w-[195px] min-[390px]:max-w-[215px] min-[420px]:max-w-[230px] sm:max-w-[215px] md:max-w-[245px] lg:max-w-[270px] object-contain transition-transform duration-200 group-hover:scale-102"
+              className="h-auto w-[280px] lg:w-[340px] max-w-full object-contain transition-transform duration-200 group-hover:scale-102"
               style={{
                 imageRendering: '-webkit-optimize-contrast',
                 WebkitBackfaceVisibility: 'hidden',
@@ -67,7 +67,7 @@ export const MinimalCheckoutHeader: React.FC<MinimalCheckoutHeaderProps> = ({
       </div>
 
       {/* Right column: Secure Checkout Badge (No menu, no search, no cart) */}
-      <div className="w-24 min-[420px]:w-32 sm:w-48 flex items-center justify-end shrink-0">
+      <div className="w-[64px] sm:w-36 flex items-center justify-end shrink-0">
         <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] shadow-2xs">
           <Lock className="w-3.5 h-3.5 text-[#16a34a] shrink-0" />
           <span className="text-[10px] min-[420px]:text-[11px] sm:text-xs font-black uppercase tracking-wider whitespace-nowrap">

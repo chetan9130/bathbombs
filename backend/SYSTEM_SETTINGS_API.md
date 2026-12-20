@@ -1,6 +1,6 @@
 # System Settings & Store Configuration API Documentation
 
-This document describes the backend implementation for the **Admin > Settings (System Configuration & Rules)** dashboard in ILoveSurprises.com.
+This document describes the backend implementation for the **Admin > Settings (System Configuration & Rules)** dashboard in BathBombs.
 
 ---
 
@@ -116,8 +116,8 @@ Retrieve all rules and configurations matching the Admin Settings dashboard.
       ],
       "transactionalEmail": {
         "activeProvider": "Twilio SendGrid (Standard)",
-        "senderName": "ILoveSurprises Customer Experience",
-        "senderEmail": "support@ilovesurprises.com",
+        "senderName": "BathBombs Customer Experience",
+        "senderEmail": "support@bathbombs.com",
         "registeredTemplates": [
           {
             "id": "order-confirmation",
@@ -181,8 +181,8 @@ Matches the red **"SAVE CHANGES"** action button in the Admin suite.
   },
   "transactionalEmail": {
     "activeProvider": "Twilio SendGrid (Standard)",
-    "senderName": "ILoveSurprises Customer Experience",
-    "senderEmail": "support@ilovesurprises.com"
+    "senderName": "BathBombs Customer Experience",
+    "senderEmail": "support@bathbombs.com"
   }
 }
 ```

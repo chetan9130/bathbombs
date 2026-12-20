@@ -309,7 +309,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       {/* 3. Bottom Copyright Bar */}
       <div className="border-t border-[#f3e3ec] bg-[#fdfafc]">
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11.5px] text-[#7a6877]">
-          <p className="m-0">© 2026 BathBombs.com. All Rights Reserved.</p>
+          <p className="m-0">© 2026 BathBombs. All Rights Reserved.</p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <button type="button" onClick={() => onNavigate?.('privacy')} className="hover:text-[#d60c6b] cursor-pointer bg-transparent border-none p-0">
               Privacy Policy

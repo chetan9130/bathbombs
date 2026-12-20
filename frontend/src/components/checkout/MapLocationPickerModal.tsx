@@ -119,7 +119,7 @@ export const MapLocationPickerModal: React.FC<MapLocationPickerModalProps> = ({
     try {
       const res = await fetch(
         `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1`,
-        { headers: { 'User-Agent': 'ILoveSurprisesApp/1.0' } }
+        { headers: { 'User-Agent': 'BathBombsApp/1.0' } }
       );
       if (res.ok) {
         const data = await res.json();
@@ -294,7 +294,7 @@ export const MapLocationPickerModal: React.FC<MapLocationPickerModalProps> = ({
           `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
             searchQuery
           )}&addressdetails=1&limit=5`,
-          { headers: { 'User-Agent': 'ILoveSurprisesApp/1.0' } }
+          { headers: { 'User-Agent': 'BathBombsApp/1.0' } }
         );
         if (res.ok) {
           const data = await res.json();

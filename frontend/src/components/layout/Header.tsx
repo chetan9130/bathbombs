@@ -112,35 +112,14 @@ export const BathBombsLogo: React.FC<{ className?: string; compact?: boolean }> 
   className = '',
   compact = false,
 }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-
-  if (!imgFailed) {
-    return (
-      <img
-        src="/assets/bathbombs/logo-cropped.png"
-        alt="BathBombs.com"
-        onError={() => setImgFailed(true)}
-        className={`${compact ? 'h-14 sm:h-16' : 'h-auto max-h-[68px] w-full max-w-[212px]'} object-contain select-none mix-blend-multiply ${className}`}
-      />
-    );
-  }
-
   return (
-    <span className={`inline-flex items-baseline font-black tracking-tight select-none ${className}`}>
-      <span className="text-[22px] sm:text-[26px] text-[#1e1520] leading-none">BATH</span>
-      <span className="relative text-[22px] sm:text-[26px] text-[#d60c6b] leading-none">
-        BOMBS
-        <span
-          aria-hidden="true"
-          className="absolute -top-2 left-3 w-2.5 h-2.5 rounded-full bg-[#f472b6]/80"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute -top-3.5 left-6 w-1.5 h-1.5 rounded-full bg-[#d60c6b]/70"
-        />
-      </span>
-      <span className="text-[11px] sm:text-[13px] font-extrabold text-[#1e1520] ml-0.5">.COM™</span>
-    </span>
+    <img
+      src="/logo.png?v=3"
+      alt="BathBombs.com"
+      width={1830}
+      height={318}
+      className={`h-auto min-w-0 max-w-full ${compact ? 'w-[238px]' : 'w-[260px] lg:w-[300px]'} object-contain select-none mix-blend-multiply ${className}`}
+    />
   );
 };
 
@@ -335,7 +314,7 @@ export const Header: React.FC<HeaderProps> = ({
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className="flex min-w-0 items-center"
-              aria-label="BathBombs.com Home"
+              aria-label="BathBombs Home"
             >
               <BathBombsLogo />
             </a>

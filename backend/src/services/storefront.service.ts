@@ -29,7 +29,7 @@ import {
 export const DEFAULT_HERO: HeroContentConfigDTO = {
   desktopBannerImage: '/assets/ilovesurprises/banners/Neww banner.jpeg',
   mobileBannerImage: '/assets/ilovesurprises/banners/mobile-banner.jpg',
-  headline: 'ILoveSurprises.com — Discover jewelry, cash, and surprises inside every candle & bath bomb',
+  headline: 'BathBombs — Discover jewelry, cash, and surprises inside every candle & bath bomb',
   subheadline: 'Handcrafted soy candles and bath treats with authentic real cash and luxury jewelry reveals in every product.',
   benefitTiles: [
     {
@@ -173,7 +173,7 @@ export const DEFAULT_BANNERS: StorewideBannersDTO = {
 
 export const DEFAULT_VALUE_PROPOSITION: ValuePropositionConfigDTO = {
   eyebrow: '100% Real Reveal Guarantee',
-  title: 'Why Customers Love I Love Surprises',
+  title: 'Why Customers Love BathBombs',
   description: 'Every single hand-poured candle and artisan bath treat conceals an authentic legal tender cash prize ($2 to $2,500) or genuine fine jewelry appraised up to $7,500.',
   points: [
     'Guaranteed genuine cash prizes sealed in protective gold foil',
@@ -195,8 +195,8 @@ export const DEFAULT_ABOUT_CONTENT: AboutContentConfigDTO = {
 export const DEFAULT_FAQS: FaqContentItemDTO[] = [
   {
     id: 'faq-1',
-    question: 'What is I Love Surprises?',
-    answer: 'I Love Surprises offers fun products designed around the excitement of discovering a surprise. Depending on the product, the surprise may include jewelry, cash, or another featured reward.',
+    question: 'What is BathBombs?',
+    answer: 'BathBombs offers fun products designed around the excitement of discovering a surprise. Depending on the product, the surprise may include jewelry, cash, or another featured reward.',
     category: 'About Surprises',
     sortOrder: 1,
     isActive: true,
@@ -246,8 +246,8 @@ export const DEFAULT_FAQS: FaqContentItemDTO[] = [
 export const DEFAULT_FOOTER: FooterContentConfigDTO = {
   newsletterTitle: 'Unlock 15% Off Your Next Surprise & Weekly Cash Drop Alerts',
   newsletterSubtitle: 'Join over 85,000+ unboxing fans. Be first to know about new limited scents, rare diamond jewelry drops, and grand cash reveals.',
-  copyrightText: '© 2026 ILoveSurprises.com. All rights reserved. Hand-poured with love in the USA.',
-  supportEmail: 'support@ilovesurprises.com',
+  copyrightText: '© 2026 BathBombs. All rights reserved. Hand-poured with love in the USA.',
+  supportEmail: 'support@bathbombs.com',
   supportPhone: '1-800-SURPRISE',
   guaranteeText: '256-Bit SSL Encrypted Bank-Grade Checkout',
 };
@@ -529,6 +529,10 @@ const persistAllToDb = async (): Promise<void> => {
   }
 };
 
+// Older CMS rows can still contain the previous display name.
+const refreshBrandName = (copy: string): string =>
+  copy.replace(/(?<![\w@./-])(?:I Love Surprises|ILoveSurprises(?:\.com)?|BathBombs\.com)(?![\w/@-]|\.[a-z])/gi, 'BathBombs');
+
 const ensureInitialized = async (): Promise<void> => {
   if (isInitialized) return;
 
@@ -539,7 +543,7 @@ const ensureInitialized = async (): Promise<void> => {
       // 1. Hero Banner
       const heroBanner = dbBanners.find((b) => b.id === 'hero-banner' || b.position === 'HERO_BANNER');
       if (heroBanner) {
-        heroCache.headline = heroBanner.title || heroCache.headline;
+        heroCache.headline = refreshBrandName(heroBanner.title || heroCache.headline);
         heroCache.subheadline = heroBanner.subtitle || heroCache.subheadline;
         heroCache.desktopBannerImage = heroBanner.imageUrl || heroCache.desktopBannerImage;
         heroCache.mobileBannerImage = heroBanner.linkUrl || heroCache.mobileBannerImage;
@@ -671,7 +675,7 @@ const ensureInitialized = async (): Promise<void> => {
           // ignore
         }
         valuePropositionCache = {
-          title: vp.title || valuePropositionCache.title,
+          title: refreshBrandName(vp.title || valuePropositionCache.title),
           eyebrow: vp.subtitle || valuePropositionCache.eyebrow,
           description: meta.description || valuePropositionCache.description,
           points: Array.isArray(meta.points) ? meta.points : valuePropositionCache.points,
@@ -705,8 +709,8 @@ const ensureInitialized = async (): Promise<void> => {
       if (faqsInDb.length > 0) {
         faqsCache = faqsInDb.map((b) => ({
           id: b.id,
-          question: b.title,
-          answer: b.linkUrl || '',
+          question: refreshBrandName(b.title),
+          answer: refreshBrandName(b.linkUrl || ''),
           category: b.subtitle || 'General',
           sortOrder: b.sortOrder,
           isActive: b.isActive,
@@ -725,7 +729,7 @@ const ensureInitialized = async (): Promise<void> => {
         footerCache = {
           newsletterTitle: footer.title || footerCache.newsletterTitle,
           newsletterSubtitle: footer.subtitle || footerCache.newsletterSubtitle,
-          copyrightText: meta.copyrightText || footerCache.copyrightText,
+          copyrightText: refreshBrandName(meta.copyrightText || footerCache.copyrightText),
           supportEmail: meta.supportEmail || footerCache.supportEmail,
           supportPhone: meta.supportPhone || footerCache.supportPhone,
           guaranteeText: meta.guaranteeText || footerCache.guaranteeText,

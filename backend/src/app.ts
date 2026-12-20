@@ -70,7 +70,7 @@ export const createApp = (): Application => {
 
   app.get('/', (_req: Request, res: Response) => {
     res.json({
-      name: 'ilovesurprises-backend',
+      name: 'bathbombs-backend',
       version: '1.0.0',
       status: 'running',
       endpoints: {

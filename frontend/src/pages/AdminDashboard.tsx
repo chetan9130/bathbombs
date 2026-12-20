@@ -791,11 +791,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
             {/* Mobile Brand Logo */}
             <div className="lg:hidden flex items-center">
               <img
-                src="/assets/bathbombs/logo-cropped.png"
-                alt="BathBombs.com"
-                width={8192}
-                height={2728}
-                className="h-8 w-auto max-w-[140px] object-contain"
+                src="/logo.png?v=3"
+                alt="BathBombs"
+                width={1830}
+                height={318}
+                className="h-auto w-[180px] max-w-full object-contain"
                 style={{ imageRendering: '-webkit-optimize-contrast' }}
               />
             </div>

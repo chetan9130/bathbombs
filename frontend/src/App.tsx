@@ -832,32 +832,32 @@ export function App() {
   // Dynamic SEO management per view & product
   useEffect(() => {
     const titles: Record<AppView, string> = {
-      home: 'BathBombs.com | Luxury Jewelry & Real Cash Reveal Candles',
-      shop: 'Shop Surprise Candles & Melts | BathBombs.com',
-      collection: 'Collection | BathBombs.com',
-      categories: 'Browse Surprise Categories | Candles, Melts & Bath | BathBombs.com',
-      'product-details': selectedProduct ? `${selectedProduct.name} | BathBombs.com` : 'Product Details | BathBombs.com',
-      checkout: 'Secure SSL Checkout | BathBombs.com',
-      'order-confirmation': 'Order Confirmation | BathBombs.com',
-      account: 'My Account & Order History | BathBombs.com',
-      affiliate: 'Surprise Consultant Portal & Earnings | BathBombs.com',
-      about: 'About Us | The Story of BathBombs.com',
-      contact: 'Contact & VIP Concierge | BathBombs.com',
-      rewards: 'Surprise Club™ VIP Rewards & Loyalty | BathBombs.com',
-      videos: 'Video Gallery & Official YouTube Channel | BathBombs.com',
+      home: 'BathBombs | Luxury Jewelry & Real Cash Reveal Candles',
+      shop: 'Shop Surprise Candles & Melts | BathBombs',
+      collection: 'Collection | BathBombs',
+      categories: 'Browse Surprise Categories | Candles, Melts & Bath | BathBombs',
+      'product-details': selectedProduct ? `${selectedProduct.name} | BathBombs` : 'Product Details | BathBombs',
+      checkout: 'Secure SSL Checkout | BathBombs',
+      'order-confirmation': 'Order Confirmation | BathBombs',
+      account: 'My Account & Order History | BathBombs',
+      affiliate: 'Surprise Consultant Portal & Earnings | BathBombs',
+      about: 'About Us | The Story of BathBombs',
+      contact: 'Contact & VIP Concierge | BathBombs',
+      rewards: 'Surprise Club™ VIP Rewards & Loyalty | BathBombs',
+      videos: 'Video Gallery & Official YouTube Channel | BathBombs',
       'video-details': selectedVideo?.title
-        ? `${selectedVideo.title} | Videos | BathBombs.com`
-        : 'Watch Video | BathBombs.com',
-      admin: 'Admin Control Center | BathBombs.com',
-      'admin-login': 'Admin Login | BathBombs.com',
-      appraisal: 'Free Jewelry Value / Appraisal | BathBombs.com',
-      'refund-policy': 'Refund & Return Policy | BathBombs.com',
-      terms: 'Terms & Conditions | BathBombs.com',
-      'official-rules': 'Official Rules / No Purchase Necessary | BathBombs.com',
-      'shipping-policy': 'Shipping Policy | BathBombs.com',
-      privacy: 'Privacy Policy | BathBombs.com',
-      faqs: 'Frequently Asked Questions | BathBombs.com',
-      'not-found': 'Page Not Found | BathBombs.com',
+        ? `${selectedVideo.title} | Videos | BathBombs`
+        : 'Watch Video | BathBombs',
+      admin: 'Admin Control Center | BathBombs',
+      'admin-login': 'Admin Login | BathBombs',
+      appraisal: 'Free Jewelry Value / Appraisal | BathBombs',
+      'refund-policy': 'Refund & Return Policy | BathBombs',
+      terms: 'Terms & Conditions | BathBombs',
+      'official-rules': 'Official Rules / No Purchase Necessary | BathBombs',
+      'shipping-policy': 'Shipping Policy | BathBombs',
+      privacy: 'Privacy Policy | BathBombs',
+      faqs: 'Frequently Asked Questions | BathBombs',
+      'not-found': 'Page Not Found | BathBombs',
     };
 
     const descriptions: Record<AppView, string> = {
@@ -871,23 +871,23 @@ export function App() {
       account: 'Manage your profile, tracked shipping addresses, orders, and consultant status.',
       affiliate: 'Earn 20% direct customer commissions plus 5 levels of team overrides up to 35% total compensation.',
       about: 'Learn about our passion for unforgettable unboxing moments, clean natural ingredients, and verified reveals.',
-      contact: 'Get in touch with the BathBombs.com concierge team for order support, custom gifts, or partnership inquiries.',
+      contact: 'Get in touch with the BathBombs concierge team for order support, custom gifts, or partnership inquiries.',
       rewards: 'Earn 10 points per $1 spent on cash reveal candles and fine jewelry. Redeem points for discount vouchers, free candles, and VIP perks.',
       videos: 'Watch our latest YouTube videos, tours, unboxings, and Shorts — automatically synced from our official YouTube channel.',
-      'video-details': selectedVideo?.description?.slice(0, 160) || 'Watch this official video on BathBombs.com.',
+      'video-details': selectedVideo?.description?.slice(0, 160) || 'Watch this official video on BathBombs.',
       admin: 'Secure internal management system for store commerce, representatives, memberships, and commissions.',
-      'admin-login': 'Secure administrator portal for BathBombs.com executive controls.',
+      'admin-login': 'Secure administrator portal for BathBombs executive controls.',
       appraisal: 'Found a piece of jewelry in your surprise candle? Enter your jewelry code or submit clear photos for free certified appraisal.',
-      'refund-policy': 'Review the official BathBombs.com 60-day return policy and refund guidelines.',
-      terms: 'Official Terms & Conditions and store policies for BathBombs.com.',
-      'official-rules': 'Official promotion rules and Alternate Method of Entry (AMOE) for BathBombs.com cash reveals.',
-      'shipping-policy': 'Fast tracked shipping, handling times, delivery destinations, and carrier guidance for BathBombs.com.',
-      privacy: 'Learn how BathBombs.com safeguards personal information, order data, and customer privacy.',
+      'refund-policy': 'Review the official BathBombs 60-day return policy and refund guidelines.',
+      terms: 'Official Terms & Conditions and store policies for BathBombs.',
+      'official-rules': 'Official promotion rules and Alternate Method of Entry (AMOE) for BathBombs cash reveals.',
+      'shipping-policy': 'Fast tracked shipping, handling times, delivery destinations, and carrier guidance for BathBombs.',
+      privacy: 'Learn how BathBombs safeguards personal information, order data, and customer privacy.',
       faqs: 'Frequently asked questions about surprise candles, jewelry, shipping, returns, and support.',
       'not-found': 'The requested page could not be found. Explore our surprise candles, wax melts, and bath treats with authentic prizes inside.',
     };
 
-    document.title = titles[currentView] || 'BathBombs.com';
+    document.title = titles[currentView] || 'BathBombs';
 
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {

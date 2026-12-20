@@ -1,4 +1,4 @@
--- Proposed ILoveSurprises catalog schema. Review in staging before production.
+-- Proposed BathBombs catalog schema. Review in staging before production.
 create table if not exists products (
   product_id text primary key,
   handle text unique not null,

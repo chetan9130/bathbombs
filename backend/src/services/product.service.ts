@@ -838,60 +838,16 @@ export const listProducts = async (query: ListProductsQueryDTO): Promise<{
       queryTimeoutPromise,
     ]);
 
-    if (dbProducts.length > 0) {
-      const result = {
-        products: dbProducts.map(formatDbProduct),
-        pagination: {
-          total: dbTotal,
-          page,
-          limit,
-          totalPages: Math.ceil(dbTotal / limit),
-        },
-      };
-      setCached(productListCache, cacheKey, result, LIST_CACHE_TTL_MS);
-      return result;
-    }
-  } catch (err: any) {
-    console.warn('DB query in listProducts fell back to default catalog:', err.message);
+    const result = {
+      products: dbProducts.map(formatDbProduct),
+      pagination: { total: dbTotal, page, limit, totalPages: Math.ceil(dbTotal / limit) },
+    };
+    setCached(productListCache, cacheKey, result, LIST_CACHE_TTL_MS);
+    return result;
+  } catch (err) {
+    console.warn('Product catalog query failed:', err);
+    throw Object.assign(new Error('The product catalog is temporarily unavailable.'), { statusCode: 503 });
   }
-
-  let filtered = [...DEFAULT_CATALOG];
-  if (query.search) {
-    const q = query.search.toLowerCase();
-    filtered = filtered.filter((p) => p.name.toLowerCase().includes(q) || p.description?.toLowerCase().includes(q));
-  }
-  if (query.category) {
-    const cat = query.category.toLowerCase();
-    const catNorm = cat.replace(/-\d+$/, '').replace(/-/g, ' ');
-    filtered = filtered.filter(
-      (p) =>
-        p.categoryName?.toLowerCase().includes(cat) ||
-        p.categoryName?.toLowerCase().includes(catNorm) ||
-        p.badge?.toLowerCase().includes(cat) ||
-        p.badge?.toLowerCase().includes(catNorm) ||
-        p.categoryId?.toLowerCase() === cat
-    );
-  }
-  if (query.featured) {
-    filtered = filtered.filter((p) => p.isBestSeller);
-  }
-
-  const total = filtered.length;
-  const paginated = filtered.slice(skip, skip + limit);
-
-  const fallbackResult = {
-    products: paginated,
-    pagination: {
-      total,
-      page,
-      limit,
-      totalPages: Math.ceil(total / limit),
-    },
-  };
-  if (paginated.length > 0) {
-    setCached(productListCache, cacheKey, fallbackResult, LIST_CACHE_TTL_MS);
-  }
-  return fallbackResult;
 };
 
 /**

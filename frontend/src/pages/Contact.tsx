@@ -32,7 +32,7 @@ const FAQ_ITEMS = [
   {
     question: 'How does the surprise reveal work inside the candle?',
     answer:
-      'Every BathBombs.com candle contains a protective heat-resistant gold foil package hidden beneath the wax. As you burn your candle over 15 to 20 hours, the foil packet will gently reveal itself. Simply extinguish the flame, let the wax cool slightly, and carefully remove your packet with tweezers to unwrap your authentic cash or fine jewelry!',
+      'Every BathBombs candle contains a protective heat-resistant gold foil package hidden beneath the wax. As you burn your candle over 15 to 20 hours, the foil packet will gently reveal itself. Simply extinguish the flame, let the wax cool slightly, and carefully remove your packet with tweezers to unwrap your authentic cash or fine jewelry!',
   },
   {
     question: 'Are the cash prizes and fine jewelry 100% genuine?',
@@ -441,7 +441,7 @@ export const Contact: React.FC = () => {
               </div>
 
               <p className="text-xs text-[#55505a] leading-relaxed font-medium m-0">
-                At BathBombs.com, we believe in 100% transparency. Every cash prize is authentic legal tender and every jewelry reveal is genuine solid precious metal with certified appraisal verification.
+                At BathBombs, we believe in 100% transparency. Every cash prize is authentic legal tender and every jewelry reveal is genuine solid precious metal with certified appraisal verification.
               </p>
 
               <div className="space-y-2 sm:space-y-2.5 pt-2 border-t border-[#fecdd3] text-xs font-bold text-[#141219]">

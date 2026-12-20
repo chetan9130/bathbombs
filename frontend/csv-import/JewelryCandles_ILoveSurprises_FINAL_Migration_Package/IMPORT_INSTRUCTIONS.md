@@ -1,7 +1,7 @@
 # Harsha - Supabase Import Instructions
 
 ## 1. Safety first
-Create a staging Supabase project or staging schema and back up the current ILoveSurprises catalog. Do not delete or overwrite production until the new catalog passes QA.
+Create a staging Supabase project or staging schema and back up the current BathBombs catalog. Do not delete or overwrite production until the new catalog passes QA.
 
 ## 2. Import order
 1. Run/review `supabase_schema.sql`.

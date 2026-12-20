@@ -1719,7 +1719,7 @@ export const AdminProducts: React.FC<AdminProductsProps> = ({
                       type="text"
                       value={formSeoTitle}
                       onChange={(e) => setFormSeoTitle(e.target.value)}
-                      placeholder={formName ? `${formName} | BathBombs.com` : 'Product Title | BathBombs.com'}
+                      placeholder={formName ? `${formName} | BathBombs` : 'Product Title | BathBombs'}
                       className="w-full h-10 px-3 rounded-xl bg-[#faf7f9] border border-[#eedbe6] text-xs text-[#141219] focus:outline-none focus:border-[#D30915]"
                     />
                     <p className="text-[10.5px] text-[#716d77] m-0 mt-1">

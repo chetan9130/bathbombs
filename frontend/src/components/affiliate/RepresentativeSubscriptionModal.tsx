@@ -140,7 +140,7 @@ const STARTER_KITS = [
 const RESTRICTED_USERNAMES = [
   'admin',
   'administrator',
-  'ilovesurprises',
+  'bathbombs', 'ilovesurprises',
   'official',
   'support',
   'help',

@@ -1055,7 +1055,7 @@ const INITIAL_SETTINGS: AdminSettingsData = {
   restrictedUsernames: [
     'admin',
     'administrator',
-    'ilovesurprises',
+    'bathbombs', 'ilovesurprises',
     'official',
     'support',
     'help',
@@ -1089,7 +1089,7 @@ const INITIAL_SETTINGS: AdminSettingsData = {
     },
   ],
   emailProvider: 'sendgrid',
-  emailSenderName: 'BathBombs.com Customer Experience',
+  emailSenderName: 'BathBombs Customer Experience',
   emailSenderAddress: 'support@BathBombs.com',
   emailApiKeyConfigured: true,
   emailTemplates: [
@@ -3268,7 +3268,7 @@ export const adminService = {
       hero: {
         desktopBannerImage: '/assets/ilovesurprises/banners/Neww banner.jpeg',
         mobileBannerImage: '/assets/ilovesurprises/banners/mobile-banner.jpg',
-        headline: 'BathBombs.com — Discover jewelry, cash, and surprises inside every candle & bath bomb',
+        headline: 'BathBombs — Discover jewelry, cash, and surprises inside every candle & bath bomb',
         subheadline: 'Handcrafted soy candles and bath treats with authentic real cash and luxury jewelry reveals in every product.',
         benefitTiles: [
           { id: 'hidden-jewelry', title: 'Hidden Jewelry Reveals', subtitle: 'Real jewelry in every product', iconName: 'Gem', actionType: 'shop' },
@@ -3279,7 +3279,7 @@ export const adminService = {
       },
       valueProposition: {
         eyebrow: '100% Real Reveal Guarantee',
-        title: 'Why Customers Love BathBombs.com',
+        title: 'Why Customers Love BathBombs',
         description: 'Every single hand-poured candle and artisan bath treat conceals an authentic legal tender cash prize ($2 to $2,500) or genuine fine jewelry appraised up to $7,500.',
         points: [
           'Guaranteed genuine cash prizes sealed in protective gold foil',
@@ -3297,7 +3297,7 @@ export const adminService = {
         realCashStat: '$2 to $2.5K Real Cash',
       },
       faqItems: [
-        { id: 'faq-1', question: 'What is BathBombs.com?', answer: 'BathBombs.com offers fun products designed around the excitement of discovering a surprise. Depending on the product, the surprise may include jewelry, cash, or another featured reward.', category: 'About Surprises' },
+        { id: 'faq-1', question: 'What is BathBombs?', answer: 'BathBombs offers fun products designed around the excitement of discovering a surprise. Depending on the product, the surprise may include jewelry, cash, or another featured reward.', category: 'About Surprises' },
         { id: 'faq-2', question: 'What kinds of products do you offer?', answer: 'Our assortment includes candles, wax melts, bath products, soaps, candy, chocolates, slimes, greeting cards, jewelry, and other surprise products.', category: 'Products' },
         { id: 'faq-3', question: 'Are the candles soy based?', answer: 'Where specified on the product page, our candle products are made with 100% natural soy wax.', category: 'Products' },
         { id: 'faq-4', question: 'Can I choose my jewelry or ring size?', answer: 'Yes! Jewelry surprise products allow you to select ring sizes from 5 to 10 or preferred jewelry styles right on the product page.', category: 'Jewelry & Sizing' },
@@ -3307,7 +3307,7 @@ export const adminService = {
       footerContent: {
         newsletterTitle: 'Unlock 15% Off Your Next Surprise & Weekly Cash Drop Alerts',
         newsletterSubtitle: 'Join over 85,000+ unboxing fans. Be first to know about new limited scents, rare diamond jewelry drops, and grand cash reveals.',
-        copyrightText: '© 2026 BathBombs.com. All rights reserved. Hand-poured with love in the USA.',
+        copyrightText: '© 2026 BathBombs. All rights reserved. Hand-poured with love in the USA.',
         supportEmail: 'support@BathBombs.com',
         supportPhone: '+1 (800) 123-4567',
         guaranteeText: '256-Bit SSL Encrypted Bank-Grade Checkout',

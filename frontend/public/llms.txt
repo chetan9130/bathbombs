@@ -1,6 +1,6 @@
-# BathBombs.com
+# BathBombs
 
-> BathBombs.com is an American e-commerce brand offering handcrafted soy candles, bath bombs, wax melts, and bath treats with authentic fine jewelry and real cash reveals hidden inside ($2 up to $2,500).
+> BathBombs is an American e-commerce brand offering handcrafted soy candles, bath bombs, wax melts, and bath treats with authentic fine jewelry and real cash reveals hidden inside ($2 up to $2,500).
 
 ## Store Navigation & Key Collections
 - [Home Page](https://BathBombs.com/): Official storefront for mystery cash and jewelry candles.

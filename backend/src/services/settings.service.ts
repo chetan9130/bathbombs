@@ -17,7 +17,7 @@ const CMS_SETTINGS_SLUG = 'system-settings';
 export const DEFAULT_RESTRICTED_USERNAMES: string[] = [
   'admin',
   'administrator',
-  'ilovesurprises',
+  'bathbombs', 'ilovesurprises',
   'official',
   'support',
   'help',
@@ -90,8 +90,8 @@ export const DEFAULT_PAYMENT_GATEWAYS: PaymentGatewayDTO[] = [
 
 export const DEFAULT_TRANSACTIONAL_EMAIL: TransactionalEmailDTO = {
   activeProvider: 'Twilio SendGrid (Standard)',
-  senderName: 'ILoveSurprises Customer Experience',
-  senderEmail: 'support@ilovesurprises.com',
+  senderName: 'BathBombs Customer Experience',
+  senderEmail: 'support@bathbombs.com',
   registeredTemplates: [
     {
       id: 'order-confirmation',
@@ -175,6 +175,9 @@ export const ensureInitialized = async (): Promise<void> => {
         },
         updatedAt: record.updatedAt || new Date().toISOString(),
       };
+      if (/^(?:ILoveSurprises(?:\.com)?|I Love Surprises|BathBombs\.com) Customer Experience$/i.test(settingsCache.transactionalEmail.senderName)) {
+        settingsCache.transactionalEmail.senderName = DEFAULT_TRANSACTIONAL_EMAIL.senderName;
+      }
       // Synchronize convenience properties
       settingsCache.referralAttributionWindow =
         settingsCache.referralAttributionWindowDays;

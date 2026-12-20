@@ -23,7 +23,7 @@ function formatCurrency(amount: number): string {
 }
 
 /**
- * Pure client-side PDF Generator for BathBombs.com Appraisal Certificates.
+ * Pure client-side PDF Generator for BathBombs Appraisal Certificates.
  * Adheres strictly to the ISO 32000-1 (PDF-1.4) standard.
  * ZERO external dependencies. Works 100% in all modern browsers.
  */
@@ -87,11 +87,11 @@ export async function generateAppraisalCertificatePdf(
     // --- TEXT CONTENT ---
     'BT',
 
-    // Brand Name: BathBombs.com
+    // Brand Name: BathBombs
     '/F2 20 Tf', // Times-Bold
     '0.827 0.035 0.082 rg', // Crimson
     '1 0 0 1 296 556 Tm',
-    '(BathBombs.com) Tj',
+    '(BathBombs) Tj',
 
     // Title: CERTIFICATE OF APPRAISAL
     '/F2 26 Tf', // Times-Bold
@@ -237,7 +237,7 @@ export async function generateAppraisalCertificatePdf(
     '/F2 10 Tf',
     '0.10 0.10 0.10 rg',
     '1 0 0 1 120 120 Tm',
-    '(BathBombs.com Inspection Laboratory, USA) Tj',
+    '(BathBombs Inspection Laboratory, USA) Tj',
     '/F1 8 Tf',
     '0.50 0.50 0.50 rg',
     '1 0 0 1 120 108 Tm',
@@ -278,7 +278,7 @@ export async function generateAppraisalCertificatePdf(
     '/F1 7 Tf',
     '0.65 0.65 0.65 rg',
     '1 0 0 1 250 48 Tm',
-    '(C 2026 BathBombs.com. All Rights Reserved. Handcrafted with pride in the USA.) Tj',
+    '(C 2026 BathBombs. All Rights Reserved. Handcrafted with pride in the USA.) Tj',
     'ET',
   ];
 
@@ -336,7 +336,7 @@ export async function downloadAppraisalCertificatePdf(
   try {
     const pdfBlob = await generateAppraisalCertificatePdf(appraisal);
     const cleanCode = (appraisal.code || 'ILS-CERT').replace(/[^a-zA-Z0-9_-]/g, '_');
-    const fileName = `ILoveSurprises-Certificate-${cleanCode}.pdf`;
+    const fileName = `BathBombs-Certificate-${cleanCode}.pdf`;
 
     const blobUrl = URL.createObjectURL(pdfBlob);
     const downloadAnchor = document.createElement('a');

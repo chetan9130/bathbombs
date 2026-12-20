@@ -190,7 +190,7 @@ export const AdminContent: React.FC<AdminContentProps> = ({ onShowToast }) => {
   const currentHero = content.hero || {
     desktopBannerImage: '/assets/ilovesurprises/banners/Neww banner.jpeg',
     mobileBannerImage: '/assets/ilovesurprises/banners/mobile-banner.jpg',
-    headline: 'BathBombs.com — Discover jewelry, cash, and surprises inside every candle & bath bomb',
+    headline: 'BathBombs — Discover jewelry, cash, and surprises inside every candle & bath bomb',
     subheadline: 'Every candle holds a real surprise inside!',
     benefitTiles: [
       { id: 'hidden-jewelry', title: 'Hidden Jewelry Reveals', subtitle: 'Real jewelry in every product', iconName: 'Gem', actionType: 'shop' },
@@ -1057,7 +1057,7 @@ export const AdminContent: React.FC<AdminContentProps> = ({ onShowToast }) => {
               <label className="block text-xs font-bold text-[#141219] mb-1">Eyebrow Badge</label>
               <input
                 type="text"
-                value={content.valueProposition?.eyebrow || 'Why Choose BathBombs.com'}
+                value={content.valueProposition?.eyebrow || 'Why Choose BathBombs'}
                 onChange={(e) =>
                   setContent((prev) => ({
                     ...prev,

@@ -1,7 +1,7 @@
-# iLoveSurprises — Frontend Integration Audit (Phase 1)
+# BathBombs — Frontend Integration Audit (Phase 1)
 
 **Date:** 2026-10-14
-**Frontend:** `Ilovesurprises-frontend` @ `b224267` (branch `main`)
+**Frontend:** `BathBombs-frontend` @ `b224267` (branch `main`)
 **Backend:** `ilovesurprises-backend` (local checkout, same commit family as deployed `https://api.ilovesurprises.com`)
 **Baseline build state:** `tsc -b` clean (exit 0) · `oxlint` 22 warnings / 0 errors
 

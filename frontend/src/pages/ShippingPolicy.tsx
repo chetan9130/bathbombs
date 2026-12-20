@@ -36,7 +36,7 @@ export const ShippingPolicy: React.FC<ShippingPolicyProps> = ({
             Shipping Policy
           </h1>
           <p className="text-sm sm:text-base text-[#55505a] max-w-3xl leading-relaxed m-0 font-medium">
-            Learn about how BathBombs.com safely packages, handles, and ships your surprise orders nationwide and abroad.
+            Learn about how BathBombs safely packages, handles, and ships your surprise orders nationwide and abroad.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export const ShippingPolicy: React.FC<ShippingPolicyProps> = ({
               </h2>
             </div>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              BathBombs.com works to provide safe and timely delivery of customer orders. When tracking is available, each shipped package will be assigned tracking information so customers can follow its progress.
+              BathBombs works to provide safe and timely delivery of customer orders. When tracking is available, each shipped package will be assigned tracking information so customers can follow its progress.
             </p>
           </div>
 

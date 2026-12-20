@@ -8,7 +8,7 @@ describe('Health & Global Error Handlers', () => {
   it('GET / should return root application info and endpoints map', async () => {
     const res = await request(app).get('/');
     expect(res.status).toBe(200);
-    expect(res.body.name).toBe('ilovesurprises-backend');
+    expect(res.body.name).toBe('bathbombs-backend');
     expect(res.body.status).toBe('running');
     expect(res.body.endpoints).toBeDefined();
     expect(res.body.endpoints.api.products).toBe('/api/products');

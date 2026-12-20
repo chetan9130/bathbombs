@@ -469,7 +469,7 @@ function hashStr(str: string): number {
 
 export async function seedProductReviews(options: SeedReviewOptions) {
   console.log('================================================================');
-  console.log('  I LOVE SURPRISES - COMPLETE PRODUCT REVIEWS SEED SCRIPT');
+  console.log('  BathBombs - COMPLETE PRODUCT REVIEWS SEED SCRIPT');
   console.log('================================================================');
   console.log(`Mode: ${options.dryRun ? 'DRY-RUN' : 'LIVE SEED (Persisting to PostgreSQL)'}`);
   console.log(`Target: ${options.all ? 'ALL PRODUCTS' : `Limit ${options.limit || 5000}`}`);

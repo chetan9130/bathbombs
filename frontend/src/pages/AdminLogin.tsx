@@ -163,11 +163,11 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
         <div className="relative z-10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/bathbombs/logo-cropped.png"
-              alt="BathBombs.com"
-              width={8192}
-              height={2048}
-              className="h-8 xl:h-9 w-auto object-contain drop-shadow-xs"
+              src="/logo.png?v=3"
+              alt="BathBombs"
+              width={1830}
+              height={318}
+              className="h-auto w-[225px] xl:w-[260px] max-w-full object-contain drop-shadow-xs"
             />
           </div>
 
@@ -258,7 +258,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
 
         {/* Left Footer */}
         <div className="relative z-10 text-[11px] font-semibold text-[#716d77] flex items-center justify-between pt-3 border-t border-[#eedbe6] shrink-0">
-          <span>© 2026 BathBombs.com Inc. All rights reserved.</span>
+          <span>© 2026 BathBombs Inc. All rights reserved.</span>
           <span className="inline-flex items-center gap-1 text-[#54217f] font-bold">
             <Award className="w-3.5 h-3.5" /> Handcrafted in the USA
           </span>
@@ -291,11 +291,11 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             {/* Logo */}
             <div className="mb-3">
               <img
-                src="/assets/bathbombs/logo-cropped.png"
-                alt="BathBombs.com"
-                width={8192}
-                height={2048}
-                className="h-9 sm:h-10 w-auto object-contain drop-shadow-xs"
+                src="/logo.png?v=3"
+                alt="BathBombs"
+                width={1830}
+                height={318}
+                className="h-auto w-[255px] sm:w-[290px] max-w-full object-contain drop-shadow-xs"
               />
             </div>
 
@@ -477,7 +477,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
         {/* Right Footer */}
         <div className="text-center text-[11px] text-[#716d77] pt-2.5 border-t border-[#eedbe6] flex items-center justify-center gap-1.5 font-medium shrink-0">
           <Lock className="w-3 h-3 text-[#D30915]" />
-          <span>Restricted to authorized BathBombs.com executive staff.</span>
+          <span>Restricted to authorized BathBombs executive staff.</span>
         </div>
       </div>
 

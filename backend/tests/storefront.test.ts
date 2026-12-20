@@ -274,17 +274,17 @@ describe('Storefront & Admin Customization API', () => {
         .set('Authorization', `Bearer ${adminToken}`)
         .send({
           eyebrow: '100% Real Reveal Guarantee Tested',
-          title: 'Why Thousands Adore ILoveSurprises',
+          title: 'Why Thousands Adore BathBombs',
           description: 'Authentic cash prizes and verified fine jewelry inside every candle.',
           points: ['Guaranteed real cash', 'Fine .925 sterling silver jewelry'],
         });
       expect(vpRes.status).toBe(200);
-      expect(vpRes.body.data.valueProposition.title).toBe('Why Thousands Adore ILoveSurprises');
+      expect(vpRes.body.data.valueProposition.title).toBe('Why Thousands Adore BathBombs');
 
       // Public GET
       const pubVp = await request(app).get('/api/storefront/value-proposition');
       expect(pubVp.status).toBe(200);
-      expect(pubVp.body.data.valueProposition.title).toBe('Why Thousands Adore ILoveSurprises');
+      expect(pubVp.body.data.valueProposition.title).toBe('Why Thousands Adore BathBombs');
 
       // 2. About Brand Story
       const aboutRes = await request(app)

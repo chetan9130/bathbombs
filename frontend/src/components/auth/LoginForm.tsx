@@ -126,11 +126,11 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       {/* Centered Logo & Welcome Header */}
       <div className="text-center mb-5">
         <img
-          src="/assets/bathbombs/logo-cropped.png"
-          alt="BathBombs.com Logo"
-          width={8192}
-          height={2728}
-          className="h-[42px] min-[360px]:h-[46px] min-[390px]:h-[50px] min-[420px]:h-[52px] sm:h-[57px] w-auto max-w-[170px] min-[360px]:max-w-[195px] min-[390px]:max-w-[215px] min-[420px]:max-w-[230px] sm:max-w-[265px] mx-auto object-contain mb-3"
+          src="/logo.png?v=3"
+          alt="BathBombs Logo"
+          width={1830}
+          height={318}
+          className="h-auto w-full max-w-[280px] sm:max-w-[340px] mx-auto object-contain mb-3"
           loading="eager"
           style={{
             imageRendering: '-webkit-optimize-contrast',
@@ -293,7 +293,7 @@ export const LoginForm: React.FC<LoginFormProps> = ({
       {/* Switch to Sign Up */}
       <div className="mt-5 pt-4 border-t border-[#f2edf1] text-center">
         <p className="text-xs text-[#716d77] m-0">
-          New to BathBombs.com?{' '}
+          New to BathBombs?{' '}
           <button
             type="button"
             onClick={onSwitchToSignUp}

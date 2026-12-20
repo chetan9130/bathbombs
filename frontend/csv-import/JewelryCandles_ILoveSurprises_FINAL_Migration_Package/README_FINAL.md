@@ -1,4 +1,4 @@
-# JewelryCandles -> ILoveSurprises Final Migration Package
+# JewelryCandles -> BathBombs Final Migration Package
 
 This package is the authoritative migration handoff built from:
 - Shopify product exports `products_export_1.csv` through `products_export_6.csv`

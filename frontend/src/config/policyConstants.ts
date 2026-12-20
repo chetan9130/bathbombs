@@ -1,6 +1,6 @@
 /**
  * Centralized Store Policies & Threshold Constants
- * Authoritative single-source-of-truth across BathBombs.com frontend.
+ * Authoritative single-source-of-truth across BathBombs frontend.
  */
 
 // Standard flat rate tracked shipping fee across all orders

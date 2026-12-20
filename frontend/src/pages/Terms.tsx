@@ -36,7 +36,7 @@ export const Terms: React.FC<TermsProps> = ({
             Terms & Conditions
           </h1>
           <p className="text-sm sm:text-base text-[#55505a] max-w-3xl leading-relaxed m-0 font-medium">
-            Please read these Terms & Conditions carefully before using our website, purchasing products, or participating in the BathBombs.com programs.
+            Please read these Terms & Conditions carefully before using our website, purchasing products, or participating in the BathBombs programs.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export const Terms: React.FC<TermsProps> = ({
               Acceptance of Terms
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              By accessing or using BathBombs.com, creating an account, placing an order, or using our services, you agree to these Terms & Conditions and any additional policies referenced on the website.
+              By accessing or using BathBombs, creating an account, placing an order, or using our services, you agree to these Terms & Conditions and any additional policies referenced on the website.
             </p>
           </div>
 
@@ -99,7 +99,7 @@ export const Terms: React.FC<TermsProps> = ({
               Affiliate / Referral Program
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              Participation in the BathBombs.com affiliate or representative program may be governed by separate affiliate terms, commission rules, eligibility requirements, tracking policies, and payout conditions. Fraudulent self-referrals, manipulation, duplicate attribution, or abuse may result in withheld commissions or account suspension.
+              Participation in the BathBombs affiliate or representative program may be governed by separate affiliate terms, commission rules, eligibility requirements, tracking policies, and payout conditions. Fraudulent self-referrals, manipulation, duplicate attribution, or abuse may result in withheld commissions or account suspension.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export const Terms: React.FC<TermsProps> = ({
               Returns & Shipping
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              Purchases are also subject to the Shipping Policy and Refund & Return Policy published on BathBombs.com.
+              Purchases are also subject to the Shipping Policy and Refund & Return Policy published on BathBombs.
             </p>
           </div>
 
@@ -119,7 +119,7 @@ export const Terms: React.FC<TermsProps> = ({
               Intellectual Property
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              The website, branding, text, graphics, software, photographs, and other content are owned by or licensed to BathBombs.com and are protected by applicable intellectual-property laws.
+              The website, branding, text, graphics, software, photographs, and other content are owned by or licensed to BathBombs and are protected by applicable intellectual-property laws.
             </p>
           </div>
 
@@ -149,7 +149,7 @@ export const Terms: React.FC<TermsProps> = ({
               Changes to Terms
             </h2>
             <p className="text-sm sm:text-[15px] text-[#4a4550] leading-relaxed m-0 font-medium">
-              We may update these Terms & Conditions from time to time. The current version posted on BathBombs.com will apply from its stated effective date.
+              We may update these Terms & Conditions from time to time. The current version posted on BathBombs will apply from its stated effective date.
             </p>
           </div>
 

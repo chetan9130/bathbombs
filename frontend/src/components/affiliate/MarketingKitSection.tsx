@@ -27,7 +27,7 @@ export const MarketingKitSection: React.FC<MarketingKitSectionProps> = ({
     });
   };
 
-  const samplePostScript = `✨ Unboxing real cash & fine jewelry inside candles! 🕯️💸 I just lit my BathBombs.com candle and found genuine prizes! Every single candle is guaranteed to contain real cash ($2-$2,500) or luxury jewelry. Shop via my official rep link for fast dispatch: ${referralLink} #BathBombs.com #CandleReveal #Unboxing`;
+  const samplePostScript = `✨ Unboxing real cash & fine jewelry inside candles! 🕯️💸 I just lit my BathBombs candle and found genuine prizes! Every single candle is guaranteed to contain real cash ($2-$2,500) or luxury jewelry. Shop via my official rep link for fast dispatch: ${referralLink} #BathBombs #CandleReveal #Unboxing`;
 
   const handleCopyScript = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {

@@ -32,14 +32,14 @@ export const ValuePropositionSection: React.FC = () => {
   return (
     <section
       id="value-proposition"
-      aria-label="Why Choose BathBombs.com?"
+      aria-label="Why Choose BathBombs?"
       className="max-w-[1320px] mx-auto px-4 sm:px-6 py-6 sm:py-8"
     >
       {/* Centered Italic Serif Heading with Flanking Lines */}
       <div className="flex items-center justify-center gap-4 sm:gap-6 mb-6 sm:mb-8">
         <span className="h-[1px] flex-1 max-w-[240px] bg-gradient-to-r from-transparent to-[#e8c6d8]" />
         <h2 className="font-hero-serif italic font-bold text-[24px] sm:text-[30px] text-[#a80c55] tracking-tight m-0 text-center shrink-0">
-          Why Choose BathBombs.com?
+          Why Choose BathBombs?
         </h2>
         <span className="h-[1px] flex-1 max-w-[240px] bg-gradient-to-l from-transparent to-[#e8c6d8]" />
       </div>

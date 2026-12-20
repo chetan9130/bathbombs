@@ -101,7 +101,7 @@ export const Home: React.FC<HomeProps> = ({
         onSelectProduct={onSelectProduct}
       />
 
-      {/* 6. Why Choose BathBombs.com? */}
+      {/* 6. Why Choose BathBombs? */}
       <ValuePropositionSection />
 
       {/* 7. What Our Customers Say (Verified Buyer Reviews Carousel) */}

@@ -77,8 +77,8 @@ export const escapeHtml = (value: unknown): string =>
 export const dispatchMail = async (
   options: SendMailOptions
 ): Promise<{ success: boolean; provider: string; messageId?: string }> => {
-  const fromAddress = config.smtp.from || 'support@ilovesurprises.com';
-  const fromFormatted = `"I Love Surprises" <${fromAddress}>`;
+  const fromAddress = config.smtp.from || 'support@bathbombs.com';
+  const fromFormatted = `"BathBombs" <${fromAddress}>`;
   const maskedTo = maskEmailForLogs(options.to);
 
   // 1. Prioritize Resend API
@@ -230,7 +230,7 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
           <!-- Header Brand Bar -->
           <tr>
             <td style="background: linear-gradient(135deg, #D30915 0%, #b80712 100%); padding: 28px 24px; text-align: center;">
-              <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.5px;">I LOVE SURPRISES</h1>
+              <h1 style="color: #ffffff; margin: 0; font-size: 24px; font-weight: 900; letter-spacing: 0.5px;">BathBombs</h1>
               <p style="color: #ffe4e6; margin: 6px 0 0 0; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
                 Candles & Melts with Real Cash or Fine Jewelry Inside
               </p>
@@ -327,7 +327,7 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
           <tr>
             <td style="background-color: #faf7f9; padding: 20px 24px; text-align: center; border-top: 1px solid #eddde7; font-size: 11px; color: #716d77; line-height: 1.6;">
               <p style="margin: 0;">Have questions about your order? Reply directly to this email or reach us at <a href="mailto:${config.smtp.from}" style="color: #D30915; text-decoration: none; font-weight: bold;">${config.smtp.from}</a>.</p>
-              <p style="margin: 6px 0 0 0;">© ${new Date().getFullYear()} I Love Surprises. All rights reserved.</p>
+              <p style="margin: 6px 0 0 0;">© ${new Date().getFullYear()} BathBombs. All rights reserved.</p>
             </td>
           </tr>
         </table>
@@ -339,7 +339,7 @@ export const sendOrderConfirmationEmail = async (orderId: string): Promise<boole
     `;
 
     const textContent = `
-Order Confirmation - I Love Surprises
+Order Confirmation - BathBombs
 Order #${order.orderNumber}
 
 Thank you for your order, ${customerName}!
@@ -363,7 +363,7 @@ Support: ${config.smtp.from}
 
     const result = await dispatchMail({
       to: recipientEmail,
-      subject: `✨ Order Confirmed! #${order.orderNumber} - I Love Surprises`,
+      subject: `✨ Order Confirmed! #${order.orderNumber} - BathBombs`,
       text: textContent,
       html: htmlContent,
     });
@@ -460,7 +460,7 @@ export const sendAdminNewOrderAlertEmail = async (orderId: string): Promise<bool
                 🔔 New Store Order Received!
               </h1>
               <p style="color: #94a3b8; margin: 4px 0 0 0; font-size: 12px;">
-                Order #${order.orderNumber} has been recorded on ILoveSurprises.com
+                Order #${order.orderNumber} has been recorded on BathBombs
               </p>
             </td>
           </tr>
@@ -530,7 +530,7 @@ export const sendAdminNewOrderAlertEmail = async (orderId: string): Promise<bool
           <!-- Footer -->
           <tr>
             <td style="background-color: #f8fafc; padding: 16px 24px; text-align: center; border-top: 1px solid #e2e8f0; font-size: 11px; color: #94a3b8;">
-              Automated operational dispatch from ILoveSurprises Platform • Admin Alert Relay
+              Automated operational dispatch from BathBombs Platform • Admin Alert Relay
             </td>
           </tr>
         </table>
@@ -621,7 +621,7 @@ export const sendPasswordResetEmail = async (email: string, resetToken: string):
   const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(resetToken)}`;
   const result = await dispatchMail({
     to: email,
-    subject: 'Reset your I Love Surprises password',
+    subject: 'Reset your BathBombs password',
     html: `<p>We received a request to reset your password.</p><p><a href="${resetUrl}">Click here to reset your password</a></p><p>This link expires in 1 hour. If you did not request this, you can safely ignore this email.</p>`,
     text: `We received a request to reset your password. Open this link within 1 hour: ${resetUrl}`,
   });

@@ -1,7 +1,7 @@
 {
-  "name": "ilovesurprises-backend",
+  "name": "bathbombs-backend",
   "version": "1.0.0",
-  "description": "ilovesurprises-backend",
+  "description": "bathbombs-backend",
   "main": "dist/index.js",
   "scripts": {
     "dev": "tsx watch src/index.ts",

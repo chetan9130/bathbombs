@@ -40,7 +40,7 @@ export const DEFAULT_APPRAISALS = [
     material: 'Certified Cash Voucher & Sterling Silver Keepsake',
     stone: 'Collector Reveal Seal',
     cutSetting: 'Secure Protective Foil Capsule',
-    description: 'Grand Tier cash prize reveal verified and backed by the I Love Surprises Founder Reserve.',
+    description: 'Grand Tier cash prize reveal verified and backed by the BathBombs Founder Reserve.',
     status: 'active' as const,
     serialNumber: 'LUCKY-999-VERIFIED',
     inspectedDate: '2025-11-01',

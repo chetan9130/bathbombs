@@ -34,11 +34,23 @@ const QUERY_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes fresh
 /**
  * Multi-layer storage cache helpers for instant (< 5ms) restores on page reload, navigation, and browser restarts.
  */
-const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v31_';
-const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v31_';
+const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v32_';
+const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v32_';
 const SOAP_CATALOG_PRODUCTS = productsData.filter(
   (product) => product.category?.trim().toLowerCase() === 'soaps'
 );
+
+// Older API deployments may return their four demo records on a catalog outage.
+const demoProductIds = new Set([
+  'prod-halloween-bath-bomb-01', 'prod-christmas-x-02',
+  'prod-cash-candles-03', 'prod-zodiac-cash-04',
+]);
+
+function checkCatalogResponse(rows: { id?: string }[]): void {
+  if (rows.length && rows.every(row => row.id && demoProductIds.has(row.id))) {
+    throw new Error('The live product catalog is unavailable.');
+  }
+}
 
 /**
  * Collections whose page title, description and product list are loaded directly from the
@@ -1719,6 +1731,7 @@ export const productService = {
 
         const response = await apiClient.get<any>('/api/products', queryParams);
         const rawProducts: any[] = response?.data?.products || [];
+        checkCatalogResponse(rawProducts);
         const total: number = response?.data?.pagination?.total ?? rawProducts.length;
         const totalPages: number = response?.data?.pagination?.totalPages ?? Math.max(1, Math.ceil(total / limit));
         let products = deduplicateProducts(rawProducts.map(mapRowToProduct));
@@ -2625,6 +2638,7 @@ export const productService = {
         }
 
         const rawProducts: any[] = res?.data?.products || [];
+        checkCatalogResponse(rawProducts);
         if (rawProducts.length === 0) {
           throw new Error(`No products returned from API for ${col.handle}`);
         }
@@ -2693,7 +2707,8 @@ export const productService = {
 
         // Graceful offline fallback to static dataset
         const handleLower = col.handle.toLowerCase();
-        let fallbackProds = productsData.filter((p) => {
+        let fallbackProds = getUnifiedCatalog().filter((p) => {
+          if (handleLower === 'all') return true;
           const pCat = (p.category || '').toLowerCase();
           const pName = (p.name || '').toLowerCase();
           const pSlug = (p.slug || '').toLowerCase();
@@ -2719,10 +2734,6 @@ export const productService = {
           }
           return pCat.includes(handleLower) || pName.includes(handleLower) || pSlug.includes(handleLower);
         });
-
-        if (fallbackProds.length === 0) {
-          fallbackProds = productsData.slice(0, 10);
-        }
 
         if (col.handle === 'jewelry-candles' || col.title === 'Jewelry Candles') {
           fallbackProds = fallbackProds.map((p) => ({
