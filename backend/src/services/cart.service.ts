@@ -127,7 +127,10 @@ export const addToCart = async (
 ): Promise<CartSummaryDTO> => {
   const product = await getProductByIdOrSlug(item.productId);
   const quantity = Math.max(1, item.quantity || 1);
-  const unitPrice = product.price;
+  if (product.status !== 'ACTIVE') throw Object.assign(new Error('Product unavailable'), { statusCode: 404 });
+  const variant = product.variants?.find(v => v.variantId === item.variantId);
+  if (item.variantId && !variant) throw Object.assign(new Error('Invalid product option'), { statusCode: 400 });
+  const unitPrice = variant?.price ?? product.price;
 
   if (userId) {
     try {
@@ -147,6 +150,7 @@ export const addToCart = async (
         where: {
           cartId: dbCart.id,
           productId: product.id,
+          variantId: item.variantId || null,
           selectedRingSize: item.selectedRingSize || null,
           selectedScent: item.selectedScent || null,
         },
@@ -189,6 +193,7 @@ export const addToCart = async (
   const existingIndex = items.findIndex(
     (i) =>
       i.productId === product.id &&
+      i.variantId === (item.variantId || null) &&
       i.selectedRingSize === (item.selectedRingSize || null) &&
       i.selectedScent === (item.selectedScent || null)
   );

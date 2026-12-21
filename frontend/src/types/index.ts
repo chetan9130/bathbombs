@@ -46,6 +46,7 @@ export interface ProductOption {
 }
 
 export interface Product {
+  selectedVariantId?: string;
   id: string;
   name: string;
   slug: string;
@@ -96,6 +97,7 @@ export interface NavItem {
 }
 
 export interface CartItem {
+  variantId?: string;
   id?: string;
   serverItemId?: string;
   product: Product;

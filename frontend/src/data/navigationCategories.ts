@@ -180,7 +180,6 @@ export const NAVIGATION_CATEGORIES: NavigationCategory[] = [
         heading: 'Handmade Artisan Soaps',
         items: [
           { id: 'goat-milk-cash-money-soaps', name: 'Goat Milk Cash Money Soaps', slug: 'goat-milk-soaps', isPopular: true },
-          { id: 'smiley-cash-soaps', name: 'Smiley Cash Soaps', slug: 'smiley-cash-soaps', isPopular: true },
         ],
       },
     ],

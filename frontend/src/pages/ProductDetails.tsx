@@ -350,7 +350,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
           setActiveProduct((prev) => ({
             ...prev,
             ...fresh,
-            price: Number(fresh.price) === 45.99 ? 44.99 : (fresh.price || prev.price),
+            price: fresh.price ?? prev.price,
             surpriseType: fresh.surpriseType || prev.surpriseType,
             surpriseValue: fresh.surpriseValue || prev.surpriseValue,
           }));
@@ -483,33 +483,6 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
     }
   }, [product.id, product.options, isJewelrySurprise]);
 
-  // Find matching variant based on selected options
-  const matchedVariant = useMemo(() => {
-    if (!product.variants || product.variants.length === 0) return null;
-    if (!product.options || product.options.length === 0) return product.variants[0];
-
-    return (
-      product.variants.find((v) => {
-        if (v.option1Name && selectedOptions[v.option1Name] && v.option1Value !== selectedOptions[v.option1Name]) {
-          return false;
-        }
-        if (v.option2Name && selectedOptions[v.option2Name] && v.option2Value !== selectedOptions[v.option2Name]) {
-          return false;
-        }
-        if (v.option3Name && selectedOptions[v.option3Name] && v.option3Value !== selectedOptions[v.option3Name]) {
-          return false;
-        }
-        return true;
-      }) || product.variants[0]
-    );
-  }, [product.variants, product.options, selectedOptions]);
-
-  const rawPrice = matchedVariant?.price ?? product.price;
-  const currentPrice = Number(rawPrice) === 45.99 ? 44.99 : rawPrice;
-  const currentCompareAtPrice = matchedVariant?.compareAtPrice ?? product.originalPrice;
-  const currentSku = matchedVariant?.sku ?? product.sku;
-  const isVariantInStock = matchedVariant ? matchedVariant.inStock : product.inStock;
-
   // Jewelry Variant States (Unified Surprise Me Dropdown fallback)
   const [selectedJewelryType, setSelectedJewelryType] = useState<string>('');
   const [selectedRingSize, setSelectedRingSize] = useState<number | undefined>(undefined);
@@ -570,6 +543,32 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
   }, [product, isExcludedFromScent]);
 
   const [selectedScent, setSelectedScent] = useState<string>('');
+  // Find matching variant based on selected options
+  const matchedVariant = useMemo(() => {
+    if (!product.variants || product.variants.length === 0) return null;
+
+
+    return (
+      product.variants.find((v) => {
+        const choices = [[v.option1Name,v.option1Value],[v.option2Name,v.option2Value],[v.option3Name,v.option3Value]];
+        return choices.every(([name, value]) => {
+          if (!name || !value) return true;
+          let selected = selectedOptions[name];
+          if (/scent|fragrance/i.test(name) && selectedScent) selected = selectedScent;
+          if (/jewelry|reveal/i.test(name) && selectedJewelryType) {
+            selected = selectedJewelryType === 'Ring' && selectedRingSize ? 'Ring Size ' + selectedRingSize : selectedJewelryType;
+          }
+          return !selected || value.trim().toLowerCase() === selected.trim().toLowerCase();
+        });
+      }) || product.variants.find(v => v.price === product.price) || product.variants[0]
+    );
+  }, [product.variants, selectedOptions, selectedScent, selectedJewelryType, selectedRingSize]);
+
+  const currentPrice = matchedVariant?.price ?? product.price;
+  const currentCompareAtPrice = matchedVariant?.compareAtPrice ?? product.originalPrice;
+  const currentSku = matchedVariant?.sku ?? product.sku;
+  const isVariantInStock = matchedVariant ? matchedVariant.inStock : product.inStock;
+
   const [isScentDropdownOpen, setIsScentDropdownOpen] = useState(false);
   const [scentSearchQuery, setScentSearchQuery] = useState('');
   const [scentError, setScentError] = useState(false);
@@ -974,6 +973,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
 
     const customizedProduct = {
       ...product,
+      selectedVariantId: matchedVariant?.variantId.startsWith(product.id + "-size-") ? undefined : matchedVariant?.variantId,
       price: currentPrice,
       originalPrice: currentCompareAtPrice || undefined,
       sku: currentSku || undefined,
@@ -1035,6 +1035,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
 
     const customizedProduct = {
       ...product,
+      selectedVariantId: matchedVariant?.variantId.startsWith(product.id + "-size-") ? undefined : matchedVariant?.variantId,
       price: currentPrice,
       originalPrice: currentCompareAtPrice || undefined,
       sku: currentSku || undefined,
