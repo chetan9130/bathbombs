@@ -455,7 +455,7 @@ export const formatDbProduct = (product: any): ProductResponseDTO => {
 
   // Dynamic options from product_options relation
   const options = Array.isArray(product.product_options)
-    ? product.product_options.map((po: any, idx: number) => ({
+    ? [...product.product_options].sort((a,b) => a.id.localeCompare(b.id)).map((po: any, idx: number) => ({
         id: po.id,
         name: po.name,
         position: idx + 1,
@@ -469,9 +469,13 @@ export const formatDbProduct = (product: any): ProductResponseDTO => {
   const variants = Array.isArray(product.product_variants)
     ? product.product_variants.map((v: any) => ({
         variantId: v.id,
+        ...Object.fromEntries(options.slice(0, 3).flatMap((opt: any, i: number) => [
+          ['option' + (i + 1) + 'Name', opt.name],
+          ['option' + (i + 1) + 'Value', v.title?.split(' / ')[i]],
+        ])),
         productId: product.id,
         title: v.title || undefined,
-        price: Number(v.price) === 45.99 ? 44.99 : Number(v.price),
+        price: Number(v.price),
         compareAtPrice: v.compareAtPrice ? Number(v.compareAtPrice) : null,
         sku: v.sku || null,
         stock: v.stock ?? 0,
@@ -611,7 +615,7 @@ export const formatDbProduct = (product: any): ProductResponseDTO => {
       slug: product.slug,
       shortDescription: product.shortDescription,
       description: product.description,
-      price: Number(product.price) === 45.99 ? 44.99 : Number(product.price),
+      price: Number(product.price),
       compareAtPrice: product.compareAtPrice ? Number(product.compareAtPrice) : null,
       imageUrl: product.imageUrl || (images[0] || null),
       images,
@@ -808,7 +812,7 @@ export const listProducts = async (query: ListProductsQueryDTO): Promise<{
       },
     });
 
-    const countKey = query.category ? query.category.trim().toLowerCase() : (query.search || 'all');
+    const countKey = JSON.stringify(where);
     let countPromise: Promise<number>;
     const cachedCount = categoryCountCache.get(countKey);
     if (cachedCount && Date.now() - cachedCount.timestamp < GLOBAL_COUNT_TTL_MS) {
@@ -927,7 +931,7 @@ export const getCollectionWithProducts = async (
 
   const linkWhere: Prisma.product_collectionsWhereInput = {
     collectionId: collection.id,
-    products: { status: { not: 'ARCHIVED' } as any },
+    products: { status: ProductStatus.ACTIVE },
   };
 
   const total = await prisma.product_collections.count({ where: linkWhere });
@@ -938,7 +942,7 @@ export const getCollectionWithProducts = async (
       sort === 'price-asc' ? { price: 'asc' } : sort === 'price-desc' ? { price: 'desc' } : { createdAt: 'desc' };
     dbProducts = await prisma.products.findMany({
       where: {
-        status: { not: 'ARCHIVED' } as any,
+        status: ProductStatus.ACTIVE,
         product_collections: { some: { collectionId: collection.id } },
       },
       orderBy,
@@ -1087,189 +1091,18 @@ export const getProductsBatch = async (ids: string[]): Promise<ProductResponseDT
       });
     }
 
-    const foundMap = new Map<string, ProductResponseDTO>();
     for (const p of dbProducts) {
       const formatted = formatDbProduct(p);
       setCached(productDetailCache, formatted.id, formatted, DETAIL_CACHE_TTL_MS);
       if (formatted.slug) {
         setCached(productDetailCache, formatted.slug, formatted, DETAIL_CACHE_TTL_MS);
       }
-      foundMap.set(formatted.id.toLowerCase(), formatted);
-      if (formatted.slug) {
-        foundMap.set(formatted.slug.toLowerCase(), formatted);
-      }
       results.push(formatted);
     }
 
-    // 3. Fallback catalog for anything still missing
-    const remainingMissing = missingIds.filter(
-      (id) => !foundMap.has(id.toLowerCase())
-    );
-    for (const id of remainingMissing) {
-      const matched = DEFAULT_CATALOG.find(
-        (p) => p.id === id || p.slug.toLowerCase() === id.toLowerCase()
-      );
-      if (matched) {
-        setCached(productDetailCache, id, matched, DETAIL_CACHE_TTL_MS);
-        results.push(matched);
-      } else {
-        const cleanSlug = id.replace(/^(prod[-_])?/, '').toLowerCase();
-        const title = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-        const isCash = cleanSlug.includes('cash');
-        const isBath = cleanSlug.includes('bath') || cleanSlug.includes('bomb');
-        const isWax = cleanSlug.includes('melt') || cleanSlug.includes('wax');
-        const isSoap = cleanSlug.includes('soap');
-        const isSlime = cleanSlug.includes('slime');
-        const isCandy = cleanSlug.includes('candy');
-        const isChoc = cleanSlug.includes('choc');
-        const isCard = cleanSlug.includes('card');
-
-        let cat = 'Candles';
-        let badge = isCash ? 'CASH SURPRISE' : 'JEWELRY CANDLES';
-        let img = '/assets/ilovesurprises/categories/cash_money_candles.jpg';
-        let price = 44.99;
-
-        if (isBath) {
-          cat = 'Bath + Bombs';
-          badge = isCash ? 'CASH BATH BOMB' : 'JEWELRY BATH BOMB';
-          img = '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg';
-          price = 16.99;
-        } else if (isWax) {
-          cat = 'Wax Melts';
-          badge = isCash ? 'CASH WAX MELT' : 'JEWELRY WAX MELT';
-          img = '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg';
-          price = 14.99;
-        } else if (isSoap) {
-          cat = 'Soaps';
-          badge = 'CASH SOAPS';
-          img = '/assets/ilovesurprises/categories/goats_milk_soaps.jpg';
-          price = 15.99;
-        } else if (isCandy) {
-          cat = 'Candy';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY CANDY' : 'CASH CANDY';
-          img = cleanSlug.includes('jewelry') ? '/assets/ilovesurprises/categories/jewelry_candy.jpg' : '/assets/ilovesurprises/categories/cash_candy.jpg';
-          price = 19.99;
-        } else if (isChoc) {
-          cat = 'Chocolates';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY CHOCOLATES' : 'CASH CHOCOLATES';
-          img = '/assets/ilovesurprises/categories/chocolates.jpg';
-          price = 19.99;
-        } else if (isSlime) {
-          cat = 'Slimes';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY SLIMES' : 'CASH SLIMES';
-          img = 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743';
-          price = 19.99;
-        } else if (isCard) {
-          cat = 'Greeting Cards';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY CARDS' : 'CASH CARDS';
-          img = 'https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_JC_d27dd6e1-8437-426c-bcc5-b28da222240b.jpg?v=1666166012';
-          price = 9.99;
-        }
-
-        const synthProduct: ProductResponseDTO = {
-          id,
-          name: title,
-          slug: cleanSlug,
-          price,
-          category: cat,
-          badge,
-          inStock: true,
-          isBestSeller: true,
-          images: [img],
-          description: `Handcrafted ${title} with guaranteed surprise inside.`,
-          surpriseType: isCash ? 'cash' : 'jewelry',
-          surpriseValue: isCash ? 'Real Cash inside up to $2,500' : 'Jewelry inside worth $10 - $7,500',
-          limitedBatchInfo: {
-            badge: 'LIMITED SURPRISE BATCH',
-            urgencyText: 'Ships within 24 hours!',
-            timeLeft: 'Limited Batch',
-          },
-        } as any;
-        setCached(productDetailCache, id, synthProduct, DETAIL_CACHE_TTL_MS);
-        setCached(productDetailCache, cleanSlug, synthProduct, DETAIL_CACHE_TTL_MS);
-        results.push(synthProduct);
-      }
-    }
-  } catch (err: any) {
-    console.warn('DB batch query failed, checking catalog:', err.message);
-    for (const id of missingIds) {
-      const matched = DEFAULT_CATALOG.find(
-        (p) => p.id === id || p.slug.toLowerCase() === id.toLowerCase()
-      );
-      if (matched) {
-        results.push(matched);
-      } else {
-        const cleanSlug = id.replace(/^(prod[-_])?/, '').toLowerCase();
-        const title = cleanSlug.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
-        const isCash = cleanSlug.includes('cash');
-        const isBath = cleanSlug.includes('bath') || cleanSlug.includes('bomb');
-        const isWax = cleanSlug.includes('melt') || cleanSlug.includes('wax');
-        const isSoap = cleanSlug.includes('soap');
-        const isSlime = cleanSlug.includes('slime');
-        const isCandy = cleanSlug.includes('candy');
-        const isChoc = cleanSlug.includes('choc');
-        const isCard = cleanSlug.includes('card');
-
-        let cat = 'Candles';
-        let badge = isCash ? 'CASH SURPRISE' : 'JEWELRY CANDLES';
-        let img = '/assets/ilovesurprises/categories/cash_money_candles.jpg';
-        let price = 44.99;
-
-        if (isBath) {
-          cat = 'Bath + Bombs';
-          badge = isCash ? 'CASH BATH BOMB' : 'JEWELRY BATH BOMB';
-          img = '/assets/ilovesurprises/categories/Heartfelt-Hugs.jpg';
-          price = 16.99;
-        } else if (isWax) {
-          cat = 'Wax Melts';
-          badge = isCash ? 'CASH WAX MELT' : 'JEWELRY WAX MELT';
-          img = '/assets/ilovesurprises/categories/Cat-2_Figurines_JWL_wax_melts.jpg';
-          price = 14.99;
-        } else if (isSoap) {
-          cat = 'Soaps';
-          badge = 'CASH SOAPS';
-          img = '/assets/ilovesurprises/categories/goats_milk_soaps.jpg';
-          price = 15.99;
-        } else if (isCandy) {
-          cat = 'Candy';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY CANDY' : 'CASH CANDY';
-          img = cleanSlug.includes('jewelry') ? '/assets/ilovesurprises/categories/jewelry_candy.jpg' : '/assets/ilovesurprises/categories/cash_candy.jpg';
-          price = 19.99;
-        } else if (isChoc) {
-          cat = 'Chocolates';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY CHOCOLATES' : 'CASH CHOCOLATES';
-          img = '/assets/ilovesurprises/categories/chocolates.jpg';
-          price = 19.99;
-        } else if (isSlime) {
-          cat = 'Slimes';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY SLIMES' : 'CASH SLIMES';
-          img = 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743';
-          price = 19.99;
-        } else if (isCard) {
-          cat = 'Greeting Cards';
-          badge = cleanSlug.includes('jewelry') ? 'JEWELRY CARDS' : 'CASH CARDS';
-          img = 'https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_JC_d27dd6e1-8437-426c-bcc5-b28da222240b.jpg?v=1666166012';
-          price = 9.99;
-        }
-
-        const synthProduct: ProductResponseDTO = {
-          id,
-          name: title,
-          slug: cleanSlug,
-          price,
-          category: cat,
-          badge,
-          inStock: true,
-          isBestSeller: true,
-          images: [img],
-          description: `Handcrafted ${title} with guaranteed surprise inside.`,
-          surpriseType: isCash ? 'cash' : 'jewelry',
-        } as any;
-        results.push(synthProduct);
-      }
-    }
+  } catch {
+    throw Object.assign(new Error('The product catalog is temporarily unavailable.'), { statusCode: 503 });
   }
-
   return results;
 };
 

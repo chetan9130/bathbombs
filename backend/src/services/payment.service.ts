@@ -152,6 +152,9 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
       throw new PaymentError(`'${product.name}' only has ${product.stock} left in stock.`);
     }
     const variant = item.variantId ? variantMap.get(item.variantId) : undefined;
+    if (item.variantId && (!variant || variant.productId !== product.id || !variant.isActive)) {
+      throw new PaymentError('Please select a valid product option.');
+    }
     const effectivePrice = variant && variant.productId === product.id && variant.price != null
       ? variant.price
       : product.price;

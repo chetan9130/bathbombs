@@ -96,7 +96,8 @@ export function mapBackendCartItemToFrontend(
   return {
     id: stableId,
     serverItemId: item.id,
-    product,
+    variantId: item.variantId || undefined,
+    product: { ...product, price: item.unitPrice, selectedVariantId: item.variantId || undefined },
     quantity: item.quantity,
     selectedRingSize,
     selectedJewelryType,
@@ -208,7 +209,7 @@ export const cartService = {
     // Reject an invalid submission before it reaches the server: a product
     // with ring sizes or jewellery types must have one selected, otherwise the
     // cart line would not identify what was actually ordered.
-    if (params.product.ringSizes?.length && !params.selectedRingSize) {
+    if (params.product.ringSizes?.length && (!params.selectedJewelryType || params.selectedJewelryType === 'Ring') && !params.selectedRingSize) {
       throw new Error('Please select a ring size before adding this to your cart.');
     }
     if (params.product.jewelryTypes?.length && !params.selectedJewelryType) {
@@ -225,6 +226,7 @@ export const cartService = {
       params.product.id || params.product.slug,
       params.selectedRingSize ?? '',
       params.selectedJewelryType ?? '',
+      params.product.selectedVariantId ?? '',
       params.selectedScent ?? '',
       params.selectedSize ?? '',
       params.quantity,
@@ -252,6 +254,7 @@ export const cartService = {
   }): Promise<{ items: CartItem[]; subtotal?: number }> {
     try {
       const res = await apiClient.post<any>('/api/cart/items', {
+        variantId: params.product.selectedVariantId,
         productId: params.product.id || params.product.slug,
         quantity: params.quantity,
         selectedRingSize: params.selectedRingSize ? String(params.selectedRingSize) : undefined,
@@ -262,7 +265,7 @@ export const cartService = {
       if (backendCart && Array.isArray(backendCart.items)) {
         const localItems = this.getLocalCart();
         const mappedItems: CartItem[] = backendCart.items.map((bItem) => {
-          if (bItem.productId === params.product.id || bItem.productSlug === params.product.slug) {
+          if ((bItem.productId === params.product.id || bItem.productSlug === params.product.slug) && (bItem.variantId || undefined) === params.product.selectedVariantId) {
             return mapBackendCartItemToFrontend(bItem, params.product, {
               selectedRingSize: params.selectedRingSize,
               selectedJewelryType: params.selectedJewelryType,
@@ -310,6 +313,7 @@ export const cartService = {
     } else {
       current.push({
         id: itemKey,
+        variantId: params.product.selectedVariantId,
         product: params.product,
         quantity: params.quantity,
         selectedRingSize: params.selectedRingSize,
@@ -455,6 +459,7 @@ export const cartService = {
       try {
         for (const item of local) {
           await apiClient.post('/api/cart/items', {
+            variantId: item.variantId,
             productId: item.product.id || item.product.slug,
             quantity: item.quantity,
             selectedRingSize: item.selectedRingSize ? String(item.selectedRingSize) : undefined,

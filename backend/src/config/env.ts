@@ -1,6 +1,9 @@
 import dotenv from 'dotenv';
 
-if (process.env.NODE_ENV !== 'test') dotenv.config();
+if (process.env.NODE_ENV !== 'test') {
+  if (process.env.NODE_ENV !== 'production') dotenv.config({ path: '.env.local' });
+  dotenv.config();
+}
 
 const rawJwtSecret = process.env.JWT_SECRET || '';
 if (

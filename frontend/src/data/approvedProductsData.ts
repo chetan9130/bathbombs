@@ -5841,7 +5841,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "live-laugh-shit-money-funny-candles": {
     "name": "Live. Laugh. Shit. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/32_Mockup_Jewelry_JewelryCandles_5be542b3-eb27-4700-8932-b0af3bd8f9b1.jpg?v=1655821652",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -6741,7 +6741,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-prefer-animals-over-people-money-funny-candles": {
     "name": "I Prefer Animals Over People Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/82_Mockup_Jewelry_JewelryCandles_5a5cfb2c-2991-4cb0-aa76-0ca31fa02cce.jpg?v=1655222794",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -7641,7 +7641,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dad-im-sorry-i-destroyed-moms-vagina-happy-fathers-day-money-funny-candles": {
     "name": "Dad, I'm Sorry I Destroyed Moms Vagina. Happy Fathers Day! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_Jewelry_JewelryCandles_acd65c85-4f2b-46ae-8720-7db42c573387.jpg?v=1654627560",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9441,7 +9441,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "look-at-you-getting-engaged-and-shit-money-funny-candles": {
     "name": "Look at you Getting Engaged and shit  Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/43_Mockup_Jewelry_JewelryCandles_61105543-89e0-4df7-8c16-2230ba15d592.jpg?v=1655821964",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9450,7 +9450,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "look-at-you-becoming-a-mom-and-shit-money-funny-candles": {
     "name": "Look at you  Becoming a Mom and Shit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/34_Mockup_Jewelry_JewelryCandles_87b363cd-8e8e-4f94-822b-518693b39630.jpg?v=1655821732",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9459,7 +9459,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lingerie-time-money-funny-candles": {
     "name": "Lingerie time Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/31_Mockup_Jewelry_JewelryCandles_672aa506-9a24-494b-93e6-347cf42c93c5.jpg?v=1655821532",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9468,7 +9468,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "oh-crap-money-funny-candles": {
     "name": "Oh crap. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/28_Mockup_Jewelry_JewelryCandles_69ff3f73-a63e-4181-8f4f-c4b227ed93b1.jpg?v=1655821396",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9477,7 +9477,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lets-stay-home-and-makeout-money-funny-candles": {
     "name": "Lets stay Home and makeout Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/11_Mockup_Jewelry_JewelryCandles_eb308c8a-f54d-4f29-9374-de4cf7759dfa.jpg?v=1655820806",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9486,7 +9486,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lets-stay-home-and-cuddle-money-funny-candles": {
     "name": "Lets Stay Home and Cuddle Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/8_Mockup_Jewelry_JewelryCandles_4b33acb3-6b1d-4aa1-a5d7-b85685e9d1ba.jpg?v=1655820709",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9495,7 +9495,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lets-get-kinky-money-funny-candles": {
     "name": "Lets get Kinky Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_b7f44844-22f3-4fc4-b1bd-35b788da9760.jpg?v=1655820647",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9504,7 +9504,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lets-cuddle-money-funny-candles": {
     "name": "Let's cuddle Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/5_Mockup_Jewelry_JewelryCandles_49ad6440-e79f-4d66-a300-97d9ca24e1aa.jpg?v=1655820618",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9513,7 +9513,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lesbihonest-i-like-you-money-funny-candles": {
     "name": "Lesbihonest, I Like You Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/97_Mockup_Jewelry_JewelryCandles_c6460ef5-2214-4b32-963e-9454fcc5cf5b.jpg?v=1655820342",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9522,7 +9522,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "knockin-boots-money-funny-candles": {
     "name": "Knockin' Boots Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_Jewelry_JewelryCandles_46605561-f39b-4c6c-9af7-996d5109ecd9.jpg?v=1655820251",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9531,7 +9531,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "kiss-whoever-the-f-ck-you-want-money-funny-candles": {
     "name": "Kiss whoever the F*ck you want Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/93_Mockup_Jewelry_JewelryCandles_760cdaad-8236-4c84-ae3e-3b81fc20595b.jpg?v=1655820224",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9540,7 +9540,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "kawaii-in-the-streets-hentai-in-the-sheets-money-funny-candles": {
     "name": "Kawaii in the streets, hentai in the sheets Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/88_Mockup_Jewelry_JewelryCandles_f1edbeac-12d3-4a84-9c07-8cb5d4ce93c4.jpg?v=1655820059",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9549,7 +9549,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "its-just-water-weight-money-funny-candles": {
     "name": "It's just water weight Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/79_Mockup_Jewelry_JewelryCandles_c52747f7-4d09-46ec-b978-f50dcc55b7a9.jpg?v=1655819747",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9558,7 +9558,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "its-going-to-suck-without-you-money-funny-candles": {
     "name": "It's going to suck without you Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/78_Mockup_Jewelry_JewelryCandles_8d9017f0-94a9-424c-85b5-7d93dcac93a3.jpg?v=1655819711",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9567,7 +9567,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "its-all-fun-and-games-until-a-pube-turnes-grey-money-funny-candles": {
     "name": "It's  all fun and games until a pube turnes grey. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/75_Mockup_Jewelry_JewelryCandles_2901033d-bb8d-4fe7-a426-110bd008ee0f.jpg?v=1655819593",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9576,7 +9576,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "it-takes-one-really-awesome-mom-to-also-be-the-dad-money-funny-candles": {
     "name": "It takes one really awesome mom to also be the dad Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/73_Mockup_Jewelry_JewelryCandles_9adaf469-124f-4996-a042-911549cd3e4c.jpg?v=1655819540",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9585,7 +9585,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "it-takes-one-really-awesome-dad-to-also-be-the-mom-money-funny-candles": {
     "name": "It takes one really awesome dad to also be the mom Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/72_Mockup_Jewelry_JewelryCandles_d175c494-a31c-4eb0-8e46-bbf1f42df697.jpg?v=1655819499",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9594,7 +9594,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "it-is-what-it-is-money-funny-candles": {
     "name": "It is what it is Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/68_Mockup_Jewelry_JewelryCandles_d3b345fd-acf3-46bf-be70-c35f0a49c578.jpg?v=1655819324",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9603,7 +9603,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "in-memory-of-my-social-life-money-funny-candles": {
     "name": "In memory of my social life Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/65_Mockup_Jewelry_JewelryCandles_40a98637-4eb9-494a-98c6-26dad47a1677.jpg?v=1655819226",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9612,7 +9612,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "if-youre-homophobic-get-the-f-ck-out-of-my-house-money-funny-candles": {
     "name": "If You're Homophobic get the f*ck out of my house Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/62_Mockup_Jewelry_JewelryCandles_5ad9c65c-e9d3-4f4b-aa68-bc8dabc08fd6.jpg?v=1655819134",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9621,7 +9621,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "if-you-love-someone-let-them-go-with-these-gas-prices-how-far-they-will-go-money-funny-candles": {
     "name": "If You Love Someone, let them go! With these gas prices how far they will go? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/58_Mockup_Jewelry_JewelryCandles_ff34d4e8-3af2-4cc3-821f-b5dfde15dd88.jpg?v=1655818604",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9630,7 +9630,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "if-at-first-you-dont-succeed-try-again-love-your-second-born-money-funny-candles": {
     "name": "If at first you don't succeed try again. - Love, Your Second Born Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/54_Mockup_Jewelry_JewelryCandles_e851adce-1fb6-434e-9583-1d759974cd53.jpg?v=1655818462",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9639,7 +9639,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-surrounded-by-idiots-money-funny-candles": {
     "name": "I'm Surrounded by idiots Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/50_Mockup_Jewelry_JewelryCandles_d63374f8-d6ad-4559-9c52-e99f1b404d79.jpg?v=1655818282",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9648,7 +9648,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-sorry-about-your-break-up-money-funny-candles": {
     "name": "I'm Sorry About your Break-up. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/47_Mockup_Jewelry_JewelryCandles_ca23b798-6872-4be9-9e9f-2c8a91319267.jpg?v=1655818182",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9657,7 +9657,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-so-happy-you-exits-money-funny-candles": {
     "name": "I'm so Happy You Exits. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/45_Mockup_Jewelry_JewelryCandles_5d35ffd8-7031-49e8-8372-3979e263327b.jpg?v=1655818119",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9666,7 +9666,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-really-f-cking-sorry-money-funny-candles": {
     "name": "I'm Really F*cking Sorry. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/42_Mockup_Jewelry_JewelryCandles_825510fd-1626-4651-89a2-80d134306d48.jpg?v=1655818024",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9675,7 +9675,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-not-skinny-im-slim-thick-money-funny-candles": {
     "name": "I'm not Skinny, I'm Slim Thick Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/41_Mockup_Jewelry_JewelryCandles_9e68a1d3-4fc4-4187-b7c2-e23a6c2eadd8.jpg?v=1655817998",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9684,7 +9684,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-not-skinny-im-skinny-fat-money-funny-candles": {
     "name": "I'm not Skinny, I'm Skinny Fat Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/40_Mockup_Jewelry_JewelryCandles_5c69d014-2ca4-45f0-8497-dc5aa221465c.jpg?v=1655817939",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9693,7 +9693,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-not-needy-im-wanty-money-funny-candles": {
     "name": "I'm not Needy, I'm Wanty Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/38_Mockup_Jewelry_JewelryCandles_9f78714e-4ce1-42c7-a9fe-a72af6cce980.jpg?v=1655817880",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9702,7 +9702,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-not-mean-im-just-hungry-money-funny-candles": {
     "name": "I'm not Mean, I'm Just hungry Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/37_Mockup_Jewelry_JewelryCandles_4f14aeae-52f6-4c9e-b00f-ab9a6150b8e7.jpg?v=1655817852",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9711,7 +9711,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-not-fat-im-fluffly-money-funny-candles": {
     "name": "I'm not Fat, I'm fluffly Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/35_Mockup_Jewelry_JewelryCandles_2a96d532-d196-43fe-a10f-0598d1e0a875.jpg?v=1655817791",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9720,7 +9720,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-not-fat-im-big-boned-money-funny-candles": {
     "name": "I'm not Fat, I'm Big Boned Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/34_Mockup_Jewelry_JewelryCandles_8359e06a-dd20-41b8-8d6e-7cc754e8662a.jpg?v=1655817696",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9729,7 +9729,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-just-here-for-the-sex-money-funny-candles": {
     "name": "I'm Just Here For the sex Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/29_Mockup_Jewelry_JewelryCandles_7f9efa21-5774-4408-ab9a-7633b2e06243.jpg?v=1655817540",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9738,7 +9738,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-going-to-shamrock-your-world-money-funny-candles": {
     "name": "I'm Going to Shamrock Your World! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/28_Mockup_Jewelry_JewelryCandles_76e0bd8e-5649-4cc9-b3be-9ee71c593fa0.jpg?v=1655817508",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9747,7 +9747,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "im-a-sucker-for-you-money-funny-candles": {
     "name": "I'm a sucker For You! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/23_Mockup_Jewelry_JewelryCandles_5e8d3923-d8ab-4557-aa49-9945af7cfe11.jpg?v=1655817157",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9756,7 +9756,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "id-shave-my-legs-for-you-money-funny-candles": {
     "name": "I'd Shave My Legs For You Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/20_Mockup_Jewelry_JewelryCandles_6966703d-7e51-4b42-9ea4-e2c31e8212f3.jpg?v=1655817071",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9765,7 +9765,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "id-shave-my-armpits-for-you-money-funny-candles": {
     "name": "I'd Shave My Armpits For You Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/19_Mockup_Jewelry_JewelryCandles_589cf841-815e-4360-a7c3-f7fda4e51bf5.jpg?v=1655817046",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9774,7 +9774,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "id-love-to-get-lucky-with-you-money-funny-candles": {
     "name": "I'd Love to get lucky with You! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/16_Mockup_Jewelry_JewelryCandles_e2f3bcff-20e3-44ea-8222-25e55bebec3d.jpg?v=1655816966",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9783,7 +9783,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "id-do-butt-stuff-with-you-money-funny-candles": {
     "name": "I'd do Butt Stuff with You Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/14_Mockup_Jewelry_JewelryCandles_3acc3b4b-3609-46dd-97d2-6c97f0da4005.jpg?v=1655816915",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9792,7 +9792,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "id-agree-with-you-but-then-wed-both-be-wrong-money-funny-candles": {
     "name": "I'd Agree with you but then We'd both be Wrong Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/13_Mockup_Jewelry_JewelryCandles_5675835c-e789-4d9a-a103-106a52c8dd6f.jpg?v=1655816880",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9801,7 +9801,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-would-like-it-better-if-we-slept-together-money-funny-candles": {
     "name": "I Would like it better, if we slept together Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/11_Mockup_Jewelry_JewelryCandles_f1d5d2ef-ceaa-4e08-8e6c-10a62a30ffae.jpg?v=1655816822",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9810,7 +9810,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-would-have-paid-full-price-for-this-gift-but-i-had-to-buy-gas-money-funny-candles": {
     "name": "I Would have paid full Price for this Gift, But I Had to Buy Gas Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/9_Mockup_Jewelry_JewelryCandles_ebc410ef-c514-460c-98ca-07e1893c15a5.jpg?v=1655816239",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9819,7 +9819,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-work-hard-so-i-can-feed-my-gas-tank-money-funny-candles": {
     "name": "I Work Hard So I Can Feed My Gas Tank Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_c35556c1-d5db-4f5e-96ea-7894c703b2b7.jpg?v=1655807908",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9828,7 +9828,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-wish-you-well-in-hell-money-funny-candles": {
     "name": "I Wish You Well… IN HELL! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/5_Mockup_Jewelry_JewelryCandles_b481a12e-3d60-4d27-9b83-b65f15ebd518.jpg?v=1655807878",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9837,7 +9837,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-wish-i-could-but-i-dont-want-to-money-funny-candles": {
     "name": "I Wish I Could But I Don't Want to Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/3_Mockup_Jewelry_JewelryCandles_41f19410-0ce0-4897-afba-ee9f8c7e2302.jpg?v=1655807822",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9846,7 +9846,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-wish-i-could-take-your-pain-and-give-it-to-someone-we-both-really-hate-money-funny-candles": {
     "name": "I Wish I Could take your Pain and Give it to someone We both really Hate Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/2_Mockup_Jewelry_JewelryCandles_23d164e2-dbf8-44ed-8dfe-caf90b1a0e8d.jpg?v=1655807792",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9855,7 +9855,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-wanna-hear-you-moan-money-funny-candles": {
     "name": "I Wanna Hear You Moan Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/96_Mockup_Jewelry_JewelryCandles_84373851-905e-4a52-9238-c22ff72ec656.jpg?v=1655223209",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9864,7 +9864,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-thinks-youre-a-b-tch-but-mom-said-i-had-to-get-you-a-gift-money-funny-candles": {
     "name": "I Thinks You're a B*tch… But Mom Said I Had to Get You a Gift Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/92_Mockup_Jewelry_JewelryCandles_88fa2d9f-a5bb-4ac0-9338-62583ff4efda.jpg?v=1655223080",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9873,7 +9873,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-really-fucked-up-please-forgive-me-money-funny-candles": {
     "name": "I Really Fucked up! Please Forgive Me Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/88_Mockup_Jewelry_JewelryCandles_8a51a562-6d41-422d-b0ad-ba201dc073fa.jpg?v=1655222964",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9882,7 +9882,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-only-like-you-because-you-have-a-dog-money-funny-candles": {
     "name": "I Only Like You Because You Have a Dog. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/81_Mockup_Jewelry_JewelryCandles_cddec67d-c70e-4c12-a62e-65987ce52f94.jpg?v=1655222767",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9891,7 +9891,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-only-like-you-because-you-have-a-cat-money-funny-candles": {
     "name": "I Only Like You Because You Have a Cat. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/80_Mockup_Jewelry_JewelryCandles_64a5a1c5-eb8a-4f0a-8fb9-a2bbb0181f12.jpg?v=1655222739",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9900,7 +9900,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-need-a-gas-daddy-its-like-a-sugar-daddy-but-he-pays-for-my-gas-money-funny-candles-1": {
     "name": "I Need a Gas Daddy. It's Like a Sugar Daddy But he pays for my Gas Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/78_Mockup_Jewelry_JewelryCandles_69c4d3ab-eee5-40bf-95f9-08aa06ec7654.jpg?v=1655222690",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9909,7 +9909,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-miss-your-ugly-face-money-funny-candles": {
     "name": "I Miss Your Ugly Face Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/76_Mockup_Jewelry_JewelryCandles_85e1c0d8-0e29-434c-ab3b-6f916e5f09dd.jpg?v=1655222615",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9918,7 +9918,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-miss-your-pretty-smile-money-funny-candles": {
     "name": "I Miss Your Pretty Smile Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/75_Mockup_Jewelry_JewelryCandles_f0b535c6-fef9-4b19-8ab2-a2d831138571.jpg?v=1655222589",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9927,7 +9927,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-miss-your-pretty-face-money-funny-candles": {
     "name": "I Miss Your Pretty Face Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/74_Mockup_Jewelry_JewelryCandles_6fbafaa3-ac3b-4846-b32c-d96bb325d16c.jpg?v=1655222562",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9936,7 +9936,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-miss-your-face-money-funny-candles": {
     "name": "I Miss Your Face Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/73_Mockup_Jewelry_JewelryCandles_b06da54a-ee91-47bc-9882-840ad67d88be.jpg?v=1655222537",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9945,7 +9945,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-miss-you-bitch-money-funny-candles": {
     "name": "I Miss You Bitch Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/72_Mockup_Jewelry_JewelryCandles_7aeeb7dc-25cc-4b83-8680-9f1e200f7c0f.jpg?v=1655222505",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9954,7 +9954,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-may-not-be-mrs-right-but-ill-f-ck-you-till-he-shows-up-money-funny-candles": {
     "name": "I May Not Be Mrs. Right, But I'll F*ck You Till He Shows up Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/71_Mockup_Jewelry_JewelryCandles_9972e08f-6a7a-4e2a-95dd-dfaeb01edaf2.jpg?v=1655222461",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9963,7 +9963,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-may-not-be-mr-right-but-ill-f-ck-you-till-he-shows-up-money-funny-candles": {
     "name": "I May Not Be Mr. Right, But I'll F*ck You Till He Shows up Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/70_Mockup_Jewelry_JewelryCandles_f34482e1-4ad2-4679-b039-a468f0a4cf01.jpg?v=1655222426",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9972,7 +9972,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-those-mom-skills-are-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But Those Mom Skills are  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/67_Mockup_Jewelry_JewelryCandles_3c676754-a522-4fa7-8bc9-979f1dfc160c.jpg?v=1655222320",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9981,7 +9981,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-those-dad-skills-are-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But Those Dad Skills are  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/66_Mockup_Jewelry_JewelryCandles_0330fce9-dbf8-4e5a-a698-e731742defb0.jpg?v=1655222282",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9990,7 +9990,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-those-lips-are-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But Those Lips  are  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/64_Mockup_Jewelry_JewelryCandles_054220b0-f402-45c9-a02c-7b4bc87a76f0.jpg?v=1655222224",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -9999,7 +9999,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-those-lags-are-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But Those Lags  are  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/63_Mockup_Jewelry_JewelryCandles_80edcc84-a6b6-4629-81c0-c3cb8d327597.jpg?v=1655222198",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10008,7 +10008,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-those-kisses-are-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But Those Kisses  are  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/62_Mockup_Jewelry_JewelryCandles_69093f76-a54c-4e51-8574-6f605d8b7aa3.jpg?v=1655222165",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10017,7 +10017,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-those-b-bs-are-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But Those B**bs are  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/61_Mockup_Jewelry_JewelryCandles_32dc1a34-976a-4880-a5ee-006c5a2ab7ef.jpg?v=1655222134",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10026,7 +10026,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-personality-but-that-smile-is-a-huge-bonus-money-funny-candles": {
     "name": "I Love Your Personality But That Smile is  A huge Bonus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/60_Mockup_Jewelry_JewelryCandles_7f876ad5-6187-4449-907d-7d1d94adf808.jpg?v=1655222045",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10035,7 +10035,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-massive-heart-money-funny-candles": {
     "name": "I Love Your Massive… Heart Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/57_Mockup_Jewelry_JewelryCandles_06921bac-29f6-4616-a4e5-07f704c7e305.jpg?v=1655221964",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10044,7 +10044,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-dad-body-money-funny-candles": {
     "name": "I Love Your Dad Body Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/56_Mockup_Jewelry_JewelryCandles_7301db4e-4c12-40f5-8282-ad112d6a99eb.jpg?v=1655221929",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10053,7 +10053,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-body-money-funny-candles": {
     "name": "I Love Your Body Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/55_Mockup_Jewelry_JewelryCandles_d8b11f20-482f-498d-be08-21d25defdd1f.jpg?v=1655221906",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10062,7 +10062,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-your-big-money-funny-candles": {
     "name": "I Love Your Big Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/53_Mockup_Jewelry_JewelryCandles_9e11ea8d-a3a9-48c1-bd53-ceccea9931e5.jpg?v=1655221855",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10071,7 +10071,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-you-with-all-my-boobs-i-would-say-my-boobs-are-money-funny-candles": {
     "name": "I Love You With All My Boobs. I Would  Say My Boobs Are Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/52_Mockup_Jewelry_JewelryCandles_6a526810-2401-454c-aa5a-794ab9d7b566.jpg?v=1655221792",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10080,7 +10080,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-you-dad-money-funny-candles": {
     "name": "I Love You Dad Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/43_Mockup_Jewelry_JewelryCandles_af8d0e7d-800f-4d8f-bb60-bf01d68ba14c.jpg?v=1655221116",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10089,7 +10089,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-you-big-bootie-cutie-money-funny-candles": {
     "name": "I Love You Big Bootie Cutie Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/42_Mockup_Jewelry_JewelryCandles_5f7a2bc0-de99-4268-ad4d-2d5204abc5b3.jpg?v=1655221081",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10098,7 +10098,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-my-sexy-felon-money-funny-candles": {
     "name": "I Love My Sexy Felon Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/39_Mockup_Jewelry_JewelryCandles_07e140fc-d8a6-47a1-b0d1-8e5ded0528e3.jpg?v=1655220995",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10107,7 +10107,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-love-hot-moms-money-funny-candles": {
     "name": "I Love Hot Moms Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/38_Mockup_Jewelry_JewelryCandles_de386f19-8095-4c5c-b055-7d699eae6d8c.jpg?v=1655220957",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10116,7 +10116,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-your-butt-money-funny-candles": {
     "name": "I Like Your Butt Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/35_Mockup_Jewelry_JewelryCandles_4090a144-37ad-4628-9784-037a53f233f9.jpg?v=1655220888",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10125,7 +10125,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-your-booty-money-funny-candles": {
     "name": "I Like Your Booty Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/34_Mockup_Jewelry_JewelryCandles_2963ad2f-1a9b-489e-9394-25f3ddabddb7.jpg?v=1655220853",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10134,7 +10134,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-your-beard-can-i-sit-on-it-money-funny-candles": {
     "name": "I Like Your Beard, Can I Sit On It? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/33_Mockup_Jewelry_JewelryCandles_db76d627-3af2-47f7-a1a9-ec850ca94c51.jpg?v=1655220827",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10143,7 +10143,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-you-more-then-coffee-money-funny-candles": {
     "name": "I like you more then Coffee Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/32_Mockup_Jewelry_JewelryCandles_ea1e4c69-53fc-4f8a-924a-70f2d051d65a.jpg?v=1655220804",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10152,7 +10152,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-you-more-then-chocolate-money-funny-candles-1": {
     "name": "I like you more then Chocolate Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/31_Mockup_Jewelry_JewelryCandles_42344ece-106b-4160-88bd-1d2556b5e845.jpg?v=1655220780",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10161,7 +10161,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-it-in-the-booty-money-funny-candles": {
     "name": "I Like it... in the Booty Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/30_Mockup_Jewelry_JewelryCandles_1cedc296-14fc-4076-bfe1-1361b9c4eb09.jpg?v=1655220750",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10170,7 +10170,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-it-in-the-butt-money-funny-candles": {
     "name": "I Like it... in the Butt Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/29_Mockup_Jewelry_JewelryCandles_35594b55-3079-47c5-a415-3816a151cff2.jpg?v=1655220710",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10179,7 +10179,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-it-in-the-ass-money-funny-candles": {
     "name": "I Like it in… The Ass Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/27_Mockup_Jewelry_JewelryCandles_a6d3e7c3-6d1f-4c97-b2a9-cd3a8e6c9172.jpg?v=1655220566",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10188,7 +10188,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-like-it-doggy-style-money-funny-candles": {
     "name": "I Like it Doggy Style Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_20107d8b-f5ea-486d-be3b-2f823d28803b.jpg?v=1655220535",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10197,7 +10197,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-know-how-much-you-hate-birthdaysat-least-you-dont-have-that-many-left-money-funny-candles": {
     "name": "I Know How Much You Hate Birthdays(At Least You Don't Have That Many Left) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/24_Mockup_Jewelry_JewelryCandles_62843edb-1875-4db5-b482-c33e52e7d893.jpg?v=1655220488",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10206,7 +10206,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-knew-you-were-the-one-the-day-we-met-money-funny-candles": {
     "name": "I knew You Were The One The day We Met Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/23_Mockup_Jewelry_JewelryCandles_e6bb854d-9aa8-4132-b9b6-412cf5fca1c6.jpg?v=1655220422",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10215,7 +10215,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-knew-i-loved-you-the-day-i-met-you-money-funny-candles-1": {
     "name": "I Knew I Loved You The Day I Met You Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/22_Mockup_Jewelry_JewelryCandles_f8627709-b43d-46e1-9ab1-bf5e782ae54c.jpg?v=1655220396",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10224,7 +10224,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-just-want-to-be-happy-and-naked-money-funny-candles": {
     "name": "I Just Want To Be Happy (And Naked) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/21_Mockup_Jewelry_JewelryCandles_f4277574-240b-4f7b-a640-2cb7a9b93105.jpg?v=1655220363",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10233,7 +10233,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-just-want-to-be-a-stay-at-home-cat-mom-money-funny-candles": {
     "name": "I Just Want To Be a Stay at Home Cat Mom Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/20_Mockup_Jewelry_JewelryCandles_cc4fac57-ffb7-4ab2-992e-adb3fe4672b2.jpg?v=1655220324",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10242,7 +10242,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-vaccinated-money-funny-candles": {
     "name": "I Identify As a Vaccinated Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/18_Mockup_Jewelry_JewelryCandles_b7f05098-ffdb-49ae-91da-a17c81cc8b2c.jpg?v=1655220271",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10251,7 +10251,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-ultra-straight-money-funny-candles": {
     "name": "I Identify As a Ultra Straight Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/17_Mockup_Jewelry_JewelryCandles_28ff2ace-eebd-4842-806b-1647fb208730.jpg?v=1655220251",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10260,7 +10260,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-ultra-rich-money-funny-candles": {
     "name": "I Identify As a Ultra Rich Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/16_Mockup_Jewelry_JewelryCandles_a44f883a-c8ea-4ddf-a3d6-f4916f7aba62.jpg?v=1655220222",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10269,7 +10269,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-ultra-mega-money-funny-candles": {
     "name": "I Identify As a Ultra Mega Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/15_Mockup_Jewelry_JewelryCandles_4049aab8-0be3-427b-bbd3-5ff86673fa20.jpg?v=1655220180",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10278,7 +10278,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-trans-money-funny-candles": {
     "name": "I Identify As a Trans Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/14_Mockup_Jewelry_JewelryCandles_ff640fc1-3a5c-4751-a16a-125fd9edfe33.jpg?v=1655220155",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10287,7 +10287,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-tired-money-funny-candles": {
     "name": "I Identify As a Tired Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/13_Mockup_Jewelry_JewelryCandles_364627b7-9a94-411f-afc5-a6b5cd2df6ac.jpg?v=1655220129",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10296,7 +10296,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-straight-money-funny-candles": {
     "name": "I Identify As a Straight Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/12_Mockup_Jewelry_JewelryCandles_2daa0f19-42e6-46e2-bcef-4b1a36723cbf.jpg?v=1655220104",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10305,7 +10305,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-queer-money-funny-candles": {
     "name": "I Identify As a Queer Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/9_Mockup_Jewelry_JewelryCandles_a83b2dab-c430-42c7-978d-1c9859b4a020.jpg?v=1655220024",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10314,7 +10314,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-pure-blood-money-funny-candles": {
     "name": "I Identify As a Pure Blood Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/8_Mockup_Jewelry_JewelryCandles_c1d205b4-d1b7-42f0-a8a6-ecf04b29516b.jpg?v=1655219993",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10323,7 +10323,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-non-vaccinated-money-funny-candles": {
     "name": "I Identify As a Non-Vaccinated Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/7_Mockup_Jewelry_JewelryCandles_9fce8998-feba-446c-b2a4-9cbfdaf6612d.jpg?v=1655219969",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10332,7 +10332,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-non-bidenary-money-funny-candles": {
     "name": "I Identify As a Non-Bidenary Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_48b37471-b6d2-40c6-a7ba-94294bf34484.jpg?v=1655219944",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10341,7 +10341,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-me-money-funny-candles": {
     "name": "I Identify As a ME Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/5_Mockup_Jewelry_JewelryCandles_6cb6ec04-885d-4789-8cf9-ac0e828cf4f6.jpg?v=1655219915",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10350,7 +10350,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-lesbian-money-funny-candles": {
     "name": "I Identify As a Lesbian Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/4_Mockup_Jewelry_JewelryCandles_f98ab44b-e124-4d00-a227-0e4546afff36.jpg?v=1655219897",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10359,7 +10359,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-guy-money-funny-candles": {
     "name": "I Identify As a GUY Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/3_Mockup_Jewelry_JewelryCandles_647e5246-cf3d-412e-a87e-100015d4c091.jpg?v=1655219866",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10368,7 +10368,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-fringe-minority-money-funny-candles": {
     "name": "I Identify As a Fringe Minority Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/2_Mockup_Jewelry_JewelryCandles_f0583f56-5807-498b-aa3c-397126ff052b.jpg?v=1655219837",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10377,7 +10377,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-emo-sexual-money-funny-candles": {
     "name": "I Identify As a Emo-Sexual Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_Jewelry_JewelryCandles_b1402624-c40d-46d8-82df-cd102c5792aa.jpg?v=1655219801",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10386,7 +10386,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-bi-money-funny-candles": {
     "name": "I Identify As a BI Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/100_Mockup_Jewelry_JewelryCandles_7c70da40-f321-47df-8d84-3eb5b428f556.jpg?v=1655219769",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10395,7 +10395,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-asshole-money-funny-candles": {
     "name": "I Identify As a Asshole Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/99_Mockup_Jewelry_JewelryCandles_10bd4bf4-fae9-498b-b9fa-d2067a5a0c9a.jpg?v=1655219742",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10404,7 +10404,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-american-money-funny-candles": {
     "name": "I Identify As a American Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/98_Mockup_Jewelry_JewelryCandles_7f07dbbe-7882-4c47-b824-a41a8e52001f.jpg?v=1655219719",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10413,7 +10413,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-taco-lover-money-funny-candles": {
     "name": "I Identify As a Taco Lover Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/96_Mockup_Jewelry_JewelryCandles_4fafffdf-48a0-49fe-818b-f9643c320daa.jpg?v=1655219652",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10422,7 +10422,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-taco-money-funny-candles": {
     "name": "I Identify As a Taco Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/95_Mockup_Jewelry_JewelryCandles_115cb66a-b4b3-4631-9bc3-31ecaa0a97c5.jpg?v=1655219628",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10431,7 +10431,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-problem-money-funny-candles": {
     "name": "I Identify As a Problem Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_Jewelry_JewelryCandles_c56945fd-e8f1-45db-860e-9ad06a33a889.jpg?v=1655219603",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10440,7 +10440,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-princess-money-funny-candles": {
     "name": "I Identify As a Princess Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/93_Mockup_Jewelry_JewelryCandles_8049a4a6-2bec-4bac-a502-6ef7efebf7d9.jpg?v=1655219577",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10449,7 +10449,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-patriot-money-funny-candles": {
     "name": "I Identify As a Patriot Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/91_Mockup_Jewelry_JewelryCandles_a81495b9-f336-43ca-b4d7-1b1648ba3525.jpg?v=1655219502",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10458,7 +10458,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-human-being-money-funny-candles": {
     "name": "I Identify As a Human Being Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/90_Mockup_Jewelry_JewelryCandles_e5c590a8-ab54-4e58-9359-406d802d11af.jpg?v=1655219449",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10467,7 +10467,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-good-mom-money-funny-candles": {
     "name": "I Identify As a Good Mom Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/87_Mockup_Jewelry_JewelryCandles_5563f5ea-c0a9-434a-a72e-df62cf17eb02.jpg?v=1655219279",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10476,7 +10476,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-good-daughter-money-funny-candles": {
     "name": "I Identify As a Good Daughter Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/85_Mockup_Jewelry_JewelryCandles_7b24eca3-75a7-4804-be47-a00745d9c908.jpg?v=1655219225",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10485,7 +10485,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-good-dad-money-funny-candles": {
     "name": "I Identify As a Good Dad Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/84_Mockup_Jewelry_JewelryCandles_ad1d5c63-7ff3-4714-9cf3-c131210e1610.jpg?v=1655219200",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10494,7 +10494,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-dog-lover-money-funny-candles": {
     "name": "I Identify As a Dog Lover Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/83_Mockup_Jewelry_JewelryCandles_a100bf9b-2b38-4a99-a1e4-6237f80ddcc5.jpg?v=1655219175",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10503,7 +10503,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-cat-lover-money-funny-candles": {
     "name": "I Identify As a Cat Lover Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/82_Mockup_Jewelry_JewelryCandles_78bfdcb5-40a2-4ee1-8082-1724993eb1f3.jpg?v=1655219147",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10512,7 +10512,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-canadian-trucker-money-funny-candles": {
     "name": "I Identify As a Canadian Trucker Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/81_Mockup_Jewelry_JewelryCandles_4cd308a2-052a-4997-8fb9-215187005889.jpg?v=1655219117",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10521,7 +10521,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-identify-as-a-bad-b-tch-money-funny-candles": {
     "name": "I Identify As a Bad B*tch Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/78_Mockup_Jewelry_JewelryCandles_b3fa8da4-39ee-4ff5-8875-35516f59946c.jpg?v=1655219028",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10530,7 +10530,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hope-your-vagina-feels-better-soon-money-funny-candles": {
     "name": "I Hope Your Vagina Feels Better Soon. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/76_Mockup_Jewelry_JewelryCandles_a42f715a-28fb-4e3b-b877-4024a0435a95.jpg?v=1655218974",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10539,7 +10539,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hope-your-birthday-isnt-as-bad-as-your-driving-skill-money-funny-candles": {
     "name": "I Hope Your Birthday isn't as Bad as your Driving Skill Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/74_Mockup_Jewelry_JewelryCandles_8ba626af-0dd5-468a-875e-e7ffa400f300.jpg?v=1655218917",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10548,7 +10548,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hope-your-birthday-isnt-as-bad-as-your-cooking-money-funny-candles": {
     "name": "I Hope Your Birthday isn't as Bad as your Cooking Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/73_Mockup_Jewelry_JewelryCandles_d16d9298-1a87-436f-8ed3-87e266c3d51f.jpg?v=1655218886",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10557,7 +10557,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hope-your-birthday-is-as-prefect-as-your-instagram-money-funny-candles": {
     "name": "I Hope Your Birthday is as Prefect as Your Instagram Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/72_Mockup_Jewelry_JewelryCandles_761ff0fa-2946-4135-99a5-88bf744f4488.jpg?v=1655218854",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10566,7 +10566,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hope-this-smells-better-than-the-shit-i-put-you-through-money-funny-candles": {
     "name": "I Hope this Smells Better Than The Shit I Put You Through Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/69_Mockup_Jewelry_JewelryCandles_07af7826-2001-44c8-b8f3-72b1636aa123.jpg?v=1655218771",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10575,7 +10575,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hope-this-big-wick-compensates-for-our-long-distance-relationship-money-funny-candles": {
     "name": "I Hope this Big Wick Compensates For Our Long Distance Relationship Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/68_Mockup_Jewelry_JewelryCandles_b4b3c02f-c353-4a11-8c1d-b0197b9da642.jpg?v=1655218746",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10584,7 +10584,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hid-your-present-in-my-vag-money-funny-candles": {
     "name": "I Hid Your Present In My Vag Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/66_Mockup_Jewelry_JewelryCandles_12b7d38d-7f81-4620-9507-8f8c32221f17.jpg?v=1655218697",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10593,7 +10593,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-have-20-gallons-of-gas-looking-to-swap-for-4-bedroom-house-with-a-pool-money-funny-candles": {
     "name": "I have 20 Gallons of Gas, Looking To Swap For 4 Bedroom House With a Pool Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/65_Mockup_Jewelry_JewelryCandles_13a59e96-7cbd-49ac-9c2c-fabb8e3805f6.jpg?v=1655218669",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10602,7 +10602,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-hate-everyone-except-us-money-funny-candles": {
     "name": "I hate Everyone Except us Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/64_Mockup_Jewelry_JewelryCandles_e9c6fa8c-bf7e-4a56-8051-fa015c19857b.jpg?v=1655218646",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10611,7 +10611,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-got-it-from-my-mama-money-funny-candles": {
     "name": "I Got it From My Mama Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/60_Mockup_Jewelry_JewelryCandles_3f44414d-4d0c-4bea-aff9-5aed93a596ae.jpg?v=1655218570",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10620,7 +10620,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-go-down-like-guinness-smooth-and-easy-money-funny-candles": {
     "name": "I Go Down Like Guinness - Smooth and Easy Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/59_Mockup_Jewelry_JewelryCandles_3ec7c136-a380-43bd-a377-b0758f84e094.jpg?v=1655218535",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10629,7 +10629,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-eat-meat-but-i-identify-as-a-vegan-money-funny-candles": {
     "name": "I Eat Meat But I Identify as a vegan Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/55_Mockup_Jewelry_JewelryCandles_c9939d54-d8c2-411b-8806-dadd1155a338.jpg?v=1655217375",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10638,7 +10638,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-eat-kitty-cat-money-funny-candles": {
     "name": "I Eat Kitty Cat Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/54_Mockup_Jewelry_JewelryCandles_cc00d90b-e808-44bf-a239-4f7fe51f3a63.jpg?v=1655217354",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10647,7 +10647,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-dont-need-luck-i-have-you-money-funny-candles": {
     "name": "I don't need Luck, I have You Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/51_Mockup_Jewelry_JewelryCandles_5d26979f-cfb6-40e4-94e2-96b18c813954.jpg?v=1655217264",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10656,7 +10656,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-dont-have-exes-i-have-examples-of-what-not-to-do-again-money-funny-candles": {
     "name": "I don't have exes.. I have examples of what not to do again Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/49_Mockup_Jewelry_JewelryCandles_28f3c9c5-6f36-490d-b4cb-b05ada21b9d9.jpg?v=1655217207",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10665,7 +10665,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-do-money-funny-candles": {
     "name": "I do Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/47_Mockup_Jewelry_JewelryCandles_2908c030-e325-4dd7-b8e5-b526d2705ae3.jpg?v=1655217156",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10674,7 +10674,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-cant-wait-to-poop-in-your-new-toilet-money-funny-candles": {
     "name": "I cant wait to poop in your new toilet Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/46_Mockup_Jewelry_JewelryCandles_b0809112-4967-4918-b6be-71c5edacd620.jpg?v=1655217133",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10683,7 +10683,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-cant-wait-to-do-a-bunch-of-dumb-shit-with-you-money-funny-candles": {
     "name": "I can't wait to do a bunch of dumb shit with you Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/44_Mockup_Jewelry_JewelryCandles_b41b9e86-1528-491f-9272-087130b22827.jpg?v=1655217064",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10692,7 +10692,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-cant-talk-right-now-im-doing-hot-girl-shit-money-funny-candles": {
     "name": "I Can't Talk Right Now I'm Doing Hot Girl shit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/42_Mockup_Jewelry_JewelryCandles_242374ac-d283-47f2-913b-f147dfd7f9e3.jpg?v=1655215732",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10701,7 +10701,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-cant-talk-right-now-im-doing-hot-boy-shit-money-funny-candles": {
     "name": "I Can't Talk Right Now I'm Doing Hot Boy shit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/41_Mockup_Jewelry_JewelryCandles_f1ff16ca-73fa-43eb-8955-cc712ab646a5.jpg?v=1655215687",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10710,7 +10710,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-cant-even-money-funny-candles": {
     "name": "I Can't Even Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/40_Mockup_Jewelry_JewelryCandles_21968bae-e921-4314-b989-2ce83c96249f.jpg?v=1655215645",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10719,7 +10719,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-cant-adult-today-money-funny-candles": {
     "name": "I Can't Adult Today Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/38_Mockup_Jewelry_JewelryCandles_7de6ea28-925a-4964-9cb2-b4ded3aaa064.jpg?v=1655215585",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10728,7 +10728,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-can-and-i-will-money-funny-candles": {
     "name": "I Can and I Will Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/37_Mockup_Jewelry_JewelryCandles_dcb0106a-9d72-4d46-b6b8-1b031be0d15c.jpg?v=1655215557",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10737,7 +10737,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-bought-this-gift-with-your-money-money-funny-candles": {
     "name": "I bought this gift with your money Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/35_Mockup_Jewelry_JewelryCandles_7d8982ae-a8dd-4ae9-926d-3184525c5f08.jpg?v=1655215480",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10746,7 +10746,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-asked-alexa-hoe-old-you-are-she-just-laughed-money-funny-candles": {
     "name": "I Asked alexa hoe old you are, She just laughed. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/34_Mockup_Jewelry_JewelryCandles_19354933-63e6-4e0d-b861-972ced342ee8.jpg?v=1655215356",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10755,7 +10755,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-am-the-m-o-b-mother-of-the-bride-money-funny-candles": {
     "name": "I am the M.O.B.(mother of the bride) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/32_Mockup_Jewelry_JewelryCandles_4cd9d519-ff35-4a91-899b-2630e4fdbe55.jpg?v=1655215272",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10764,7 +10764,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "i-am-not-a-smart-man-but-i-know-what-love-is-money-funny-candles": {
     "name": "I am not a Smart Man. But I Know What love is. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/31_Mockup_Jewelry_JewelryCandles_78537484-a586-486d-b4fd-174f0978d90c.jpg?v=1655215239",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10773,7 +10773,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "husband-because-badass-miracle-worker-isnt-an-official-job-title-money-funny-candles": {
     "name": "Husband, because badass miracle worker isn't an official job title Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/29_Mockup_Jewelry_JewelryCandles_e1c6f124-15af-414a-8c84-0de098594466.jpg?v=1655215172",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10782,7 +10782,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "how-strong-cancer-survivor-strong-money-funny-candles": {
     "name": "How Strong? Cancer Survivor Strong Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/27_Mockup_Jewelry_JewelryCandles_93ccb7e2-48db-48e4-970e-40b63502bc6d.jpg?v=1655215115",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10791,7 +10791,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hot-girl-summer-money-funny-candles-1": {
     "name": "Hot Girl Summer Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_f66d1e1c-ecac-4596-85ae-bde570a1d3f8.jpg?v=1655215085",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10800,7 +10800,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hot-girl-shit-money-funny-candles": {
     "name": "Hot Girl Shit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/24_Mockup_Jewelry_JewelryCandles_e6946bc7-3cf5-4a64-8677-ffd132ed5c34.jpg?v=1655215028",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10809,7 +10809,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hot-boy-summer-money-funny-candles-1": {
     "name": "Hot Boy Summer Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/23_Mockup_Jewelry_JewelryCandles_71da5a9c-37cf-400a-ab42-2d9e3bfeea9b.jpg?v=1655215001",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10818,7 +10818,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hot-boy-summer-money-funny-candles": {
     "name": "Hot Boy Summer Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/22_Mockup_Jewelry_JewelryCandles_ab5f986b-7125-46da-b183-9248e03a0cc6.jpg?v=1655214975",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10827,7 +10827,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hope-your-birthday-is-magical-af-money-funny-candles": {
     "name": "Hope Your Birthday is Magical AF Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/19_Mockup_Jewelry_JewelryCandles_ad368ed2-8935-4a14-8276-0edad60eb3bf.jpg?v=1655214826",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10836,7 +10836,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hope-your-birthday-is-as-magical-as-my-vagina-money-funny-candles": {
     "name": "Hope Your Birthday is as magical as my vagina Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/17_Mockup_Jewelry_JewelryCandles_5e575d57-9992-46ed-b2c1-d232875d3fa7.jpg?v=1655214672",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10845,7 +10845,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "hope-your-birthday-is-as-magical-as-my-penis-money-funny-candles": {
     "name": "Hope Your Birthday is as magical as my Penis Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/16_Mockup_Jewelry_JewelryCandles_bee4ec59-ca5d-45c2-888b-4d4a8abb8645.jpg?v=1655214622",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10854,7 +10854,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "home-is-where-my-plants-die-money-funny-candles": {
     "name": "Home is Where My Plants Die Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/13_Mockup_Jewelry_JewelryCandles_cd488572-e0e1-437d-9f00-0d4a4c7fbea2.jpg?v=1655214492",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10863,7 +10863,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "holy-shit-youre-old-money-funny-candles": {
     "name": "Holy Shit You're OLD Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_d890281b-e831-4ed2-80fd-917c9f0dfcbb.jpg?v=1655214215",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10872,7 +10872,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "holy-shit-youre-old-happy-birthday-money-funny-candles": {
     "name": "Holy Shit You're OLD! Happy Birthday Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/7_Mockup_Jewelry_JewelryCandles_6c513268-e10b-4460-a274-3ab05d16fc6a.jpg?v=1655214128",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10881,7 +10881,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "ho-ho-ho-pour-the-merlot-money-funny-candles": {
     "name": "HO HO HO Pour The Merlot Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/3_Mockup_Jewelry_JewelryCandles_0298b1f9-6507-46df-8204-14ef157aa64d.jpg?v=1655213959",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10890,7 +10890,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "having-me-as-a-son-is-really-the-only-gift-you-need-money-funny-candles": {
     "name": "Having Me as a Son is Really The Only Gift You Need Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/100_Mockup_Jewelry_JewelryCandles_a8b82e33-9953-4973-9f1b-9bff48a1248c.jpg?v=1655213847",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10899,7 +10899,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "having-me-as-a-daughter-is-really-the-only-gift-you-need-money-funny-candles": {
     "name": "Having Me as a Daughter is Really The Only Gift You Need Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/97_Mockup_Jewelry_JewelryCandles_fa573f01-b85d-4515-9c88-2b6748d784f3.jpg?v=1655213755",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10908,7 +10908,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "having-me-as-a-brother-is-really-the-only-gift-you-need-money-funny-candles": {
     "name": "Having Me as a Brother is Really The Only Gift You Need Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/95_Mockup_Jewelry_JewelryCandles_c7e5b6ab-1308-4542-bb52-26983fb2bd23.jpg?v=1655213682",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10917,7 +10917,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "have-i-told-you-lately-that-im-vegan-money-funny-candles": {
     "name": "Have I told You Lately That I'm Vegan Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_Jewelry_JewelryCandles_d24af608-e544-4b4f-ae53-a6473b7fe6d4.jpg?v=1655213628",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10926,7 +10926,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-new-home-hope-your-neighbors-arent-asshole-money-funny-candles": {
     "name": "happy new home Hope Your Neighbors aren't Asshole Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/92_Mockup_Jewelry_JewelryCandles_04711890-4d22-4a3c-b692-22556d7e2425.jpg?v=1655213563",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10935,7 +10935,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-new-home-hope-your-neighbors-arent-dick-money-funny-candles": {
     "name": "happy new home Hope Your Neighbors aren't Dick Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/91_Mockup_Jewelry_JewelryCandles_7a2ebeb4-cf41-42f8-95dc-588f0b4525af.jpg?v=1655213537",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10944,7 +10944,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-gluten-free-birthday-money-funny-candles": {
     "name": "Happy Gluten Free Birthday Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/88_Mockup_Jewelry_JewelryCandles_aa52162a-9c04-4467-a20d-e7ccd7362554.jpg?v=1655213441",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10953,7 +10953,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-f-cking-birthday-dude-money-funny-candles": {
     "name": "Happy F*cking Birthday Dude Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/85_Mockup_Jewelry_JewelryCandles_44368e39-bb77-412f-b354-64c9669dd4e1.jpg?v=1655213321",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10962,7 +10962,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-drunk-lets-get-birthday-money-funny-candles": {
     "name": "Happy Drunk, Let's Get Birthday! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/82_Mockup_Jewelry_JewelryCandles_86f1394d-9b81-41bf-9d46-10a8be0de903.jpg?v=1655213239",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10971,7 +10971,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-slutface-money-funny-candles": {
     "name": "Happy Birthday! Slutface Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/80_Mockup_Jewelry_JewelryCandles_d055d274-e0d6-4b0a-a6eb-1fce3a04eef7.jpg?v=1655213178",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10980,7 +10980,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-you-now-have-to-get-a-colonoscopy-money-funny-candles": {
     "name": "Happy Birthday! You Now Have To Get a Colonoscopy!  Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/79_Mockup_Jewelry_JewelryCandles_75b6636b-c092-4375-8890-eb2323c0e6e6.jpg?v=1655213148",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10989,7 +10989,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-soon-youll-be-trapping-on-your-own-bills-money-funny-candles": {
     "name": "Happy Birthday! Soon You'll Be Trapping on Your Own Bills. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/78_Mockup_Jewelry_JewelryCandles_f6b71914-0727-47b7-927c-32b3255cc8f8.jpg?v=1655213117",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -10998,7 +10998,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-you-wanker-money-funny-candles": {
     "name": "Happy Birthday You Wanker! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/75_Mockup_Jewelry_JewelryCandles_f1844116-b9c0-4e23-8b20-2d59bad71bb9.jpg?v=1655213033",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11007,7 +11007,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-you-great-big-weirdo-money-funny-candles": {
     "name": "Happy Birthday  You Great Big Weirdo Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/74_Mockup_Jewelry_JewelryCandles_98ae1228-1c39-40e3-a180-fc6f1ba966c4.jpg?v=1655213004",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11016,7 +11016,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-you-and-your-sexy-beard-money-funny-candles": {
     "name": "Happy Birthday To You and Your Sexy Beard. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/72_Mockup_Jewelry_JewelryCandles_b60641c5-06ba-46ce-bbe1-2f5d21f0c2aa.jpg?v=1655212918",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11025,7 +11025,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-my-favorite-virgo-money-funny-candles": {
     "name": "Happy Birthday To My Favorite Virgo Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/71_Mockup_Jewelry_JewelryCandles_c5ca94bc-2920-4551-bcbe-948972c86286.jpg?v=1655212889",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11034,7 +11034,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-my-favorite-taurus-money-funny-candles": {
     "name": "Happy Birthday To My Favorite Taurus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/70_Mockup_Jewelry_JewelryCandles_11ca1884-c937-43ef-9c12-59c0ccd1661d.jpg?v=1655212862",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11043,7 +11043,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-my-favorite-leo-money-funny-candles": {
     "name": "Happy Birthday To My Favorite Leo Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/64_Mockup_Jewelry_JewelryCandles_21becb13-7973-4651-a91a-4c760f3fa2ce.jpg?v=1655212649",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11052,7 +11052,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-my-favorite-gemini-money-funny-candles": {
     "name": "Happy Birthday To My Favorite Gemini Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/63_Mockup_Jewelry_JewelryCandles_cf4f9148-5d70-4dbf-a69c-d1dc65e26e8d.jpg?v=1655212580",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11061,7 +11061,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-my-favorite-capricorn-money-funny-candles": {
     "name": "Happy Birthday TO My Favorite Capricorn Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/62_Mockup_Jewelry_JewelryCandles_15ac963c-2b1d-4f51-b756-295f3f3203e8.jpg?v=1655212545",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11070,7 +11070,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-my-favorite-arise-money-funny-candles": {
     "name": "Happy Birthday To My Favorite Arise Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/60_Mockup_Jewelry_JewelryCandles_28bbe2ea-d795-48d3-9548-13e73dd57be2.jpg?v=1655212472",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11079,7 +11079,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-my-favorite-aquarius-money-funny-candles": {
     "name": "Happy Birthday My Favorite Aquarius Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/59_Mockup_Jewelry_JewelryCandles_357408de-5b81-493a-bcc6-50791e3cd956.jpg?v=1655212444",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11088,7 +11088,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-to-baldilocks-and-the-three-hairs-money-funny-candles": {
     "name": "Happy Birthday to Baldilocks and The Three Hairs Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/58_Mockup_Jewelry_JewelryCandles_0d649b51-b584-433a-8253-832cbfa22688.jpg?v=1655212420",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11097,7 +11097,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-tiktok-queen-money-funny-candles": {
     "name": "Happy Birthday Tiktok Queen Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/56_Mockup_Jewelry_JewelryCandles_17bbd410-88e3-4865-85d1-7bc588afd680.jpg?v=1655212065",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11106,7 +11106,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-tiktok-king-money-funny-candles": {
     "name": "Happy Birthday Tiktok King Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/55_Mockup_Jewelry_JewelryCandles_ae6c10d2-c9de-4da4-9a6c-e74b7f390001.jpg?v=1655212043",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11115,7 +11115,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-psycho-money-funny-candles": {
     "name": "Happy Birthday PSYCHO Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/53_Mockup_Jewelry_JewelryCandles_800f935e-c569-475b-a1c7-a6d88d1316b0.jpg?v=1655211947",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11124,7 +11124,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-grey-pubes-money-funny-candles": {
     "name": "Happy Birthday Grey Pubes! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/52_Mockup_Jewelry_JewelryCandles_66153ba6-1eb6-4fb1-835d-ebd7456038e0.jpg?v=1655211917",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11133,7 +11133,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-baldy-money-funny-candles": {
     "name": "Happy Birthday baldy! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/49_Mockup_Jewelry_JewelryCandles_71cf9d88-aa04-4b4f-91a1-906b82c2c6c0.jpg?v=1655211737",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11151,7 +11151,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happiness-is-the-smell-of-fresh-baked-bread-money-funny-candles": {
     "name": "Happiness is the Smell of Fresh Baked Bread Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/46_Mockup_Jewelry_JewelryCandles_4752bd96-4ef4-4906-8b8b-0d86394dead9.jpg?v=1655211649",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11160,7 +11160,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "guys-are-like-roses-watch-out-for-the-pricks-money-funny-candles": {
     "name": "Guys are like Roses, Watch Out For The Pricks Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/43_Mockup_Jewelry_JewelryCandles_da21814f-f178-4687-a9fc-b4257838494d.jpg?v=1655211568",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11169,7 +11169,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "gotta-lick-it-before-you-stick-it-money-funny-candles": {
     "name": "Gotta lick it Before You Stick it Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/39_Mockup_Jewelry_JewelryCandles_825e47db-48dd-4eef-bae2-6bdf53738129.jpg?v=1655211450",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11178,7 +11178,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "good-morning-handsome-money-funny-candles": {
     "name": "Good Morning handsome Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/35_Mockup_Jewelry_JewelryCandles_29aa0f81-8eac-44a9-baa7-795c73ea6cca.jpg?v=1655211323",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11187,7 +11187,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "good-mom-says-bad-words-money-funny-candles": {
     "name": "Good Mom Says Bad Words Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/33_Mockup_Jewelry_JewelryCandles_891d14a5-edca-4d6e-ac17-16a2e6d3f02d.jpg?v=1655211265",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11196,7 +11196,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "good-luck-to-your-next-victim-money-funny-candles": {
     "name": "good luck to your next victim Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/32_Mockup_Jewelry_JewelryCandles_d3b2fb54-547c-45d0-9594-c2bd5cbffd32.jpg?v=1655211236",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11205,7 +11205,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "good-luck-to-your-next-spouse-money-funny-candles": {
     "name": "good luck to your next spouse Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/31_Mockup_Jewelry_JewelryCandles_7337ab01-ce13-40fa-8c10-8411967d099c.jpg?v=1655211205",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11214,7 +11214,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "good-luck-finding-neighbors-cooler-then-us-money-funny-candles": {
     "name": "Good Luck Finding Neighbors cooler then us Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/30_Mockup_Jewelry_JewelryCandles_2cdde71f-922b-4789-ac0b-03f365891768.jpg?v=1655211174",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11223,7 +11223,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "good-dads-say-bad-words-money-funny-candles": {
     "name": "Good Dads say Bad Words Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/29_Mockup_Jewelry_JewelryCandles_c99a74db-8a10-408b-a751-d23c2d0e3ce8.jpg?v=1655211147",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11232,7 +11232,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "going-to-starbucks-do-you-want-anything-money-funny-candles": {
     "name": "Going To Starbucks, Do You Want Anything? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/28_Mockup_Jewelry_JewelryCandles_d5fc98d8-325f-4b90-bb8e-c8b1e5bd8c2e.jpg?v=1655211117",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11241,7 +11241,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "going-to-dunkin-do-you-want-anything-money-funny-candles": {
     "name": "Going To Dunkin, Do You Want Anything? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/27_Mockup_Jewelry_JewelryCandles_490d2b36-60b7-44fb-aef3-7782f9c94b70.jpg?v=1655211067",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11250,7 +11250,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "girl-you-need-to-calm-the-f-down-money-funny-candles": {
     "name": "Girl, You Need To Calm The F Down Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/21_Mockup_Jewelry_JewelryCandles_8cc2d4c6-8abd-4a8e-a151-fe807e38ba0d.jpg?v=1655210867",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11259,7 +11259,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "girl-build-your-own-empire-money-funny-candles": {
     "name": "Girl Build Your Own Empire! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/20_Mockup_Jewelry_JewelryCandles_da8175e3-bfbb-4a7c-b185-23d2ffd9f55b.jpg?v=1655210838",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11268,7 +11268,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "girl-power-money-funny-candles": {
     "name": "girl Power Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/19_Mockup_Jewelry_JewelryCandles_d369bdb0-9abd-4bb6-b62d-3636be86c2aa.jpg?v=1655210814",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11277,7 +11277,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "girl-bye-money-funny-candles": {
     "name": "girl Bye Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/18_Mockup_Jewelry_JewelryCandles_41df16da-92ac-41f4-84c1-96d8e99b3663.jpg?v=1655210729",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11286,7 +11286,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "girl-boss-money-funny-candles": {
     "name": "girl Boss Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/17_Mockup_Jewelry_JewelryCandles_dd5964e3-073c-48fe-9fb0-0b7884e55f41.jpg?v=1655210700",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11295,7 +11295,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "get-shit-done-money-funny-candles": {
     "name": "Get Shit Done Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/15_Mockup_Jewelry_JewelryCandles_fd54ac3f-26de-40a5-bb77-d986cf81a7ed.jpg?v=1655210623",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11304,7 +11304,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "get-out-of-my-dreams-and-into-my-vagina-money-funny-candles": {
     "name": "Get Out of My Dreams, and into my vagina Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/14_Mockup_Jewelry_JewelryCandles_ad6459d4-b585-4978-9b03-3f7b73ab1943.jpg?v=1655210592",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11313,7 +11313,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "get-off-tiktok-its-your-birthday-money-funny-candles": {
     "name": "Get Off Tiktok! It's Your birthday! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/13_Mockup_Jewelry_JewelryCandles_016a29f5-447b-4d62-b8e6-61414eed8fd6.jpg?v=1655210563",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11322,7 +11322,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "get-naked-i-have-a-plan-money-funny-candles": {
     "name": "Get Naked, I have a Plan Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/12_Mockup_Jewelry_JewelryCandles_7794b166-1f04-4497-9e77-366314e7c3db.jpg?v=1655210529",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11331,7 +11331,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "get-naked-please-money-funny-candles": {
     "name": "Get Naked Please Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/11_Mockup_Jewelry_JewelryCandles_efd094f1-6174-4767-8af9-cdf69d540c27.jpg?v=1655210505",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11340,7 +11340,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "get-me-drunk-and-enjoy-the-show-money-funny-candles": {
     "name": "Get Me Drunk and Enjoy the Show Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_81ba7e8d-f80b-4709-9ee9-816e4369d62b.jpg?v=1655210470",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11349,7 +11349,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "gay-afand-proud-of-it-money-funny-candles": {
     "name": "Gay AF(and Proud of it) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/7_Mockup_Jewelry_JewelryCandles_0c23c715-c12f-4992-a963-79c082adaec2.jpg?v=1655210382",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11358,7 +11358,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "gas-prices-got-me-jealous-of-the-amish-money-funny-candles": {
     "name": "Gas Prices Got Me Jealous of The Amish Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_fdb40b19-94b9-4467-9e78-f2e854953532.jpg?v=1655210359",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11367,7 +11367,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "gas-prices-so-high-right-now-if-you-miss-an-exit-you-have-to-back-it-up-money-funny-candles": {
     "name": "Gas Prices so High Right Now, If You Miss an Exit You have to back it up Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/4_Mockup_Jewelry_JewelryCandles_39ccc14d-b1a9-45ff-b4b5-914237805cee.jpg?v=1655210311",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11376,7 +11376,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "gas-prices-are-rising-faster-then-dick-money-funny-candles": {
     "name": "Gas Prices are Rising Faster Then Dick Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/3_Mockup_Jewelry_JewelryCandles_61ae3982-f78d-42c1-bc1b-64ce982fcb37.jpg?v=1655210283",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11394,7 +11394,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-tea-and-jesus-money-funny-candles": {
     "name": "Fueled By Tea and Jesus Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/96_Mockup_Jewelry_JewelryCandles_a07ea781-d075-4fd3-abe3-d05a82638882.jpg?v=1654635252",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11403,7 +11403,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-sarcasm-and-pretty-thoughts-money-funny-candles": {
     "name": "Fueled By Sarcasm and Pretty Thoughts Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/95_Mockup_Jewelry_JewelryCandles_7d207921-dac9-4f04-aa39-bd2abb0fb03b.jpg?v=1654635219",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11412,7 +11412,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-old-school-rap-and-coffee-money-funny-candles": {
     "name": "Fueled By Old School Rap and Coffee Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_Jewelry_JewelryCandles_90812867-3440-4d10-be2e-e088948ed15c.jpg?v=1654635188",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11421,7 +11421,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-old-school-rap-and-caffeine-money-funny-candles": {
     "name": "Fueled By Old School Rap and Caffeine Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/93_Mockup_Jewelry_JewelryCandles_d6f1c298-88f4-4f0c-8cec-ba17a44145a3.jpg?v=1654635157",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11430,7 +11430,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-mitochondria-and-coffee-money-funny-candles": {
     "name": "Fueled By Mitochondria and Coffee Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/92_Mockup_Jewelry_JewelryCandles_6989fa99-e5f4-488e-adcb-71146a831df0.jpg?v=1654635131",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11439,7 +11439,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-mitochondria-and-caffeine-money-funny-candles": {
     "name": "Fueled By Mitochondria and Caffeine Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/91_Mockup_Jewelry_JewelryCandles_02e47fa1-9730-49b1-b336-f923a83a532f.jpg?v=1654635107",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11448,7 +11448,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-jesus-and-diet-coke-money-funny-candles": {
     "name": "Fueled By Jesus and Diet Coke Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/90_Mockup_Jewelry_JewelryCandles_54ff77cf-4ae9-4b29-a983-3bebdef5aa24.jpg?v=1654635080",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11457,7 +11457,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-jesus-and-coffee-money-funny-candles": {
     "name": "Fueled By Jesus and Coffee Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/89_Mockup_Jewelry_JewelryCandles_5b15694b-08bf-4ba3-87e5-eaf96233b779.jpg?v=1654635049",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11466,7 +11466,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-iced-coffee-money-funny-candles": {
     "name": "Fueled By Iced  Coffee Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/87_Mockup_Jewelry_JewelryCandles_6352ecd0-5e0d-4fe3-a5e9-783f2b7d4d52.jpg?v=1654634996",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11475,7 +11475,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-haters-and-caffeine-money-funny-candles": {
     "name": "Fueled By Haters and Caffeine  Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/85_Mockup_Jewelry_JewelryCandles_422a3bf4-ad06-4593-b5c0-cd1209492134.jpg?v=1654634765",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11484,7 +11484,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-haters-money-funny-candles": {
     "name": "Fueled By Haters Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/84_Mockup_Jewelry_JewelryCandles_6bf8bfc8-d4db-45fe-a0fc-57c0d2af0b54.jpg?v=1654634714",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11493,7 +11493,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-coffee-and-feminist-rage-money-funny-candles": {
     "name": "Fueled By Coffee and Feminist Rage Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/78_Mockup_Jewelry_JewelryCandles_f7f161b3-95f9-4b78-b7b7-6a6e0df82cd5.jpg?v=1654633932",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11502,7 +11502,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-coffee-and-chaos-money-funny-candles": {
     "name": "Fueled By Coffee and Chaos Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/76_Mockup_Jewelry_JewelryCandles_b909926a-d551-4c72-80ac-43fcaf7d2dc0.jpg?v=1654633718",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11511,7 +11511,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-caffeine-and-feminist-rage-money-funny-candles": {
     "name": "Fueled By Caffeine and Feminist Rage Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/74_Mockup_Jewelry_JewelryCandles_7a2e7d6d-3bba-4964-b178-764ccfec8d77.jpg?v=1654633453",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11520,7 +11520,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-caffeine-and-country-music-money-funny-candles": {
     "name": "Fueled By Caffeine and Country Music Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/73_Mockup_Jewelry_JewelryCandles_9b4c3085-ba9c-4ac3-bc20-fd2d4f4b8fdb.jpg?v=1654633381",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11529,7 +11529,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fueled-by-caffeine-money-funny-candles": {
     "name": "Fueled By Caffeine Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/71_Mockup_Jewelry_JewelryCandles_8e99bcf0-02a3-4082-9a3c-43163570ea1c.jpg?v=1654633269",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11538,7 +11538,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "friday-is-my-second-favorite-f-word-money-funny-candles": {
     "name": "Friday IS My Second Favorite F-word Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/68_Mockup_Jewelry_JewelryCandles_afdee58d-4639-4263-9d10-5b30ecd3fffd.jpg?v=1654633137",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11547,7 +11547,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "forever-on-the-naughty-list-money-funny-candles": {
     "name": "Forever On The Naughty List Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/67_Mockup_Jewelry_JewelryCandles_22f29a00-632b-496c-b383-b90c10094217.jpg?v=1654633111",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11556,7 +11556,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "follow-your-damn-dreams-money-funny-candles": {
     "name": "Follow Your Damn Dreams Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/66_Mockup_Jewelry_JewelryCandles_a332cca8-9a9a-4fa8-a999-8908aed738a3.jpg?v=1654632987",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11565,7 +11565,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "felons-need-a-love-too-money-funny-candles": {
     "name": "Felon's Need a Love Too Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/65_Mockup_Jewelry_JewelryCandles_33aba248-2533-440d-ae03-91b6913ddcae.jpg?v=1654632806",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11574,7 +11574,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "felons-need-a-job-too-money-funny-candles": {
     "name": "Felon's Need a Job Too Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/64_Mockup_Jewelry_JewelryCandles_9a6ea734-8e84-45da-8786-5b49a5d18520.jpg?v=1654632774",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11583,7 +11583,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "feel-better-money-funny-candles": {
     "name": "Feel Better Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/63_Mockup_Jewelry_JewelryCandles_c0be6117-8d29-4ca9-a818-1a82bb578bc9.jpg?v=1654632694",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11592,7 +11592,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fat-af-and-proud-of-it-money-funny-candles": {
     "name": "Fat AF (And Proud of It) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/62_Mockup_Jewelry_JewelryCandles_f3dafb8e-cbf7-432a-badc-da123b750be1.jpg?v=1654632651",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11601,7 +11601,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fancy-a-f-ck-money-funny-candles": {
     "name": "Fancy a F*ck? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/60_Mockup_Jewelry_JewelryCandles_1a585443-6e09-4230-8037-07b6f59faf23.jpg?v=1654632578",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11610,7 +11610,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fall-is-my-favorite-f-word-money-funny-candles": {
     "name": "Fall Is My Favorite F-word Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/59_Mockup_Jewelry_JewelryCandles_1bc163fd-97c5-4eb5-9c51-c674d17e59b3.jpg?v=1654632404",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11619,7 +11619,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fake-it-till-you-make-it-money-funny-candles": {
     "name": "Fake IT Till You make it Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/58_Mockup_Jewelry_JewelryCandles_94b65bb5-628b-4413-bb2f-d73fd24ffda9.jpg?v=1654632373",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11628,7 +11628,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-racism-money-funny-candles": {
     "name": "F*ck Racism Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/55_Mockup_Jewelry_JewelryCandles_0e7c6d45-b288-46ef-9cf3-7e17d0a3f598.jpg?v=1654632177",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11637,7 +11637,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-ptsd-money-funny-candles": {
     "name": "F*ck PTSD! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/54_Mockup_Jewelry_JewelryCandles_983790ee-38a3-42ba-8094-3392cd1e0f37.jpg?v=1654632132",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11646,7 +11646,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-mondays-money-funny-candles": {
     "name": "F*ck Mondays Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/53_Mockup_Jewelry_JewelryCandles_cfae9473-bcbe-4279-83f2-b27f4b364fab.jpg?v=1654632053",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11655,7 +11655,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-inflation-money-funny-candles": {
     "name": "F*ck Inflation Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/50_Mockup_Jewelry_JewelryCandles_18e19d64-cb1d-4e6e-8d56-ed6d46d3f092.jpg?v=1654631908",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11664,7 +11664,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-i-tottaly-forgot-your-birthday-happy-belated-birthday-money-funny-candles": {
     "name": "F*ck I Tottaly Forgot Your Birthday! Happy Belated Birthday! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/49_Mockup_Jewelry_JewelryCandles_40a8f6b2-1122-42d2-b15b-c4cef5fe950f.jpg?v=1654631856",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11673,7 +11673,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-getting-old-money-funny-candles": {
     "name": "F*ck Getting Old! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/48_Mockup_Jewelry_JewelryCandles_58163941-c3b7-42bf-871f-987fcf417720.jpg?v=1654631822",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11682,7 +11682,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-diabetes-money-funny-candles": {
     "name": "F*ck Diabetes! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/47_Mockup_Jewelry_JewelryCandles_ecf2a0d4-a00c-4adf-b29b-65e8a27c6b8f.jpg?v=1654631765",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11691,7 +11691,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-anxiety-money-funny-candles": {
     "name": "F*ck Anxiety! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/44_Mockup_Jewelry_JewelryCandles_dc64903e-7cbe-4a27-9f92-711ac286a751.jpg?v=1654631613",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11700,7 +11700,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "f-ck-aging-money-funny-candles": {
     "name": "F*ck Aging! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/43_Mockup_Jewelry_JewelryCandles_d2d7eeb9-092c-4a85-9116-d18ed9ce05b3.jpg?v=1654631550",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11709,7 +11709,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "every-brunette-needs-a-blonde-best-friend-money-funny-candles": {
     "name": "Every Brunette Needs a Blonde Best Friend Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/40_Mockup_Jewelry_JewelryCandles_e57a0f27-6a34-4b94-b4b4-99948803461b.jpg?v=1654631285",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11718,7 +11718,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "every-blonde-needs-a-brunette-best-friend-money-funny-candles": {
     "name": "Every Blonde Needs a Brunette Best Friend Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/38_Mockup_Jewelry_JewelryCandles_37fc05db-0868-4847-9d62-35d21d18e3e9.jpg?v=1654631236",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11727,7 +11727,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "employee-of-the-month-money-funny-candles": {
     "name": "Employee  Of The Month Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/37_Mockup_Jewelry_JewelryCandles_d8f40af4-e356-4b94-acce-0514667edc1d.jpg?v=1654631101",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11736,7 +11736,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "eat-some-cake-its-somedays-birthday-somewhere-money-funny-candles": {
     "name": "Eat Some Cake. It's Someday's Birthday Somewhere. Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/34_Mockup_Jewelry_JewelryCandles_88d49199-dfe1-4d65-8bbe-14946feebd05.jpg?v=1654630971",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11745,7 +11745,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "east-my-peach-butty-money-funny-candles": {
     "name": "East My Peach Butty Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/33_Mockup_Jewelry_JewelryCandles_f498ff93-71b3-448f-92f8-b45c3d5c8762.jpg?v=1654630884",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11754,7 +11754,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "due-to-unfortunate-circumstances-i-no-longer-give-shit-money-funny-candles": {
     "name": "Due  To Unfortunate Circumstances, I no Longer Give Shit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/32_Mockup_Jewelry_JewelryCandles_17fa2407-cd97-4282-aaf3-814b00b14bd3.jpg?v=1654630778",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11763,7 +11763,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dont-forget-to-blow-me-money-funny-candles": {
     "name": "Don't Forget To Blow Me Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/27_Mockup_Jewelry_JewelryCandles_86d61f51-f484-4f7b-bc4b-c0f494abe780.jpg?v=1654630225",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11772,7 +11772,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dont-f-ck-with-me-money-funny-candles": {
     "name": "Don't F*ck With Me Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_c3816753-78df-4b9d-a63a-7ed09b42cbe6.jpg?v=1654630191",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11781,7 +11781,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dont-do-math-in-our-bathroom-money-funny-candles": {
     "name": "Don't Do Math In Our Bathroom Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/25_Mockup_Jewelry_JewelryCandles_9c3ed52b-cf24-42c6-803d-aeccdf99ab0d.jpg?v=1654630154",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11790,7 +11790,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dont-do-dumb-shit-money-funny-candles": {
     "name": "Don't Do Dumb Shit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/24_Mockup_Jewelry_JewelryCandles_a6e423c7-7924-4ecc-8dc9-ebcf9294f8b9.jpg?v=1654630005",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11799,7 +11799,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dont-do-drugs-in-our-bathrooms-money-funny-candles": {
     "name": "Don't Do Drugs in our Bathrooms Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/23_Mockup_Jewelry_JewelryCandles_9468c275-db2f-4890-9a9d-38d6fc4e3e06.jpg?v=1654629815",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11808,7 +11808,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dont-be-afraid-to-shake-that-butty-and-misbehave-money-funny-candles": {
     "name": "Don't be afraid to shake that butty and misbehave Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/22_Mockup_Jewelry_JewelryCandles_67709c8a-9965-44d2-8bb4-78a1635a72c7.jpg?v=1654629776",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11817,7 +11817,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "doctor-because-badass-miracle-worker-isnt-an-official-job-title-money-funny-candles": {
     "name": "Doctor, Because Badass Miracle Worker isn't an Official Job Title Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/15_Mockup_Jewelry_JewelryCandles_9126d39a-b61a-4656-87f5-ee1c12b8dcda.jpg?v=1654629490",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11826,7 +11826,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "do-not-disturb-money-funny-candles": {
     "name": "Do Not Disturb Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/14_Mockup_Jewelry_JewelryCandles_4253059c-5674-40de-a222-2b463d016f92.jpg?v=1654629458",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11835,7 +11835,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "do-me-dirty-big-daddy-money-funny-candles": {
     "name": "Do Me Dirty Big Daddy Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/13_Mockup_Jewelry_JewelryCandles_558c8507-e07e-496c-af67-0d11b34e56c7.jpg?v=1654629425",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11853,7 +11853,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "ditched-the-boyfriend-kept-the-hoodie-money-funny-candles": {
     "name": "Ditched  The Boyfriend, Kept The Hoodie Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_19fe5b68-fc19-4826-b5ed-7d94ac0f486e.jpg?v=1654629324",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11862,7 +11862,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "ditch-the-roses-i-need-gas-money-money-funny-candles": {
     "name": "Ditch The Roses I need Gas Money Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/9_Mockup_Jewelry_JewelryCandles_bc1468a3-2374-4aed-9f43-ddaaa983dcc2.jpg?v=1654629274",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11871,7 +11871,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dis-donut-aint-glazing-itself-money-funny-candles": {
     "name": "Dis Donut Ain't Glazing Itself Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/8_Mockup_Jewelry_JewelryCandles_281f0aa1-5b58-4a6b-bb9a-c655cca3d9f2.jpg?v=1654629244",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11880,7 +11880,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dilf-club-money-funny-candles": {
     "name": "DILF Club Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/7_Mockup_Jewelry_JewelryCandles_6778671d-ddd7-4dc2-a18b-38cae69d2486.jpg?v=1654629214",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11889,7 +11889,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "different-afand-proud-of-it-money-funny-candles": {
     "name": "Different AF(And Proud Of It) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/5_Mockup_Jewelry_JewelryCandles_f73a009d-1b5a-4191-bc4c-649ee7fd1b84.jpg?v=1654629158",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11898,7 +11898,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "did-you-drink-your-water-today-money-funny-candles": {
     "name": "Did You Drink Your Water Today? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/4_Mockup_Jewelry_JewelryCandles_4b4d6d61-d112-441e-b940-0ed31b39d399.jpg?v=1654629118",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11907,7 +11907,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dear-santa-define-naughty-money-funny-candles": {
     "name": "Dear Santa, Define Naughty Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/2_Mockup_Jewelry_JewelryCandles_865ced5b-95d2-48c2-a912-944e5a58ea59.jpg?v=1654628313",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11916,7 +11916,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dead-inside-but-the-gas-tanks-full-money-funny-candles": {
     "name": "Dead Inside, But The Gas Tanks Full Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/100_Mockup_Jewelry_JewelryCandles_cf65fadb-3d0a-4e1c-bbb1-b9c0c4146f65.jpg?v=1654627882",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11925,7 +11925,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "date-night-money-funny-candles": {
     "name": "Date Night Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/99_Mockup_Jewelry_JewelryCandles_ceaefdf9-44a0-4112-b9a0-f6c0b6bee63b.jpg?v=1654627740",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11934,7 +11934,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "date-new-house-smell-tho-money-funny-candles": {
     "name": "Dat New House Smell Tho Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/98_Mockup_Jewelry_JewelryCandles_16900aee-2173-4a46-b024-0a6e80a87b5d.jpg?v=1654627691",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11943,7 +11943,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "daddy-issues-money-funny-candles": {
     "name": "Daddy Issues Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/97_Mockup_Jewelry_JewelryCandles_6b3aebcb-ce49-4e28-812c-75220a0dd84f.jpg?v=1654627661",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11952,7 +11952,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dad-because-badass-miracle-worker-isnt-an-official-job-title-money-funny-candles": {
     "name": "Dad, Because Badass Miracle Worker isn't An Official Job Title Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/92_Mockup_Jewelry_JewelryCandles_3f8a59b4-49d0-4019-8f2e-4a0509b5d075.jpg?v=1654627470",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11961,7 +11961,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cozy-as-fuck-money-funny-candles": {
     "name": "Cozy As  Fuck Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/88_Mockup_Jewelry_JewelryCandles_d45735b8-3a54-4a23-9f82-7cd94933edfd.jpg?v=1654627285",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11970,7 +11970,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "covid-you-can-go-places-now-gas-prices-the-f-ck-you-can-money-funny-candles": {
     "name": "Covid: You Can Go Places Now, Gas Prices: The F*ck You Can Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/87_Mockup_Jewelry_JewelryCandles_fe2c2306-c61c-4bd1-8ff9-547268421f66.jpg?v=1654627256",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11979,7 +11979,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "couples-that-fart-together-stay-together-money-funny-candles": {
     "name": "Couples That Fart Together, Stay Together Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/86_Mockup_Jewelry_JewelryCandles_8bf0c4f6-4062-4017-9931-a2354e0027e2.jpg?v=1654627214",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11988,7 +11988,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "coolest-mom-ever-money-funny-candles": {
     "name": "Coolest Mom Ever Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/85_Mockup_Jewelry_JewelryCandles_2ee18316-bce9-4df7-8297-76d222d428ca.jpg?v=1654627177",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -11997,7 +11997,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-you-found-someone-as-weird-as-you-money-funny-candles": {
     "name": "Congrats, You Found Someone as Weird as You! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/81_Mockup_Jewelry_JewelryCandles_3407d301-e989-4104-b56e-bf9bd5dfadf0.jpg?v=1654626904",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12006,7 +12006,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-i-cant-wait-to-overstay-my-welcome-money-funny-candles": {
     "name": "Congrats, I can't wait to Overstay My Welcome Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/80_Mockup_Jewelry_JewelryCandles_4165a8b2-1b9c-48f7-8ba5-1b71751609b4.jpg?v=1654626106",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12015,7 +12015,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-successful-surgery-money-funny-candles": {
     "name": "Congrats On Your Successful Surgery Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/79_Mockup_Jewelry_JewelryCandles_aa342d5e-0920-41c2-8022-71c6f24c9e14.jpg?v=1654626075",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12024,7 +12024,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-you-new-vagina-money-funny-candles": {
     "name": "Congrats On You New Vagina Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/78_Mockup_Jewelry_JewelryCandles_920030d5-3023-4040-a642-dfbfd3f5d23c.jpg?v=1654626044",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12033,7 +12033,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-new-tummy-money-funny-candles": {
     "name": "Congrats On Your New Tummy Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/77_Mockup_Jewelry_JewelryCandles_49995053-49cd-4329-bd71-80c426210c22.jpg?v=1654626000",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12042,7 +12042,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-new-tits-money-funny-candles": {
     "name": "Congrats On Your New Tits Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/76_Mockup_Jewelry_JewelryCandles_b1ec79c2-ea8e-414e-8b93-8f59b0afd5c8.jpg?v=1654625970",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12051,7 +12051,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-new-teeth-money-funny-candles": {
     "name": "Congrats On Your New Teeth Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/75_Mockup_Jewelry_JewelryCandles_2226e212-e318-49b2-9738-47b6daa9d540.jpg?v=1654625939",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12060,7 +12060,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-new-home-money-funny-candles": {
     "name": "Congrats On Your New Home! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/74_Mockup_Jewelry_JewelryCandles_5c570028-fe09-4010-9705-a88f2ca7b486.jpg?v=1654625883",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12069,7 +12069,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-new-face-money-funny-candles": {
     "name": "Congrats On Your New Face Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/72_Mockup_Jewelry_JewelryCandles_840a13d3-e912-4daf-8639-08931e134369.jpg?v=1654625841",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12078,7 +12078,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-new-boobs-money-funny-candles": {
     "name": "Congrats On New Boobs Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/68_Mockup_Jewelry_JewelryCandles_030df032-61ad-48cb-8543-f45d29b717c3.jpg?v=1654625737",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12087,7 +12087,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-your-new-butt-money-funny-candles": {
     "name": "Congrats On Your New Butt Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/67_Mockup_Jewelry_JewelryCandles_893bda2e-fad1-4b16-b64a-99c93b86af14.jpg?v=1654625581",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12096,7 +12096,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-the-new-house-unless-its-hunted-money-funny-candles": {
     "name": "Congrats On The New House! (Unless It's Hunted) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/66_Mockup_Jewelry_JewelryCandles_7a36a496-18b0-44a0-ab63-d2fc6c14be36.jpg?v=1654625546",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12105,7 +12105,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-on-that-thing-you-did-money-funny-candles": {
     "name": "Congrats On That Thing  You Did! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/65_Mockup_Jewelry_JewelryCandles_91c46ca2-f595-46ec-9862-7f6b8390bf7b.jpg?v=1654625485",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12114,7 +12114,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "congrats-bitch-same-dick-forever-money-funny-candles": {
     "name": "Congrats Bitch! Same Dick Forever Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/62_Mockup_Jewelry_JewelryCandles_0400054b-c6ab-4c56-b029-b4433651436e.jpg?v=1654624458",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12123,7 +12123,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "condom-prevents-minivans-money-funny-candles": {
     "name": "Condom Prevents Minivans Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/60_Mockup_Jewelry_JewelryCandles_75fc14fe-14d0-46b8-9d57-889e8d89d5c6.jpg?v=1654624257",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12132,7 +12132,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "comin-in-hot-money-funny-candles": {
     "name": "Comin' IN Hot Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/59_Mockup_Jewelry_JewelryCandles_5069d6c2-c248-4042-afe4-fdd3b1807a83.jpg?v=1654624216",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12141,7 +12141,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "clean-your-house-money-funny-candles": {
     "name": "Clean Your House! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/57_Mockup_Jewelry_JewelryCandles_57dcd31d-d0ce-468c-bab8-e0a9f507f76f.jpg?v=1654624110",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12150,7 +12150,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "charmed-to-know-you-money-funny-candles": {
     "name": "Charmed To Know You! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/54_Mockup_Jewelry_JewelryCandles_d157dd70-d498-4770-95ef-2239762545af.jpg?v=1654623986",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12159,7 +12159,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cat-are-my-people-money-funny-candles": {
     "name": "Cat are My People Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/49_Mockup_Jewelry_JewelryCandles_fadfbfc8-70be-40de-a1d9-08cce6bf0a6c.jpg?v=1654622827",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12168,7 +12168,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cant-stop-wont-stop-money-funny-candles": {
     "name": "Can't Stop, Won't Stop Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/42_Mockup_Jewelry_JewelryCandles_5e9f3a36-ae60-4f0b-a5a8-f7f13e903fb7.jpg?v=1654621899",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12177,7 +12177,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cant-get-hitched-without-my-favorite-bitch-money-funny-candles": {
     "name": "Can't Get Hitched Without My Favorite Bitch Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/41_Mockup_Jewelry_JewelryCandles_90f303b1-d9e9-417e-ac38-5ca8127c239b.jpg?v=1654621867",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12186,7 +12186,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "can-we-make-out-now-money-funny-candles": {
     "name": "Can We Make Out Now? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/40_Mockup_Jewelry_JewelryCandles_0262f75a-654b-4739-9438-45b20c76ac85.jpg?v=1654621836",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12195,7 +12195,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "can-we-kiss-now-money-funny-candles": {
     "name": "Can We Kiss Now? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/39_Mockup_Jewelry_JewelryCandles_771ccfd1-bcc3-4a3b-b0fe-b6f41298aeb9.jpg?v=1654621806",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12204,7 +12204,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "can-i-eat-at-the-y-money-funny-candles": {
     "name": "Can I Eat at The Y? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/37_Mockup_Jewelry_JewelryCandles_f715e83e-2e36-493e-aca6-4cdab57588eb.jpg?v=1654621657",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12213,7 +12213,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "calm-your-tits-karen-money-funny-candles": {
     "name": "Calm Your Tits Karen Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/35_Mockup_Jewelry_JewelryCandles_64f5e929-f966-4b7b-b96b-ed23c56f5cb4.jpg?v=1654621518",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12222,7 +12222,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "calm-down-karen-money-funny-candles": {
     "name": "Calm Down Karen! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/32_Mockup_Jewelry_JewelryCandles_553c866f-4ee0-4476-9f6d-dee09132a72a.jpg?v=1654621264",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12231,7 +12231,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "call-your-mom-money-funny-candles": {
     "name": "Call Your Mom Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/30_Mockup_Jewelry_JewelryCandles_cf75b60b-1aeb-424c-8228-0ec80d2723eb.jpg?v=1654621139",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12240,7 +12240,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "call-your-dad-money-funny-candles": {
     "name": "Call Your Dad Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/29_Mockup_Jewelry_JewelryCandles_4e0e9691-9c91-4f14-a9af-850004d6f849.jpg?v=1654621102",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12249,7 +12249,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "call-your-brother-money-funny-candles": {
     "name": "Call Your Brother Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/28_Mockup_Jewelry_JewelryCandles_a10749e5-0374-4ac4-bde1-697da65e1a0e.jpg?v=1654620995",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12258,7 +12258,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "caffeinated-and-vaccinated-money-funny-candles": {
     "name": "Caffeinated and Vaccinated Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/27_Mockup_Jewelry_JewelryCandles_107f77bb-0967-4d44-bc22-38c7522b4be3.jpg?v=1654620960",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12267,7 +12267,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "by-the-time-this-candle-burns-out-youll-be-undressed-money-funny-candles": {
     "name": "By The Time This Candle Burns Out, You'll be Undressed Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/25_Mockup_Jewelry_JewelryCandles_c37855c7-8187-4831-bd4b-9f78303c3f47.jpg?v=1654620863",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12276,7 +12276,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "boy-build-your-own-empire-money-funny-candles": {
     "name": "Boy, Build Your Own Empire! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/23_Mockup_Jewelry_JewelryCandles_57255358-b4c4-4e82-a116-7c39a638b49f.jpg?v=1654620807",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12285,7 +12285,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "boy-bye-money-funny-candles": {
     "name": "Boy Bye Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/22_Mockup_Jewelry_JewelryCandles_11fc8b40-e723-4dd3-b1ef-8c9527da7da2.jpg?v=1654620772",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12294,7 +12294,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "blow-hard-money-funny-candles": {
     "name": "Blow Hard Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/17_Mockup_Jewelry_JewelryCandles_05343efd-3de7-44af-ba7e-691736ad5d27.jpg?v=1654620566",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12303,7 +12303,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "bitch-please-will-you-be-my-bridesmaid-money-funny-candles": {
     "name": "Bitch Please! Will You Be My Bridesmaid? Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/13_Mockup_Jewelry_JewelryCandles_ecc3fcd9-b847-4c76-8e32-87383c7eea58.jpg?v=1654620433",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12312,7 +12312,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "big-butt-cutie-money-funny-candles": {
     "name": "Big Butt Cutie Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/11_Mockup_Jewelry_JewelryCandles_64f61323-19c3-4f52-9118-2bf1102f43ae.jpg?v=1654620362",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12321,7 +12321,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "bi-afand-proud-of-it-money-funny-candles": {
     "name": "BI AF(And Proud of IT) Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_Jewelry_JewelryCandles_5923fda6-72a1-44a8-a93c-5fcacb62f0fe.jpg?v=1654620327",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12330,7 +12330,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "better-together-money-funny-candles": {
     "name": "Better Together Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/8_Mockup_Jewelry_JewelryCandles_6fe7c92e-c662-48d4-83b4-82295b127adc.jpg?v=1654620157",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12339,7 +12339,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "better-late-then-never-funny-money-candles": {
     "name": "Better Late Then Never Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/8_Mockup_Jewelry_JewelryCandles_5770b6da-2e57-4676-bf20-a810e1fb0455.jpg?v=1654617011",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12348,7 +12348,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "being-your-favorite-son-seems-like-gift-enough-but-here-is-cool-candle-funny-money-candles": {
     "name": "Being Your Favorite Son Seems Like Gift Enough... But Here is Cool Candle Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/99_Mockup_Jewelry_JewelryCandles_9005c6f9-553d-46bc-9af1-242f802c732d.jpg?v=1654616595",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12357,7 +12357,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "being-an-adult-is-bullshit-funny-money-candles": {
     "name": "Being an Adult is Bullshit Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_Jewelry_JewelryCandles_157c3c59-7293-4b4d-a721-fd1d9fd6c12c.jpg?v=1654616135",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12366,7 +12366,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "be-proud-of-who-you-are-funny-money-candles": {
     "name": "Be Proud of Who You Are! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/86_Mockup_Jewelry_JewelryCandles_64252ec0-2bd1-46c4-8716-1a4e7850dca0.jpg?v=1654590108",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12375,7 +12375,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "bad-mama-jama-funny-money-candles": {
     "name": "Bad Mama Jama Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/82_Mockup_Jewelry_JewelryCandles_adf048bf-b8ce-4c13-8e5c-79e530a86ae2.jpg?v=1654589708",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12384,7 +12384,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "bachelor-pad-money-funny-candles": {
     "name": "Bachelor PAD Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/80_Mockup_Jewelry_JewelryCandles_17c91d0c-8630-4d99-a1a5-e5adc8bb90c2.jpg?v=1654589607",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12393,7 +12393,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "at-this-age-happy-birthday-is-an-oxymoron-money-funny-candles": {
     "name": "At This Age Happy Birthday is an Oxymoron Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/76_Mockup_Jewelry_JewelryCandles_4b79f200-d7ef-4647-bb7e-23238b6e0e20.jpg?v=1654589178",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12402,7 +12402,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "anime-in-the-streets-hentai-in-the-sheets-money-funny-candles": {
     "name": "Anime in The Streets, Hentai in The Sheets Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/69_Mockup_Jewelry_JewelryCandles_11062f98-60bc-4e82-9d33-79477ae9bdcd.jpg?v=1654588738",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12411,7 +12411,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "always-and-forever-a-country-boy-money-funny-candles": {
     "name": "Always and Forever a Country Boy Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/67_Mockup_Jewelry_JewelryCandles_e8ba99f0-69b5-4eda-be1b-23a3202b38bc.jpg?v=1654588262",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12420,7 +12420,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "always-and-forever-a-city-boy-money-funny-candles": {
     "name": "Always and Forever  a City Boy Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/65_Mockup_Jewelry_JewelryCandles_8d59e6ee-6066-495c-a4de-842768262c1e.jpg?v=1654538097",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12429,7 +12429,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "all-men-are-cremated-equal-money-funny-candles": {
     "name": "All  Men are Cremated Equal Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/63_Mockup_Jewelry_JewelryCandles_8b7b805b-0747-42cc-a881-0457233378ba.jpg?v=1654537349",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12438,7 +12438,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "adios-fake-id-money-funny-candles": {
     "name": "Adios Fake ID Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/53_Mockup_Jewelry_JewelryCandles_b06d2907-a924-49c3-994c-1b79ba8ccf00.jpg?v=1654534159",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -12447,7 +12447,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "about-fucking-time-i-mean-congrats-on-your-engagement-money-funny-candles": {
     "name": "About Fucking Time! I Mean Congrats on Your Engagement! Money Funny Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/53_Mockup_Jewelry_JewelryCandles_3a7bc2ad-25f8-42aa-8d10-4b24537d5360.jpg?v=1654531035",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -15930,7 +15930,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "its-not-just-a-sandwich-its-a-masterpiece-the-one-and-only-reuben-foodie-cash-candles": {
     "name": "It's not just a sandwich, it's a masterpiece -  the one and only reuben | Foodie Cash Candles",
-    "price": 44.99,
+    "price": 38,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/350_19845339-f8d7-4ae3-a6c5-23e079fcc70b.png?v=1686556991",
     "category": "Candles",
     "badge": "CASH SURPRISE",
@@ -21663,7 +21663,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "a-day-at-the-spa-cereal-bowl-wax-melts": {
     "name": "A Day At The Spa Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_7bcf38ab-afd5-4637-9bc9-7fbf00de99b7.jpg?v=1727915087",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21672,7 +21672,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "aloha-cereal-bowl-wax-melts": {
     "name": "Aloha Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BLU_093024_Cereal-Bowl-Melts_d6765ff0-a1af-4899-9b57-7b08c407964a.jpg?v=1727915271",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21681,7 +21681,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "amazon-rainforest-cereal-bowl-wax-melts": {
     "name": "Amazon Rainforest Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/GRN_093024_Cereal-Bowl-Melts_87fed97d-dba4-44c5-8703-fe74b6da37ad.jpg?v=1727915437",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21690,7 +21690,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "apple-jacks-cereal-bowl-wax-melts": {
     "name": "Apple Jacks Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_ab4f8d69-806c-40c9-a498-385841498d13.jpg?v=1727915523",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21699,7 +21699,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "apple-mango-martini-cereal-bowl-wax-melts": {
     "name": "Apple Mango Martini Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/ORNG_093024_Cereal-Bowl-Melts_0cd2d090-f194-45c8-84d4-147f6aa89bd1.jpg?v=1727915607",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21708,7 +21708,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "bahama-mama-cereal-bowl-wax-melts": {
     "name": "Bahama Mama Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BLU_093024_Cereal-Bowl-Melts_86448751-96f9-4ec1-a31f-7a48bfe6ed92.jpg?v=1727915915",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21717,7 +21717,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "baked-apple-pie-cereal-bowl-wax-melts": {
     "name": "Baked Apple Pie Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_c9283f81-6d6a-4c72-833e-1c7f153f8ba1.jpg?v=1727916013",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21726,7 +21726,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "birthday-cake-cereal-bowl-wax-melts": {
     "name": "Birthday Cake Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_c9283f81-6d6a-4c72-833e-1c7f153f8ba1.jpg?v=1727916013",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21735,7 +21735,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "black-raspberry-vanilla-cereal-bowl-wax-melts": {
     "name": "Black Raspberry Vanilla Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_79fc6469-f9f5-48b9-8435-679799cac6eb.jpg?v=1727916159",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21744,7 +21744,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "blueberry-muffins-cereal-bowl-wax-melts": {
     "name": "Blueberry Muffins Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BLU_093024_Cereal-Bowl-Melts_305717a5-4e1d-47ee-9f91-d1132824d837.jpg?v=1727916322",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21753,7 +21753,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "bombshell-cereal-bowl-wax-melts": {
     "name": "Bombshell Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_02e509e1-56d4-47b5-91a4-b2a866574a99.jpg?v=1727916348",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21762,7 +21762,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "calming-lavender-cereal-bowl-wax-melts": {
     "name": "Calming Lavender Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PRPL_093024_Cereal-Bowl-Melts_81609de5-d18d-45ee-a16f-062ff389c2df.jpg?v=1727916425",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21771,7 +21771,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "capn-crunch-cereal-bowl-wax-melts": {
     "name": "Cap'n Crunch Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_5a00e518-91c7-4cd2-b137-3c8794dfa318.jpg?v=1727916495",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21780,7 +21780,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "caribbean-coconut-cereal-bowl-wax-melts": {
     "name": "Caribbean Coconut Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_b57a6dd3-33c0-4c77-a2bb-8d6860366325.jpg?v=1727916588",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21789,7 +21789,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cheerios-cereal-bowl-wax-melts": {
     "name": "Cheerios Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_b57a6dd3-33c0-4c77-a2bb-8d6860366325.jpg?v=1727916588",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21798,7 +21798,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "chocolate-chip-cookies-cereal-bowl-wax-melts": {
     "name": "Chocolate Chip Cookies Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_e79816bf-6b2a-4d6a-a6b9-25eb9287e974.jpg?v=1727916711",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21807,7 +21807,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "christmas-trees-cereal-bowl-wax-melts": {
     "name": "Christmas Trees Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/GRN_093024_Cereal-Bowl-Melts_ccc3314e-1334-4d8a-973b-f2b773616d93.jpg?v=1727916811",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21816,7 +21816,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cinnamon-apple-cereal-bowl-wax-melts": {
     "name": "Cinnamon Apple Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_e840a79e-d9cf-42ae-8c2c-4350fe693562.jpg?v=1727916951",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21825,7 +21825,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cinnamon-bun-cereal-bowl-wax-melts": {
     "name": "Cinnamon Bun Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_7ccc9d1d-b33e-4485-9a5f-a39eea83af93.jpg?v=1727917053",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21834,7 +21834,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cinnamon-toast-crunch-cereal-bowl-wax-melts": {
     "name": "Cinnamon Toast Crunch Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_7ccc9d1d-b33e-4485-9a5f-a39eea83af93.jpg?v=1727917053",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21843,7 +21843,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cocoa-puffs-cereal-bowl-wax-melts": {
     "name": "Cocoa Puffs Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_7ccc9d1d-b33e-4485-9a5f-a39eea83af93.jpg?v=1727917053",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21852,7 +21852,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cookie-crisps-cereal-bowl-wax-melts": {
     "name": "Cookie Crisp Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_7ccc9d1d-b33e-4485-9a5f-a39eea83af93.jpg?v=1727917053",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21861,7 +21861,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "corn-flakes-cereal-bowl-wax-melts": {
     "name": "Corn Flakes Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_e840a79e-d9cf-42ae-8c2c-4350fe693562.jpg?v=1727916951",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21870,7 +21870,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cotton-candy-cereal-bowl-wax-melts": {
     "name": "Cotton Candy Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_f5594f21-b47c-42b2-8d16-83278554ebc2.jpg?v=1727917480",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21879,7 +21879,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "cozy-cabin-cereal-bowl-wax-melts": {
     "name": "Cozy Cabin Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_7ccc9d1d-b33e-4485-9a5f-a39eea83af93.jpg?v=1727917053",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21888,7 +21888,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "french-vanilla-cereal-bowl-wax-melts": {
     "name": "French Vanilla Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_2d1379b3-9a7d-4efd-831e-e4129bf17263.jpg?v=1727977116",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21897,7 +21897,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fresh-cut-roses-cereal-bowl-wax-melts": {
     "name": "Fresh Cut Roses Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_f5594f21-b47c-42b2-8d16-83278554ebc2.jpg?v=1727917480",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21906,7 +21906,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fresh-linen-cereal-bowl-wax-melts": {
     "name": "Fresh Linen Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BLU_093024_Cereal-Bowl-Melts_dd383b80-ab8b-405f-b886-d982fa04428a.jpg?v=1727977267",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21915,7 +21915,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "frosted-cheerios-cereal-bowl-wax-melts": {
     "name": "Frosted Cheerios Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_1b42620e-a05a-4bde-a7d4-8a4679bd6f2d.jpg?v=1727977343",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21924,7 +21924,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "frosted-flakes-cereal-bowl-wax-melts": {
     "name": "Frosted Flakes Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_09262b6a-62e6-428c-beba-5c648dd5b97d.jpg?v=1727977483",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21933,7 +21933,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "frosted-mini-wheats-cereal-bowl-wax-melts": {
     "name": "Frosted Mini Wheats Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_7022dd4a-00f5-4ac0-a74b-51f72a4823ad.jpg?v=1727977591",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21942,7 +21942,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "fruit-loops-cereal-bowl-wax-melts": {
     "name": "Fruit Loops Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_1b42620e-a05a-4bde-a7d4-8a4679bd6f2d.jpg?v=1727977343",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21951,7 +21951,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "georgia-peach-cereal-bowl-wax-melts": {
     "name": "Georgia Peach Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/ORNG_093024_Cereal-Bowl-Melts_bcbce58b-b227-4804-9786-ba07a5be5340.jpg?v=1727978498",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21960,7 +21960,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "grape-nuts-cereal-bowl-wax-melts": {
     "name": "Grape Nuts Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_1b42620e-a05a-4bde-a7d4-8a4679bd6f2d.jpg?v=1727977343",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21969,7 +21969,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "honey-bunches-of-oats-cereal-bowl-wax-melts": {
     "name": "Honey Bunches Of Oats Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_3381e454-ae59-4de2-a7fe-a4342f6e3efd.jpg?v=1727978652",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21978,7 +21978,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "honey-nut-cheerios-cereal-bowl-wax-melts": {
     "name": "Honey Nut Cheerios Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_09262b6a-62e6-428c-beba-5c648dd5b97d.jpg?v=1727977483",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21987,7 +21987,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "honeysuckle-jasmine-cereal-bowl-wax-melts": {
     "name": "Honeysuckle Jasmine Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_f85ee6f7-3c38-4ffb-9706-76431e2d5c24.jpg?v=1727979062",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -21996,7 +21996,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "jamaican-me-crazy-cereal-bowl-wax-melts": {
     "name": "Jamaican Me Crazy Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/GRN_093024_Cereal-Bowl-Melts_d47322e5-065b-45d6-a514-e2cfbef5c7e4.jpg?v=1727979158",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22005,7 +22005,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "kix-cereal-bowl-wax-melts": {
     "name": "Kix Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_09262b6a-62e6-428c-beba-5c648dd5b97d.jpg?v=1727977483",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22014,7 +22014,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lavender-vanilla-cereal-bowl-wax-melts-copy": {
     "name": "Lavender Vanilla Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PRPL_093024_Cereal-Bowl-Melts_48dbf868-a079-438b-b277-d3004427bdaf.jpg?v=1727979413",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22023,7 +22023,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "lucky-charms-cereal-bowl-wax-melts": {
     "name": "Lucky Charms Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_9f096160-f729-458a-ba4d-26b29b365d00.jpg?v=1727979531",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22032,7 +22032,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "pumpkin-spice-cereal-bowl-wax-melts": {
     "name": "Pumpkin Spice Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/ORNG_093024_Cereal-Bowl-Melts_bcbce58b-b227-4804-9786-ba07a5be5340.jpg?v=1727978498",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22041,7 +22041,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "quaker-oatmeal-squares-cereal-bowl-wax-melts": {
     "name": "Quaker Oatmeal Squares Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/BRWN_093024_Cereal-Bowl-Melts_d654960b-adf3-4070-8a17-ef0892ba8645.jpg?v=1727979818",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22050,7 +22050,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "raisin-bran-cereal-bowl-wax-melts": {
     "name": "Raisin Bran Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_575aea0b-b1d3-48f2-a387-018c6c1df31e.jpg?v=1727979972",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22059,7 +22059,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "rice-krispies-cereal-bowl-wax-melts": {
     "name": "Rice Krispies Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_575aea0b-b1d3-48f2-a387-018c6c1df31e.jpg?v=1727979972",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22068,7 +22068,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "smorz-cereal-bowl-wax-melts": {
     "name": "S'morz Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_575aea0b-b1d3-48f2-a387-018c6c1df31e.jpg?v=1727979972",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22077,7 +22077,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "special-k-cereal-bowl-wax-melts": {
     "name": "Special K Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/WHT_093024_Cereal-Bowl-Melts_575aea0b-b1d3-48f2-a387-018c6c1df31e.jpg?v=1727979972",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22086,7 +22086,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "strawberry-fields-cereal-bowl-wax-melts": {
     "name": "Strawberry Fields Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_4c3d3534-f87a-47bd-8bdd-aa0eabe4aca7.jpg?v=1727980316",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22095,7 +22095,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "sugar-cookie-cereal-bowl-wax-melts": {
     "name": "Sugar Cookie Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_33c31718-943a-4ca7-9c92-40e2c6f80d76.jpg?v=1727980342",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22104,7 +22104,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "sweet-pea-cereal-bowl-wax-melts": {
     "name": "Sweet Pea Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/PNK_093024_Cereal-Bowl-Melts_39456e6d-d82f-49ed-bf4f-41f16ec881a0.jpg?v=1727980648",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -22113,7 +22113,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "trix-cereal-bowl-wax-melts": {
     "name": "Trix Cereal Bowl Wax Melts",
-    "price": 14.99,
+    "price": 29.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/YLLW_093024_Cereal-Bowl-Melts_33c31718-943a-4ca7-9c92-40e2c6f80d76.jpg?v=1727980342",
     "category": "Wax Melts",
     "badge": "JEWELRY WAX MELT",
@@ -26604,7 +26604,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "sex-under-the-christmas-tree-cash-money-goat-milk-soaps": {
     "name": "Sex Under The Christmas Tree Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/41_Mockup_JC_01dca509-6882-40da-8956-0a6e9f7d2db0.jpg?v=1683948743",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26613,7 +26613,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "pretty-n-pink-cash-money-goat-milk-soaps": {
     "name": "Pretty N' Pink Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/44_Mockup_JC_e45e5330-d06e-4270-ac85-3e31ed0357e5.jpg?v=1683996372",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26622,7 +26622,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "paparazzi-cash-money-goat-milk-soaps": {
     "name": "Paparazzi Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/42_Mockup_JC_f3bc2e77-e44a-4d7a-9a0a-c127225bfa9b.jpg?v=1683996272",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26658,7 +26658,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-grinchday-i-mean-happy-birthday-cash-money-goat-milk-soaps": {
     "name": "Happy Grinchday! I Mean Happy Birthday! Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/31_Mockup_JC_2629e75d-9c65-457c-b0d2-b024080c6bc1.jpg?v=1683995602",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26667,7 +26667,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-anniversary-ya-grinch-cash-money-goat-milk-soaps": {
     "name": "Happy Anniversary Ya Grinch Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/27_Mockup_JC_908f41ff-da78-4b7f-9be0-9373fa8e6c32.jpg?v=1683995366",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26676,7 +26676,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "be-kind-to-mother-earth-cash-money-goat-milk-soaps": {
     "name": "Be Kind To Mother Earth Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/1_Mockup_JC_6463262b-7f36-4cc7-8078-caa253e218d6.jpg?v=1683989826",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26685,7 +26685,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "falling-leaves-cash-money-goat-milk-soaps": {
     "name": "Falling Leaves Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/27_Mockup_JC_e7574bf1-9d2c-4ead-a396-249dd8571418.jpg?v=1683945619",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26694,7 +26694,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "sunday-brunch-cash-money-goat-milk-soaps": {
     "name": "Sunday Brunch Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/sunday_brunch_goat_milk_soap.jpg?v=1765693087",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26703,7 +26703,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "happy-birthday-ya-grinch-cash-money-goat-milk-soaps": {
     "name": "Happy Birthday Ya Grinch Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/30_Mockup_JC_449d24c3-cd72-4a1d-9c5c-a5563898ae22.jpg?v=1683995549",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -26712,7 +26712,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "french-kiss-cash-money-goat-milk-soaps": {
     "name": "French Kiss Cash Money Goat Milk Soaps",
-    "price": 15.99,
+    "price": 16.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/files/french_kiss_goat_milk_soap.jpg?v=1765769386",
     "category": "Soaps",
     "badge": "CASH SOAPS",
@@ -30303,7 +30303,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "divorced-and-looking-for-the-d-funny-cash-greeting-cards": {
     "name": "Divorced and Looking For the \"D\" Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/11_Mockup_JC_9c009c7b-bb48-4f11-a2b1-849284423820.jpg?v=1666161921",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30312,7 +30312,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "ditched-the-boyfriend-kept-the-hoodie-funny-cash-greeting-cards": {
     "name": "Ditched  The Boyfriend, Kept The Hoodie Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/10_Mockup_JC_a46c4584-04bb-49d2-8110-7aa037e45b21.jpg?v=1666161789",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30321,7 +30321,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "ditch-the-roses-i-need-gas-money-funny-cash-greeting-cards": {
     "name": "Ditch The Roses I need Gas Money Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/9_Mockup_JC_1cd2f61c-854f-4f35-bc92-4d88bd9c8f9c.jpg?v=1666161738",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30330,7 +30330,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dilf-funny-cash-greeting-cards": {
     "name": "DILF Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_JC_9098d147-d203-4bba-8e2d-f72c47517d8c.jpg?v=1666161611",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30339,7 +30339,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dear-santa-define-naughty-funny-cash-greeting-cards": {
     "name": "Dear Santa, Define Naughty Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/2_Mockup_JC_5532ef27-c45f-406c-8137-aff8afd763c5.jpg?v=1666161220",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30348,7 +30348,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dead-inside-but-the-gas-tanks-full-funny-cash-greeting-cards": {
     "name": "Dead Inside, But The Gas Tanks Full Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/100_Mockup_JC_679880e5-3ddd-4c34-b190-7fef1fb399da.jpg?v=1666160207",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30357,7 +30357,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "date-night-funny-cash-greeting-cards": {
     "name": "Date Night Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/99_Mockup_JC_0b21243f-d692-4a61-9108-96d36cd2d7e2.jpg?v=1666160056",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30366,7 +30366,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dat-new-house-smell-tho-funny-cash-greeting-cards": {
     "name": "Dat New House Smell Tho Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/98_Mockup_JC_d3328004-b928-445e-8485-de163a7bad69.jpg?v=1666160029",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30375,7 +30375,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "daddy-issues-funny-cash-greeting-cards": {
     "name": "Daddy Issues Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/97_Mockup_JC_b89628c0-c037-4e1d-bc13-65f985ee61ff.jpg?v=1666159994",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30384,7 +30384,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "daddy-funny-cash-greeting-cards": {
     "name": "Daddy Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/96_Mockup_JC_52556b93-471f-4f06-954d-ec4dbcb17dfe.jpg?v=1666159888",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30393,7 +30393,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dad-you-were-right-about-lot-of-shit-funny-cash-greeting-cards": {
     "name": "Dad, You Were Right About Lot of Shit Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/95_Mockup_JC_617f809b-19e4-410f-b3fe-2faec0ea8f5c.jpg?v=1666159819",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30402,7 +30402,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dad-im-sorry-i-destroyed-moms-vagina-happy-fathers-day-funny-cash-greeting-cards": {
     "name": "Dad, I'm Sorry I Destroyed Moms Vagina. Happy Fathers Day! Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/94_Mockup_JC_04395244-7968-466b-b9cc-bc4b2650adc4.jpg?v=1666159768",
     "category": "Cards",
     "badge": "CASH CARDS",
@@ -30411,7 +30411,7 @@ export const APPROVED_PRODUCTS_MAP: Record<string, ApprovedProductEntry> = {
   },
   "dad-because-badass-miracle-worker-isnt-an-official-job-title-funny-cash-greeting-cards": {
     "name": "Dad, Because Badass Miracle Worker isn't An Official Job Title Funny Cash Greeting Cards",
-    "price": 9.99,
+    "price": 12.99,
     "image": "https://cdn.shopify.com/s/files/1/0172/4672/products/92_Mockup_JC_7278cd31-9b3f-40d7-8f5a-a10fe7dfa77b.jpg?v=1666159678",
     "category": "Cards",
     "badge": "CASH CARDS",

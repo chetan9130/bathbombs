@@ -34,8 +34,8 @@ const QUERY_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes fresh
 /**
  * Multi-layer storage cache helpers for instant (< 5ms) restores on page reload, navigation, and browser restarts.
  */
-const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v32_';
-const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v32_';
+const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v33_';
+const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v33_';
 const SOAP_CATALOG_PRODUCTS = productsData.filter(
   (product) => product.category?.trim().toLowerCase() === 'soaps'
 );
@@ -51,12 +51,6 @@ function checkCatalogResponse(rows: { id?: string }[]): void {
     throw new Error('The live product catalog is unavailable.');
   }
 }
-
-/**
- * Collections whose page title, description and product list are loaded directly from the
- * database (GET /api/products/collection/:slug). Add more canonical handles here to switch them over.
- */
-const DB_DRIVEN_COLLECTIONS = new Set<string>(['cash-money-candles', 'cash-candles']);
 
 function getLocalCache<T>(key: string, maxAgeMs = 24 * 60 * 60 * 1000): T | null {
   if (typeof window === 'undefined') return null;
@@ -612,12 +606,7 @@ export function normalizeProductCategory(p: Product): Product {
     }
   }
 
-  // Respect authentic database prices; normalize legacy $45.99 to $44.99
-  if (typeof p.price === 'number' && !isNaN(p.price) && p.price > 0 && p.price !== 28.99) {
-    if (p.price === 45.99) {
-      p.price = 44.99;
-    }
-  } else {
+  if (!(Number(p.price) > 0)) {
     p.price = resolveFounderCategoryPrice(p.name, p.category, 0);
   }
 
@@ -801,7 +790,7 @@ export function resolveFounderCategoryPrice(name: string, categoryName: string, 
 
   // 1. If valid authentic database price exists (and not mock 28.99 fallback), strictly respect it!
   if (typeof defaultPrice === 'number' && !isNaN(defaultPrice) && defaultPrice > 0 && defaultPrice !== 28.99) {
-    return defaultPrice === 45.99 ? 44.99 : defaultPrice;
+    return defaultPrice;
   }
 
   // 2. Wine Bottle & Wine Glass Candles -> $31.99
@@ -1099,8 +1088,6 @@ export function mapRowToProduct(row: any): Product {
 
   if (!price || price <= 0) {
     price = resolveFounderCategoryPrice(name, categoryName, 0);
-  } else if (Number(price) === 45.99) {
-    price = 44.99;
   }
 
   // Image resolution
@@ -1327,6 +1314,8 @@ export function mapRowToProduct(row: any): Product {
       compareAtPrice: v.compareAtPrice ? Number(v.compareAtPrice) : v.compare_at_price ? Number(v.compare_at_price) : originalPrice,
       sku: v.sku || sku,
       inStock: v.inStock !== false && v.in_stock !== false,
+      option3Name: v.option3Name,
+      option3Value: v.option3Value,
       option1Name: v.option1Name || v.option1_name || (v.scent ? 'Scent' : undefined),
       option1Value: v.option1Value || v.option1_value || v.scent || undefined,
       option2Name: v.option2Name || v.option2_name || (v.ringSize ? 'Ring Size' : undefined),
@@ -1831,7 +1820,7 @@ export const productService = {
     const localMatches = rankProductsBySearch(catalog, q, limit);
 
     // 2. Query backend API if reachable within 1500ms
-    let backendProducts: Product[] = [];
+    let backendProducts: Product[] | undefined;
     try {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 1500);
@@ -1847,16 +1836,14 @@ export const productService = {
       clearTimeout(timeoutId);
 
       const rawProducts: any[] = response?.data?.products || [];
-      if (rawProducts.length > 0) {
-        backendProducts = deduplicateProducts(rawProducts.map(mapRowToProduct));
-        backendProducts.forEach((p) => cacheProduct(p));
-      }
+      backendProducts = deduplicateProducts(rawProducts.map(mapRowToProduct));
+      backendProducts.forEach((p) => cacheProduct(p));
     } catch {
       // Backend offline or slow; local catalog results used seamlessly
     }
 
-    // 3. Merge backend and local results, rank by relevance, and deduplicate
-    const combined = deduplicateProducts([...localMatches, ...backendProducts]);
+    // Use local search only when the API is unreachable.
+    const combined = backendProducts ?? localMatches;
     const finalResults = rankProductsBySearch(combined, q, limit).slice(0, limit);
 
     queryCache.set(cacheKey, { result: finalResults, timestamp: Date.now() });
@@ -2401,10 +2388,7 @@ export const productService = {
       getApprovedCollectionMeta(inputHandle);
     const allowAliasCache =
       !approvedMeta || inputHandle === approvedMeta.canonicalHandle;
-    const isDbDriven = DB_DRIVEN_COLLECTIONS.has(
-      (approvedMeta?.canonicalHandle || col.handle || inputHandle).toLowerCase()
-    );
-    const cachePrefix = isDbDriven ? 'col_db_prods_' : 'col_prods_';
+    const cachePrefix = 'catalog_db_v2_';
     const cacheKey = `${cachePrefix}${col.handle.toLowerCase()}_${page}_${limit}_${sortOption}`;
     const altCacheKey = `${cachePrefix}${inputHandle}_${page}_${limit}_${sortOption}`;
 
@@ -2434,7 +2418,7 @@ export const productService = {
     const fetchPromise = (async () => {
       // Database-driven collections: name, description and products come straight from the DB
       const dbHandle = (approvedMeta?.canonicalHandle || col.handle || inputHandle).toLowerCase();
-      if (isDbDriven) {
+      if (dbHandle) {
         try {
           const dbRes = await apiClient.get<any>(
             `/api/products/collection/${encodeURIComponent(dbHandle)}`,
@@ -2443,7 +2427,7 @@ export const productService = {
           );
           const dbData = dbRes?.data;
           const rawDbProducts: any[] = dbData?.products || [];
-          if (dbData?.collection && rawDbProducts.length > 0) {
+          if (dbData?.collection && Array.isArray(dbData.products)) {
             const dbProds = deduplicateProducts(rawDbProducts.map(mapRowToProduct));
             dbProds.forEach((p) => cacheProduct(p));
             const dbTotal: number = dbData.pagination?.total ?? dbProds.length;
@@ -2867,7 +2851,7 @@ export const productService = {
     const sort = params.sort || 'featured';
     const approvedMeta = getApprovedCollectionMeta(clean);
     const canonicalHandle = approvedMeta?.canonicalHandle;
-    const cachePrefix = DB_DRIVEN_COLLECTIONS.has(canonicalHandle || clean) ? 'col_db_prods_' : 'col_prods_';
+    const cachePrefix = 'catalog_db_v2_';
 
     const keysToCheck = [
       `${cachePrefix}${canonicalHandle || clean}_${page}_${limit}_${sort}`,

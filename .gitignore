@@ -38,6 +38,9 @@ scratch_*.ts
 scratch_*.json
 tmp/
 
+# Local product comparison reports
+/Catalog audit/
+
 # OS and Editor
 .DS_Store
 Thumbs.db

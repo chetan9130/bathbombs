@@ -1,3 +1,4 @@
+import './config/env';
 import { createApp } from './app';
 import { config } from './config/env';
 import { prisma } from './lib/prisma';
