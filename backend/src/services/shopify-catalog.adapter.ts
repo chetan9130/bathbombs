@@ -452,25 +452,51 @@ export async function shopifyGetCollectionWithProducts(
   const total = countRows[0]?.total ?? 0;
 
   let orderBySql = 'pc.sort_position ASC NULLS LAST, p.created_at DESC NULLS LAST';
+  let outerOrderBySql = 'p.sort_position ASC NULLS LAST, p.created_at DESC NULLS LAST';
   if (sort === 'price-asc') {
     orderBySql = '(SELECT MIN(v.price) FROM product_variants v WHERE v.product_id = p.product_id) ASC NULLS LAST';
+    outerOrderBySql = 'p.sort_price ASC NULLS LAST';
   } else if (sort === 'price-desc') {
     orderBySql = '(SELECT MIN(v.price) FROM product_variants v WHERE v.product_id = p.product_id) DESC NULLS LAST';
+    outerOrderBySql = 'p.sort_price DESC NULLS LAST';
   } else if (sort === 'newest') {
     orderBySql = 'p.created_at DESC NULLS LAST';
+    outerOrderBySql = 'p.created_at DESC NULLS LAST';
   }
 
+  const needsPriceSort = sort === 'price-asc' || sort === 'price-desc';
   const productRows = await prisma.$queryRawUnsafe<any[]>(
     `
-    SELECT ${PRODUCT_DETAIL_SELECT_SQL}
-    FROM (
-      SELECT DISTINCT ON (p.product_id) p.*, pc.sort_position
+    WITH dedup AS (
+      SELECT DISTINCT ON (p.product_id)
+        p.product_id,
+        p.handle,
+        p.title,
+        p.body_html,
+        p.vendor,
+        p.product_type,
+        p.tags,
+        p.status,
+        p.published,
+        p.category_id,
+        p.category_name,
+        p.created_at,
+        p.updated_at,
+        pc.sort_position
+        ${needsPriceSort ? ', (SELECT MIN(v.price) FROM product_variants v WHERE v.product_id = p.product_id) AS sort_price' : ''}
       FROM product_collections pc
       JOIN products p ON p.product_id = pc.product_id
       WHERE pc.collection_id = $1 AND lower(COALESCE(p.status, 'active')) = 'active'
-    ) p
-    ORDER BY ${orderBySql.replace('pc.sort_position', 'p.sort_position')}
-    LIMIT $2 OFFSET $3
+    ),
+    paged AS (
+      SELECT *
+      FROM dedup p
+      ORDER BY ${outerOrderBySql}
+      LIMIT $2 OFFSET $3
+    )
+    SELECT ${PRODUCT_DETAIL_SELECT_SQL}
+    FROM paged p
+    ORDER BY ${outerOrderBySql}
     `,
     col.collection_id,
     limit,
@@ -555,11 +581,15 @@ export async function shopifyListProducts(query: ListProductsQueryDTO): Promise<
 
   const rows = await prisma.$queryRawUnsafe<any[]>(
     `
+    WITH paged AS (
+      SELECT p.*
+      FROM products p
+      WHERE ${whereSql}
+      ORDER BY ${orderBySql}
+      LIMIT $${limIdx} OFFSET $${offIdx}
+    )
     SELECT ${PRODUCT_DETAIL_SELECT_SQL}
-    FROM products p
-    WHERE ${whereSql}
-    ORDER BY ${orderBySql}
-    LIMIT $${limIdx} OFFSET $${offIdx}
+    FROM paged p
     `,
     ...params
   );

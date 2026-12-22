@@ -34,8 +34,8 @@ const QUERY_CACHE_TTL_MS = 15 * 60 * 1000; // 15 minutes fresh
 /**
  * Multi-layer storage cache helpers for instant (< 5ms) restores on page reload, navigation, and browser restarts.
  */
-const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v33_';
-const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v33_';
+const SESSION_CACHE_PREFIX = 'ils_prod_qcache_v34_';
+const LOCAL_STORAGE_PREFIX = 'ils_prod_store_v34_';
 const SOAP_CATALOG_PRODUCTS = productsData.filter(
   (product) => product.category?.trim().toLowerCase() === 'soaps'
 );
@@ -2388,7 +2388,7 @@ export const productService = {
       getApprovedCollectionMeta(inputHandle);
     const allowAliasCache =
       !approvedMeta || inputHandle === approvedMeta.canonicalHandle;
-    const cachePrefix = 'catalog_db_v2_';
+    const cachePrefix = 'catalog_db_v3_';
     const cacheKey = `${cachePrefix}${col.handle.toLowerCase()}_${page}_${limit}_${sortOption}`;
     const altCacheKey = `${cachePrefix}${inputHandle}_${page}_${limit}_${sortOption}`;
 
@@ -2851,7 +2851,7 @@ export const productService = {
     const sort = params.sort || 'featured';
     const approvedMeta = getApprovedCollectionMeta(clean);
     const canonicalHandle = approvedMeta?.canonicalHandle;
-    const cachePrefix = 'catalog_db_v2_';
+    const cachePrefix = 'catalog_db_v3_';
 
     const keysToCheck = [
       `${cachePrefix}${canonicalHandle || clean}_${page}_${limit}_${sort}`,

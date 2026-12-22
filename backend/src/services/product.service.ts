@@ -1195,6 +1195,13 @@ const formatProductReview = (review: ProductReviewWithRelations) => ({
 });
 
 export const getProductReviews = async (productIdOrSlug: string, query?: { page?: number; limit?: number }) => {
+  if (await isShopifyImportSchema()) {
+    return {
+      reviews: [],
+      pagination: { total: 0, page: query?.page || 1, limit: query?.limit || 20, totalPages: 1 },
+      stats: { averageRating: 0, totalReviews: 0, verifiedReviews: 0, ratingBreakdown: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } },
+    };
+  }
   let product: ProductResponseDTO | null = null;
   try {
     product = await getProductByIdOrSlug(productIdOrSlug);
@@ -1341,6 +1348,9 @@ export const getProductReviews = async (productIdOrSlug: string, query?: { page?
 };
 
 export const getRecentReviews = async (limit: number) => {
+  if (await isShopifyImportSchema()) {
+    return [];
+  }
   const reviews = await prisma.product_reviews.findMany({
     where: {
       isApproved: true,
