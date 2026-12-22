@@ -89,6 +89,37 @@ function inferSurprise(title: string, handle: string, tags: string | null): { ty
   };
 }
 
+function inferFallbackProductImage(title: string, handle: string, category: string | null, collections: Array<any>): string {
+  for (const c of collections) {
+    if (c?.image_url && typeof c.image_url === 'string' && c.image_url.trim()) {
+      return c.image_url.trim();
+    }
+  }
+  const hay = `${title} ${handle} ${category || ''}`.toLowerCase();
+  if (/greeting\s*card|funny.*card|card/.test(hay)) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/1_Mockup_JC_6102e344-9f87-4b84-9e1b-c778cb41bf47.jpg?v=1666076492';
+  }
+  if (/bath\s*bomb|bath\s*soak|bath\s*salt|sugar\s*scrub/.test(hay)) {
+    return '/assets/bathbombs/col-classic.jpg';
+  }
+  if (/wax\s*melt|mega\s*melt/.test(hay)) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_18127.jpg?v=1571262735';
+  }
+  if (/soap/.test(hay)) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/files/birthday_cake_goat_milk_soap.jpg?v=1765676460';
+  }
+  if (/slime/.test(hay)) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/Layer_35_ef01ef7d-73e0-4d37-a605-8654801d6d6c.png?v=1571262743';
+  }
+  if (/chocolate/.test(hay)) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/26_Mockup_Jewelry_JewelryCandles_3bd059d9-6d69-46c1-a27f-c03042776d34.jpg?v=1588100976';
+  }
+  if (/candy|candies/.test(hay)) {
+    return 'https://cdn.shopify.com/s/files/1/0172/4672/products/6_Mockup_Jewelry_JewelryCandles_53ca8ed3-5b62-4776-9e49-c61749367860.jpg?v=1588145487';
+  }
+  return 'https://cdn.shopify.com/s/files/1/0172/4672/files/fresh-cut-roses-jewelry-candle-two-flames.png?v=1791140724';
+}
+
 function formatShopifyRow(row: any): ProductResponseDTO {
   const rawImages: Array<{ image_url?: string }> = Array.isArray(row.product_images) ? row.product_images : [];
   const rawVariants: Array<any> = Array.isArray(row.product_variants) ? row.product_variants : [];
@@ -101,6 +132,16 @@ function formatShopifyRow(row: any): ProductResponseDTO {
   }
   for (const v of rawVariants) {
     if (v?.image_url && typeof v.image_url === 'string') imageSet.add(v.image_url);
+  }
+  if (imageSet.size === 0) {
+    imageSet.add(
+      inferFallbackProductImage(
+        String(row.title || ''),
+        String(row.handle || ''),
+        row.category_name || row.product_type || null,
+        rawCollections
+      )
+    );
   }
   const images = Array.from(imageSet);
 
@@ -360,9 +401,9 @@ const PRODUCT_DETAIL_SELECT_SQL = `
     WHERE v.product_id = p.product_id
   ), '[]'::jsonb) AS product_variants,
   COALESCE((
-    SELECT jsonb_agg(jsonb_build_object('collection_id', c.collection_id, 'title', c.title, 'handle', c.handle))
+    SELECT jsonb_agg(jsonb_build_object('collection_id', c.collection_id, 'title', c.title, 'handle', c.handle, 'image_url', c.image_url))
     FROM (
-      SELECT DISTINCT ON (pc.collection_id) col.collection_id, col.title, col.handle
+      SELECT DISTINCT ON (pc.collection_id) col.collection_id, col.title, col.handle, col.image_url
       FROM product_collections pc
       JOIN collections col ON col.collection_id = pc.collection_id
       WHERE pc.product_id = p.product_id
