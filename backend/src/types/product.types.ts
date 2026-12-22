@@ -55,6 +55,12 @@ export interface ProductVariantDTO {
   inStock?: boolean;
   ringSize?: string | null;
   scent?: string | null;
+  option1Name?: string | null;
+  option1Value?: string | null;
+  option2Name?: string | null;
+  option2Value?: string | null;
+  option3Name?: string | null;
+  option3Value?: string | null;
 }
 
 export interface ProductResponseDTO {

@@ -2,6 +2,13 @@ import { randomUUID } from 'crypto';
 import { prisma } from '../lib/prisma';
 import { loadProductDetail } from './product-detail.query';
 import {
+  isShopifyImportSchema,
+  shopifyGetCollectionWithProducts,
+  shopifyGetProductByIdOrSlug,
+  shopifyGetProductsBatch,
+  shopifyListProducts,
+} from './shopify-catalog.adapter';
+import {
   ProductResponseDTO,
   ListProductsQueryDTO,
   CreateProductDTO,
@@ -684,6 +691,12 @@ export const listProducts = async (query: ListProductsQueryDTO): Promise<{
   const cachedResult = getCached(productListCache, cacheKey);
   if (cachedResult) return cachedResult;
 
+  if (await isShopifyImportSchema()) {
+    const shopifyRes = await shopifyListProducts({ ...query, page, limit });
+    setCached(productListCache, cacheKey, shopifyRes, LIST_CACHE_TTL_MS);
+    return shopifyRes;
+  }
+
   try {
     const conditions: Prisma.productsWhereInput[] = [];
 
@@ -902,6 +915,14 @@ export const getCollectionWithProducts = async (
   const cachedResult = getCached(productListCache, cacheKey);
   if (cachedResult) return cachedResult;
 
+  if (await isShopifyImportSchema()) {
+    const shopifyCol = await shopifyGetCollectionWithProducts(resolvedClean, { page, limit, sort });
+    if (shopifyCol) {
+      setCached(productListCache, cacheKey, shopifyCol, LIST_CACHE_TTL_MS);
+    }
+    return shopifyCol;
+  }
+
   const collection = await prisma.collections.findFirst({
     where: {
       isActive: true,
@@ -999,6 +1020,18 @@ export const getProductByIdOrSlug = async (identifier: string): Promise<ProductR
 
 async function fetchProductDetail(cleanId: string, version: number): Promise<ProductResponseDTO> {
   try {
+    if (await isShopifyImportSchema()) {
+      const shopifyProduct = await shopifyGetProductByIdOrSlug(cleanId);
+      if (shopifyProduct) {
+        if (version === productCacheVersion) {
+          for (const key of new Set([cleanId, shopifyProduct.slug, shopifyProduct.id])) {
+            if (key) setCached(productDetailCache, key, shopifyProduct, DETAIL_CACHE_TTL_MS);
+          }
+        }
+        return shopifyProduct;
+      }
+    }
+
     const dbProduct = await loadProductDetail(cleanId);
 
     if (dbProduct) {
@@ -1048,6 +1081,21 @@ export const getProductsBatch = async (ids: string[]): Promise<ProductResponseDT
   }
 
   if (missingIds.length === 0) return results;
+
+  if (await isShopifyImportSchema()) {
+    try {
+      const batch = await shopifyGetProductsBatch(missingIds);
+      for (const formatted of batch) {
+        setCached(productDetailCache, formatted.id, formatted, DETAIL_CACHE_TTL_MS);
+        setCached(productDetailCache, formatted.slug, formatted, DETAIL_CACHE_TTL_MS);
+        results.push(formatted);
+      }
+      return results;
+    } catch (err: any) {
+      console.warn('Shopify batch query failed:', err.message);
+      return results;
+    }
+  }
 
   // 2. Query DB in a single fast round-trip with PostgreSQL JSON aggregation
   try {
