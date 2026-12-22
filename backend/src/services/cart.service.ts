@@ -1,5 +1,6 @@
 import { prisma } from '../lib/prisma';
 import { getProductByIdOrSlug } from './product.service';
+import { isShopifyImportSchema, shopifyGetProductsBatch } from './shopify-catalog.adapter';
 import {
   CartSummaryDTO,
   CartItemDTO,
@@ -55,6 +56,54 @@ export const calculateCartSummary = (
 export const getCart = async (userId?: string, guestCartId?: string): Promise<CartSummaryDTO> => {
   if (userId) {
     try {
+      if (await isShopifyImportSchema()) {
+        let dbCart = await prisma.carts.findUnique({
+          where: { userId },
+          include: { cart_items: true },
+        });
+        if (!dbCart) {
+          dbCart = await prisma.carts.create({
+            data: {
+              id: `cart-${userId}`,
+              userId,
+              createdAt: new Date(),
+              updatedAt: new Date(),
+            },
+            include: { cart_items: true },
+          });
+        }
+        const prodIds = [...new Set(dbCart.cart_items.map((ci) => ci.productId))];
+        const shopifyProds = prodIds.length > 0 ? await shopifyGetProductsBatch(prodIds) : [];
+        const pMap = new Map<string, any>();
+        for (const p of shopifyProds) {
+          pMap.set(p.id, p);
+          pMap.set(p.slug, p);
+        }
+        const items: CartItemDTO[] = dbCart.cart_items.map((ci) => {
+          const prod = pMap.get(ci.productId);
+          const variant = prod?.variants?.find((v: any) => v.variantId === ci.variantId);
+          const unitPrice = Number(variant?.price ?? prod?.price ?? 0);
+          return {
+            id: ci.id,
+            cartId: ci.cartId,
+            productId: ci.productId,
+            variantId: ci.variantId,
+            productName: prod?.name || ci.productId,
+            productSlug: prod?.slug || ci.productId,
+            imageUrl: prod?.imageUrl || null,
+            unitPrice,
+            quantity: ci.quantity,
+            lineTotal: Math.round(unitPrice * ci.quantity * 100) / 100,
+            selectedRingSize: ci.selectedRingSize,
+            selectedScent: ci.selectedScent,
+            customNote: ci.customNote,
+            createdAt: ci.createdAt,
+            updatedAt: ci.updatedAt,
+          };
+        });
+        return calculateCartSummary(dbCart.id, userId, items);
+      }
+
       let dbCart = await prisma.carts.findUnique({
         where: { userId },
         include: {

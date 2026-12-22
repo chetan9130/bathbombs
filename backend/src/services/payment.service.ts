@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import Stripe from 'stripe';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma';
+import { isShopifyImportSchema, shopifyGetProductsBatch } from './shopify-catalog.adapter';
 import { config } from '../config/env';
 import { processOrderCommission, processOrderRefundCommission } from './commission.service';
 import { clearCart } from './cart.service';
@@ -134,14 +135,38 @@ export const createCheckout = async (userId: string, input: CreateCheckoutDTO, r
 
   const productIds = [...new Set(input.items.map((i) => i.productId))];
   const variantIds = [...new Set(input.items.map((i) => i.variantId).filter((v): v is string => Boolean(v)))];
-  const [products, variants] = await Promise.all([
-    prisma.products.findMany({ where: { id: { in: productIds } } }),
-    variantIds.length > 0
-      ? prisma.product_variants.findMany({ where: { id: { in: variantIds } } })
-      : Promise.resolve([]),
-  ]);
-  const productMap = new Map(products.map((p) => [p.id, p]));
-  const variantMap = new Map(variants.map((v) => [v.id, v]));
+
+  let productMap: Map<string, any>;
+  let variantMap: Map<string, any>;
+
+  if (await isShopifyImportSchema()) {
+    const shopifyProducts = await shopifyGetProductsBatch(productIds);
+    productMap = new Map<string, any>();
+    variantMap = new Map<string, any>();
+    for (const p of shopifyProducts) {
+      productMap.set(p.id, p);
+      productMap.set(p.slug, p);
+      for (const v of p.variants || []) {
+        variantMap.set(v.variantId, {
+          id: v.variantId,
+          productId: p.id,
+          price: v.price,
+          isActive: v.inStock !== false,
+          sku: v.sku || null,
+          title: v.title || null,
+        });
+      }
+    }
+  } else {
+    const [products, variants] = await Promise.all([
+      prisma.products.findMany({ where: { id: { in: productIds } } }),
+      variantIds.length > 0
+        ? prisma.product_variants.findMany({ where: { id: { in: variantIds } } })
+        : Promise.resolve([]),
+    ]);
+    productMap = new Map(products.map((p) => [p.id, p]));
+    variantMap = new Map(variants.map((v) => [v.id, v]));
+  }
 
   const lines = input.items.map((item) => {
     const product = productMap.get(item.productId);
